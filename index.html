@@ -24,6 +24,7 @@
         <button class="nav-item" data-view="profile"><span class="nav-icon">◉</span> 학생 정보</button>
         <button class="nav-item" data-view="aptitude"><span class="nav-icon">✧</span> 속성 적성 검사</button>
         <button class="nav-item" data-view="curriculum"><span class="nav-icon">▤</span> 학사 안내</button>
+        <button class="nav-item" data-view="calendar"><span class="nav-icon">✦</span> 학사 일정</button>
         <button class="nav-item" data-view="exams"><span class="nav-icon">✎</span> 시험 및 성적</button>
         <button class="nav-item" data-view="characters"><span class="nav-icon">♙</span> 인물 사전</button>
         <button class="nav-item" data-view="records"><span class="nav-icon">▣</span> 학생 기록실</button>
@@ -206,6 +207,37 @@
         </section>
 
 
+
+        <section class="view" id="view-calendar">
+          <div class="page-intro calendar-page-intro">
+            <div><div class="eyebrow muted">ACADEMIC CALENDAR · 3 SEMESTERS</div><h1>학사 일정</h1>
+            <p>수업과 대련, 현장학습, 시험까지. 알케어스의 한 해를 따라가 보세요.</p></div>
+            <div class="calendar-seal"><span>✧</span><strong>ALKEARS</strong><small>ACADEMIC YEAR</small></div>
+          </div>
+          <article class="calendar-overview card">
+            <div><span class="mini-label">SCHOOL YEAR STRUCTURE</span><h2>세 번의 학기, 각자의 성장 기록.</h2>
+            <p>한 학기는 60일이며 학기 사이에는 20일의 방학이 있습니다. 아래 일정은 실제 달력 날짜가 아닌 학기 개강일 기준 경과 일수입니다.</p></div>
+            <div class="calendar-cycle"><div><strong>60</strong><span>학기 일수</span></div><i></i><div><strong>20</strong><span>방학 일수</span></div><i></i><div><strong>3</strong><span>연간 학기</span></div></div>
+          </article>
+          <div class="calendar-toolbar">
+            <label class="calendar-grade-control"><span>학년 선택</span><select id="calendarGradeSelect"><option value="1">1학년</option><option value="2">2학년</option><option value="3">3학년</option><option value="4">4학년</option><option value="5">5학년</option><option value="6">6학년</option></select></label>
+            <div class="calendar-semester-tabs" role="tablist" aria-label="학기 선택">
+              <button type="button" class="active" data-calendar-semester="1" role="tab" aria-selected="true">제1학기</button>
+              <button type="button" data-calendar-semester="2" role="tab" aria-selected="false">제2학기</button>
+              <button type="button" data-calendar-semester="3" role="tab" aria-selected="false">제3학기</button>
+            </div>
+          </div>
+          <div class="calendar-semester-heading"><div><span class="mini-label" id="calendarSemesterEyebrow">FIRST SEMESTER</span><h2 id="calendarSemesterTitle">제1학기 · 개강과 기초 적응</h2><p id="calendarSemesterSummary">새로운 학기를 시작하고 기초 마법을 익히는 시기입니다.</p></div><span class="calendar-day-range">DAY 01 — 60</span></div>
+          <div class="calendar-layout">
+            <div class="calendar-timeline" id="calendarTimeline" aria-label="학사 일정 목록"></div>
+            <aside class="calendar-event-detail card" id="calendarEventDetail" aria-live="polite">
+              <span class="mini-label">EVENT DETAILS</span><div class="calendar-detail-icon">✧</div><h3>일정을 선택하세요</h3><p>일정 카드를 선택하면 상세 안내가 표시됩니다.</p>
+            </aside>
+          </div>
+          <div class="calendar-break-banner" id="calendarBreakBanner"><span>✧</span><div><strong>학기 사이 방학 · 20일</strong><p>충분히 휴식하고 다음 학기를 준비하는 기간입니다.</p></div></div>
+          <div class="notice-strip"><span class="notice-icon">i</span><p><strong>학사 일정 안내</strong> 시험과 행사의 날짜는 알케어스의 3학기·60일 학기 체계에 맞춘 포털용 기본 일정입니다. 공식 날짜가 별도로 정해진 경우 관리자가 일정 데이터를 조정할 수 있습니다.</p></div>
+        </section>
+
         <section class="view" id="view-exams">
           <div class="page-intro exam-page-intro"><div><div class="eyebrow muted">PROMOTION EXAMINATION</div><h1>승급 시험 및 성적</h1><p>1~6학년의 학년 수준에 맞춘 중간·기말 승급 시험에 응시하고 성적을 확인합니다.</p></div><div class="exam-grade-picker"><label for="examGradeSelect">출제 학년 선택</label><select id="examGradeSelect"><option value="1">1학년</option><option value="2">2학년</option><option value="3">3학년</option><option value="4">4학년</option><option value="5">5학년</option><option value="6">6학년</option></select><small>출제 범위만 변경하며 공식 학생 학적은 수정하지 않습니다.</small></div></div>
           <div class="notice-strip"><span class="notice-icon">i</span><p>시험 문항은 제공된 알케어스 학사 설정을 바탕으로 구성한 포털용 연습 문제입니다. 추후 공식 시험 범위와 문항을 직접 수정할 수 있습니다.</p></div>
@@ -245,7 +277,15 @@
           <div class="records-top"><article class="card records-summary"><span class="mini-label">STUDENT STATUS</span><h2 id="recordName">학생 미등록</h2><p id="recordMeta">학생 정보를 먼저 등록해주세요.</p><div class="summary-bottom"><span>전공 속성</span><strong id="recordMajor">미선택</strong></div></article><article class="card records-summary"><span class="mini-label">BATTLE RECORD</span><h2>전투 전적</h2><div class="battle-counts"><div><strong id="winCount">0</strong><span>승리</span></div><div><strong id="drawCount">0</strong><span>무승부</span></div><div><strong id="lossCount">0</strong><span>패배</span></div></div><p class="field-note" id="battleExpRecord">누적 전투 경험치: 0 EXP</p><p class="field-note">전투 시뮬레이터 결과가 자동 반영되며, 필요하면 전적을 직접 수정할 수 있습니다.</p><button class="text-button" id="editBattle">전적 수정하기 →</button></article></div>
           <article class="card collection-record-strip"><div><span class="mini-label">EXPLORATION RECORD</span><h3>탐험 수집 현황</h3><p id="recordCollectionSummary">수집품 0 / 20 · 탐험 지역 0 / 5</p></div><button class="subtle-button" data-view="exploration">수집 도감 열기 →</button></article>
           <article class="card collection-record-strip exam-record-strip"><div><span class="mini-label">ACADEMIC RECORD</span><h3>승급 시험 성적</h3><p id="recordExamSummaryText">중간·기말 시험 기록이 없습니다.</p></div><button class="subtle-button" data-view="exams">시험 성적 확인 →</button></article>
-          <article class="card form-card stats-card"><div class="card-heading"><div><span class="mini-label">GROWTH PARAMETERS</span><h2>성장 스탯</h2></div><span class="heading-symbol">✧</span></div><p class="field-note">각 항목은 0~100 범위에서 직접 수정할 수 있습니다. 성품은 별도 지표로 관리합니다.</p><div id="statFields" class="stat-fields"></div><div class="form-actions"><button class="primary-button" id="saveStats">스탯 저장 <span>→</span></button></div></article>
+          
+          <article class="card usernote-panel">
+            <div class="usernote-heading"><div><span class="mini-label">STORY / USER NOTE</span><h2>유저노트 압축</h2><p>학생 정보, 성장 스탯, 대련 전적, 탐험 수집품과 시험 성적을 한 번에 정리합니다.</p></div><div class="usernote-seal">✧</div></div>
+            <label class="field usernote-extra-field"><span>추가로 기록할 설정 메모 <small>선택 사항 · 직접 입력한 내용도 압축본에 포함됩니다.</small></span><textarea id="userNoteExtra" rows="3" maxlength="3000" placeholder="예: 현재 진행 중인 사건, 인물 관계, 세계관에서 기억해야 할 추가 설정 등을 입력하세요."></textarea></label>
+            <div class="usernote-actions"><button class="primary-button" type="button" id="generateUserNote">정보 압축하기 <span>✧</span></button><button class="subtle-button" type="button" id="copyUserNote">유저노트 복사</button><span class="usernote-counter" id="userNoteCount">0 / 2,000자</span></div>
+            <label class="field usernote-output-field"><span>압축된 유저노트</span><textarea id="userNoteOutput" rows="10" readonly spellcheck="false" aria-label="압축된 유저노트 결과"></textarea></label>
+            <p class="field-note usernote-footnote">최대 2,000자까지 생성됩니다. 내용이 길면 우선순위가 낮은 최근 기록부터 자동으로 줄이며, 복사한 내용을 스토리챗의 유저노트에 붙여넣으면 됩니다.</p>
+          </article>
+<article class="card form-card stats-card"><div class="card-heading"><div><span class="mini-label">GROWTH PARAMETERS</span><h2>성장 스탯</h2></div><span class="heading-symbol">✧</span></div><p class="field-note">각 항목은 0~100 범위에서 직접 수정할 수 있습니다. 성품은 별도 지표로 관리합니다.</p><div id="statFields" class="stat-fields"></div><div class="form-actions"><button class="primary-button" id="saveStats">스탯 저장 <span>→</span></button></div></article>
           <div class="section-heading"><div><div class="eyebrow muted">DATA MANAGEMENT</div><h2>데이터 백업 및 복원</h2></div></div>
           <article class="card detail-card backup-card"><div><h3>내 학생 기록을 안전하게 보관하세요.</h3><p>학생 정보, 스탯, 인물 사전, 전투 전적·전투 경험치, 탐험 및 수집 기록, 중간·기말 시험 성적을 JSON 파일로 저장하거나 기존 백업 파일을 불러올 수 있습니다.</p></div><div class="backup-actions"><button class="primary-button" id="exportData">JSON 백업 다운로드</button><label class="subtle-button file-button">백업 파일 가져오기<input type="file" id="importFile" accept=".json,application/json" hidden></label></div><div id="backupMessage" class="field-note" aria-live="polite"></div></article>
           <article class="danger-zone"><div><strong>모든 포털 데이터 초기화</strong><p>이 브라우저에 저장된 학생 정보와 직접 등록한 인물 데이터가 삭제됩니다.</p></div><button class="danger-button" id="resetAll">전체 초기화</button></article>
