@@ -138,63 +138,31 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2300);
   }
   const $ = id => document.getElementById(id);
-  let navigationSequence = 0;
-  let portalCurtain = null;
-  function getPortalCurtain() {
-    if (!portalCurtain) {
-      portalCurtain = document.createElement('div');
-      portalCurtain.className = 'portal-transition';
-      portalCurtain.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(portalCurtain);
-    }
-    return portalCurtain;
-  }
   function navigate(view, options = {}) {
     const target = document.getElementById('view-' + view);
     if (!target) return;
-    const current = document.querySelector('.view.active');
     $('sidebar').classList.remove('open');
+    const current = document.querySelector('.view.active');
     if (current === target) return;
     const labels = {home:'포털 홈',profile:'학생 정보',aptitude:'속성 적성 검사',curriculum:'학사 안내',exams:'시험 및 성적',characters:'인물 사전',records:'학생 기록실',battle:'전투 시뮬레이터',exploration:'탐험 및 수집'};
-    const label = labels[view] || '포털 홈';
-    const sequence = ++navigationSequence;
-    const showTarget = () => {
-      if (sequence !== navigationSequence) return;
-      document.querySelectorAll('.view').forEach(el => el.classList.toggle('active', el === target));
-      document.querySelectorAll('.nav-item').forEach(el => {
-        const selected = el.dataset.view === view;
-        el.classList.toggle('active', selected);
-        if (selected) el.setAttribute('aria-current', 'page');
-        else el.removeAttribute('aria-current');
-      });
-      $('breadcrumbCurrent').textContent = label;
-      window.scrollTo({top:0, behavior: options.skipTransition ? 'auto' : 'smooth'});
-      if (view === 'profile') renderProfileView();
-      if (view === 'records') renderRecords();
-      if (view === 'exams') renderExams();
-      if (view === 'characters') renderCharacters();
-      if (view === 'battle') { renderBattleSetup(); renderBattleHistory(); }
-      if (view === 'exploration') renderExploration();
-    };
     if (!options.fromHistory) {
       const nextHash = '#' + view;
-      if (window.location.hash !== nextHash) {
-        window.history.pushState({view:view}, '', window.location.pathname + window.location.search + nextHash);
-      }
+      if (window.location.hash !== nextHash) history.pushState({view}, '', window.location.pathname + window.location.search + nextHash);
     }
-    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (options.skipTransition || reduceMotion) { showTarget(); return; }
-    const curtain = getPortalCurtain();
-    curtain.classList.remove('is-sweeping');
-    void curtain.offsetWidth;
-    curtain.classList.add('is-sweeping');
-    document.body.classList.add('portal-switching');
-    window.setTimeout(showTarget, 245);
-    window.setTimeout(() => {
-      if (sequence !== navigationSequence) return;
-      curtain.classList.remove('is-sweeping');
-      document.body.classList.remove('portal-switching');
-    }, 790);
+    document.querySelectorAll('.view').forEach(el => el.classList.toggle('active', el === target));
+    document.querySelectorAll('.nav-item').forEach(el => {
+      const selected = el.dataset.view === view;
+      el.classList.toggle('active', selected);
+      if (selected) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
+    });
+    $('breadcrumbCurrent').textContent = labels[view] || '포털 홈';
+    window.scrollTo({top:0, behavior:options.skipTransition ? 'auto' : 'smooth'});
+    if (view === 'profile') renderProfileView();
+    if (view === 'records') renderRecords();
+    if (view === 'exams') renderExams();
+    if (view === 'characters') renderCharacters();
+    if (view === 'battle') { renderBattleSetup(); renderBattleHistory(); }
+    if (view === 'exploration') renderExploration();
   }
   document.querySelectorAll('[data-view]').forEach(el => el.addEventListener('click', () => navigate(el.dataset.view)));
   $('mobileMenu').addEventListener('click', () => $('sidebar').classList.toggle('open'));
