@@ -1,2 +1,2 @@
-ALKEARS PORTAL v3.6
-Large portrait cards, locked official character archive, grade-specific exams, 60% exploration failure chance.
+ALKEARS PORTAL v3.7
+Arcane fantasy UI theme, 2000-character user-note compressor, interactive three-semester academic calendar.
