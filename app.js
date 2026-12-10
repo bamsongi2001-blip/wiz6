@@ -14,7 +14,7 @@
     battle: { win: 0, draw: 0, loss: 0, exp: 0, history: [] },
     exploration: { collected: [], visitedAreas: [], lastFinds: [] },
     academic: { years: {} },
-    characters: BUNDLED_CHARACTERS.map(entry => ({ ...entry })), aptitude: null, lastSaved: null
+    characters: BUNDLED_CHARACTERS.map(entry => ({ ...entry })), aptitude: null, userNoteExtra: '', lastSaved: null
   });
   const BATTLE_STUDENTS = [
     { id:'duelist-a', name:'교내 대련생 A', role:'1학년 학생', gender:'여성', element:'불', hp:100, attack:12, magic:18, mp:36, exp:16, description:'기초 화염 마법을 익힌 1학년 대련 상대입니다.' },
@@ -66,6 +66,9 @@
   let activeBattle = null;
   let selectedAreaId = 'garden';
   let data = loadData();
+  let activeCalendarGrade = String(data.profile.year || '1');
+  let activeCalendarSemester = String(data.profile.semester || '1');
+  let activeCalendarEventIndex = 0;
   let toastTimer;
   let currentQuestion = 0;
   let answers = [];
@@ -125,10 +128,7 @@
     data.lastSaved = new Date().toISOString();
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
     renderAll();
-  const requestedInitialView = window.location.hash.replace(/^#/, '');
-  if (requestedInitialView && document.getElementById('view-' + requestedInitialView)) {
-    navigate(requestedInitialView, {fromHistory:true, skipTransition:true});
-  }
+
     if ($('view-profile')?.classList.contains('active')) renderProfileView();
     showToast(message);
   }
@@ -144,7 +144,7 @@
     $('sidebar').classList.remove('open');
     const current = document.querySelector('.view.active');
     if (current === target) return;
-    const labels = {home:'포털 홈',profile:'학생 정보',aptitude:'속성 적성 검사',curriculum:'학사 안내',exams:'시험 및 성적',characters:'인물 사전',records:'학생 기록실',battle:'전투 시뮬레이터',exploration:'탐험 및 수집'};
+    const labels = {home:'포털 홈',profile:'학생 정보',aptitude:'속성 적성 검사',curriculum:'학사 안내',calendar:'학사 일정',exams:'시험 및 성적',characters:'인물 사전',records:'학생 기록실',battle:'전투 시뮬레이터',exploration:'탐험 및 수집'};
     if (!options.fromHistory) {
       const nextHash = '#' + view;
       if (window.location.hash !== nextHash) history.pushState({view}, '', window.location.pathname + window.location.search + nextHash);
@@ -159,6 +159,7 @@
     window.scrollTo({top:0, behavior:options.skipTransition ? 'auto' : 'smooth'});
     if (view === 'profile') renderProfileView();
     if (view === 'records') renderRecords();
+    if (view === 'calendar') renderCalendar();
     if (view === 'exams') renderExams();
     if (view === 'characters') renderCharacters();
     if (view === 'battle') { renderBattleSetup(); renderBattleHistory(); }
@@ -292,6 +293,7 @@
       input.addEventListener('input',()=>{ const v=Math.max(0,Math.min(100,Number(input.value)||0)); output.textContent=`${v}/100`; });
       wrap.append(label,input,output); $('statFields').append(wrap);
     });
+    renderUserNote();
   }
   $('saveStats').addEventListener('click', e => {
     e.preventDefault(); STAT_NAMES.forEach(name => { const val=Number($(`stat-${name}`).value); data.stats[name]=Math.max(0,Math.min(100,Number.isFinite(val)?val:0)); }); saveData('성장 스탯을 저장했습니다.');
@@ -303,6 +305,264 @@
     const values=[win,draw,loss].map(v=>Math.max(0,Math.floor(Number(v)||0)));
     data.battle={...data.battle,win:values[0],draw:values[1],loss:values[2]}; saveData('전투 전적을 수정했습니다.');
   });
+
+
+  const ACADEMIC_CALENDAR = {
+    '1': {
+      title:'개강과 기초 적응',
+      summary:'새로운 학기를 시작하고 기초 마법과 학교생활의 기본을 익힙니다.',
+      events:[
+        {day:1,type:'ceremony',label:'학사 시작',title:'입학 및 개강식',place:'중앙 대강당',desc:'교수진의 환영사와 학사 안내가 진행됩니다. 신입생은 기숙사와 교내 시설을 안내받고, 재학생은 새 학기 시간표를 확인합니다.'},
+        {day:7,type:'class',label:'기초 교육',title:'마법 안전 교육',place:'기초 마법 실습동',desc:'마력 폭주와 주문 오작동에 대비한 안전 수칙을 익힙니다. 모든 학생이 필수로 참여하는 기초 교육입니다.'},
+        {day:18,type:'duel',label:'교내 대련',title:'학년별 기초 대련회',place:'제1 교내 대련장',desc:'학년별로 조를 편성해 기초 공격·방어 주문을 겨룹니다. 승패뿐 아니라 안전 수칙 준수와 전술 이해도도 평가합니다.'},
+        {day:32,type:'field',label:'현장학습',title:'마력 생태 관찰 실습',place:'학교 인근 마력 생태 구역',desc:'교수진과 함께 마력 반응을 보이는 식물과 지형을 관찰합니다. 학년별로 관찰 기록과 실습 과제가 달라집니다.'},
+        {day:46,type:'test',label:'실기 평가',title:'전공 기초 실기 평가',place:'속성별 실습실',desc:'전공 속성의 기초 주문과 마력 제어 능력을 확인합니다. 결과는 개인 성장 기록의 참고 자료로 남습니다.'},
+        {day:58,type:'exam',label:'중간 승급 시험',title:'중간 승급 시험',place:'학년별 시험실',desc:'1학기 말에 실시하는 승급 평가입니다. 학사 규칙과 기초 교육 과정을 중심으로 필기 평가를 진행합니다.'}
+      ]
+    },
+    '2': {
+      title:'응용과 협동',
+      summary:'개인 기술을 응용하고 동료와 함께 과제를 수행하는 학기입니다.',
+      events:[
+        {day:1,type:'ceremony',label:'학사 시작',title:'제2학기 개강식',place:'중앙 대강당',desc:'방학 중 공지된 학사 변경 사항을 안내하고 제2학기 수업과 실습 일정을 시작합니다.'},
+        {day:12,type:'duel',label:'교내 대련',title:'학년 대항 협동 대련',place:'중앙 대련장',desc:'2~3인 단위로 팀을 구성해 제한된 목표를 수행합니다. 개인 화력보다 협동, 역할 분담, 상황 판단을 중점적으로 봅니다.'},
+        {day:26,type:'field',label:'현장학습',title:'고대 마법 유적 답사',place:'교외 지정 유적지',desc:'교수와 인솔 교관의 통제 아래 고대 마법 흔적을 조사합니다. 유물 접촉은 금지되며 관찰과 기록 중심으로 진행됩니다.'},
+        {day:39,type:'festival',label:'교내 행사',title:'알케어스 마력제',place:'중앙 광장 및 교내 전역',desc:'학생들이 전공 마법과 연구 결과를 발표하는 교내 행사입니다. 체험 부스와 소규모 친선 경기도 함께 열립니다.'},
+        {day:51,type:'special',label:'공개 수업',title:'교수진 실전 마법 시범',place:'대형 실습장',desc:'교수진이 마법 응용과 방어 전술을 시연합니다. 시범 종료 후 질의응답과 분석 수업이 이어집니다.'},
+        {day:60,type:'test',label:'학기 과제',title:'전공 연구 보고서 제출',place:'각 전공 담당 교수실',desc:'학기 중 실습과 현장학습에서 얻은 자료를 정리해 보고서를 제출합니다. 전공 이해와 기록의 정확도를 평가합니다.'}
+      ]
+    },
+    '3': {
+      title:'전공 심화와 최종 평가',
+      summary:'전공 숙련도를 점검하고 한 해의 성장을 최종 평가하는 학기입니다.',
+      events:[
+        {day:1,type:'ceremony',label:'학사 시작',title:'제3학기 개강식',place:'중앙 대강당',desc:'마지막 학기의 전공 심화 과정과 시험 범위를 안내합니다. 상급 학년은 졸업 및 진급 준비 사항도 확인합니다.'},
+        {day:14,type:'class',label:'심화 실습',title:'속성 심화 집중 실습',place:'전공별 심화 실습실',desc:'학년별 교육 진도에 맞춰 속성 마법의 응용과 정교한 제어를 연습합니다. 4학년 이상은 심화·복수전공 실습을 병행합니다.'},
+        {day:27,type:'field',label:'현장학습',title:'외부 마법 연구소 현장학습',place:'협력 마법 연구소',desc:'외부 연구 시설을 방문해 실제 마법 연구와 안전 관리 절차를 살펴봅니다. 상급 학년은 연구 보조 과제를 수행할 수 있습니다.'},
+        {day:42,type:'duel',label:'교내 대련',title:'알케어스 정기 대련전',place:'중앙 대련장',desc:'학년별 예선을 거쳐 진행하는 정기 대련전입니다. 참가자는 자신의 전공과 전술을 활용해 실력을 겨루며, 관람 학생은 분석 기록을 작성합니다.'},
+        {day:56,type:'test',label:'종합 실기',title:'전공 종합 실기 평가',place:'속성별 실습 구역',desc:'전공 마법의 안정성, 응용력, 상황 대응을 종합적으로 확인합니다. 기말 승급 시험 전 마지막 실기 평가입니다.'},
+        {day:58,type:'exam',label:'기말 승급 시험',title:'기말 승급 시험',place:'학년별 시험실',desc:'3학기 말에 실시하는 연간 최종 승급 평가입니다. 전공 심화와 선택과목, 승급 체계에 관한 문항이 출제됩니다.'},
+        {day:60,type:'ceremony',label:'학사 마무리',title:'종강식 및 승급 결과 발표',place:'중앙 대강당',desc:'학기 종료를 알리고 학년별 성적 및 승급 결과를 안내합니다. 이후 20일간 방학에 들어갑니다.'}
+      ]
+    }
+  };
+
+  function adaptCalendarEvent(event, grade) {
+    const copy = {...event};
+    if (copy.type === 'field') {
+      if (Number(grade) <= 2) copy.title = copy.title.replace('실습', '기초 견학');
+      else if (Number(grade) >= 5) copy.title = copy.title.replace('현장학습', '상급 연구 답사');
+    }
+    if (copy.type === 'duel' && Number(grade) >= 5) copy.title = copy.title.replace('기초 대련회', '상급 전술 대련회');
+    return copy;
+  }
+
+  function renderCalendar() {
+    const gradeSelect = $('calendarGradeSelect');
+    if (gradeSelect) gradeSelect.value = activeCalendarGrade;
+    document.querySelectorAll('[data-calendar-semester]').forEach(button => {
+      const selected = button.dataset.calendarSemester === activeCalendarSemester;
+      button.classList.toggle('active', selected);
+      button.setAttribute('aria-selected', selected ? 'true' : 'false');
+    });
+    const schedule = ACADEMIC_CALENDAR[activeCalendarSemester] || ACADEMIC_CALENDAR['1'];
+    $('calendarSemesterEyebrow').textContent = ['','FIRST SEMESTER','SECOND SEMESTER','THIRD SEMESTER'][Number(activeCalendarSemester)];
+    $('calendarSemesterTitle').textContent = '제' + activeCalendarSemester + '학기 · ' + schedule.title;
+    $('calendarSemesterSummary').textContent = schedule.summary;
+    const events = schedule.events.map(event => adaptCalendarEvent(event, activeCalendarGrade));
+    activeCalendarEventIndex = Math.max(0, Math.min(activeCalendarEventIndex, events.length - 1));
+    const timeline = $('calendarTimeline');
+    timeline.innerHTML = '';
+    events.forEach((event, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'calendar-event-card ' + event.type + (index === activeCalendarEventIndex ? ' selected' : '');
+      button.dataset.calendarEvent = String(index);
+      button.setAttribute('aria-pressed', index === activeCalendarEventIndex ? 'true' : 'false');
+      const day = document.createElement('span');
+      day.className = 'calendar-event-day';
+      day.innerHTML = '<small>DAY</small><strong>' + String(event.day).padStart(2,'0') + '</strong>';
+      const body = document.createElement('span');
+      body.className = 'calendar-event-copy';
+      const tag = document.createElement('small');
+      tag.className = 'calendar-event-tag';
+      tag.textContent = event.label;
+      const title = document.createElement('strong');
+      title.textContent = event.title;
+      const location = document.createElement('small');
+      location.textContent = event.place;
+      body.append(tag, title, location);
+      const arrow = document.createElement('span');
+      arrow.className = 'calendar-event-arrow';
+      arrow.textContent = '↗';
+      button.append(day, body, arrow);
+      button.addEventListener('click', () => {
+        activeCalendarEventIndex = index;
+        renderCalendar();
+      });
+      timeline.append(button);
+    });
+    const chosen = events[activeCalendarEventIndex];
+    const detail = $('calendarEventDetail');
+    detail.innerHTML = '';
+    const label = document.createElement('span');
+    label.className = 'mini-label';
+    label.textContent = 'DAY ' + String(chosen.day).padStart(2,'0') + ' · ' + chosen.label.toUpperCase();
+    const icon = document.createElement('div');
+    icon.className = 'calendar-detail-icon';
+    icon.textContent = ({ceremony:'✧',class:'✦',duel:'⚔',field:'⌖',test:'◇',exam:'✎',festival:'✹',special:'✧'})[chosen.type] || '✧';
+    const title = document.createElement('h3');
+    title.textContent = chosen.title;
+    const desc = document.createElement('p');
+    desc.textContent = chosen.desc;
+    const place = document.createElement('div');
+    place.className = 'calendar-detail-place';
+    place.innerHTML = '<span>장소</span><strong></strong>';
+    place.querySelector('strong').textContent = chosen.place;
+    detail.append(label, icon, title, desc, place);
+    $('calendarBreakBanner').classList.toggle('hidden', activeCalendarSemester === '3');
+  }
+
+  document.querySelectorAll('[data-calendar-semester]').forEach(button => {
+    button.addEventListener('click', () => {
+      activeCalendarSemester = button.dataset.calendarSemester;
+      activeCalendarEventIndex = 0;
+      renderCalendar();
+    });
+  });
+  $('calendarGradeSelect').addEventListener('change', () => {
+    activeCalendarGrade = String($('calendarGradeSelect').value || '1');
+    activeCalendarEventIndex = 0;
+    renderCalendar();
+  });
+
+  function clipUserNote(text, maxUnits) {
+    let result = '';
+    for (const character of String(text || '')) {
+      if (result.length + character.length > maxUnits) break;
+      result += character;
+    }
+    return result;
+  }
+
+  function buildCompressedUserNote() {
+    const p = data.profile || {};
+    const stats = data.stats || {};
+    const battle = data.battle || {};
+    const exploration = data.exploration || {};
+    const collected = Array.isArray(exploration.collected) ? exploration.collected : [];
+    const visited = Array.isArray(exploration.visitedAreas) ? exploration.visitedAreas : [];
+    const statsShort = [
+      ['마','마나'],['체','체력'],['재','재련'],['연','연금'],
+      ['전','전술'],['리','리더십'],['역','마법역사학'],['성','성품']
+    ].map(pair => pair[0] + (Number(stats[pair[1]] || 0))).join(' ');
+    const lines = [];
+    const add = (line, maxLine = 2000) => {
+      if (!line) return true;
+      const prefix = lines.length ? '\n' : '';
+      const room = Math.min(maxLine, 2000 - lines.join('\n').length - prefix.length);
+      if (room <= 0) return false;
+      const clipped = clipUserNote(line, room);
+      if (clipped) lines.push(clipped);
+      return clipped.length === line.length;
+    };
+
+    add('【ALKEARS｜학생 기록】');
+    const identity = [p.name || '미등록', (p.year || '1') + '학년 ' + (p.semester || '1') + '학기', p.gender || '성별 미기재', p.age ? p.age + '세' : ''].filter(Boolean).join('·');
+    add('학생:' + identity, 120);
+    const major = [p.major ? p.major + '속성' : '전공 미선택', p.specialization || '', [p.elective1,p.elective2].filter(Boolean).join('/')]
+      .filter(Boolean).join('·');
+    add('전공:' + major, 140);
+    add('스탯:' + statsShort, 100);
+    add('대련:승' + Number(battle.win || 0) + '/무' + Number(battle.draw || 0) + '/패' + Number(battle.loss || 0) + '·EXP' + Number(battle.exp || 0), 100);
+    add('탐험:' + collected.length + '/20·지역' + visited.length + '/5', 60);
+    add('학사:6학년제·3학기×60일·학기 간 방학 20일', 80);
+
+    const extra = String(data.userNoteExtra || '').trim();
+    if (extra) add('추가 설정:' + extra, 680);
+
+    const years = Object.entries(data.academic?.years || {}).sort((a,b) => Number(a[0]) - Number(b[0]));
+    years.forEach(([year, record]) => {
+      const weighted = computeWeightedGrade(record);
+      const line = year + '학년 시험:중간' + (record.midterm ? record.midterm.score : '-') +
+        '·기말' + (record.final ? record.final.score : '-') +
+        '·생활' + (record.schoolLifeScore ?? '-') +
+        '·환산' + (weighted === null ? '-' : weighted.toFixed(1));
+      add(line, 110);
+    });
+
+    const itemMap = new Map(EXPLORATION_AREAS.flatMap(area => area.items.map(item => [item.id, {item, area:area.name}])));
+    const discoveredNames = collected.map(id => {
+      const found = itemMap.get(id);
+      return found ? found.item.name : '';
+    }).filter(Boolean);
+    if (discoveredNames.length) add('수집품:' + discoveredNames.join('·'), 360);
+
+    const recentFinds = Array.isArray(exploration.lastFinds) ? exploration.lastFinds.slice(0,6) : [];
+    if (recentFinds.length) {
+      const foundText = recentFinds.map(entry => {
+        const found = itemMap.get(entry.id);
+        return (found ? found.item.name : entry.id) + '(' + (entry.area || '') + ')';
+      }).join('·');
+      add('최근 발견:' + foundText, 280);
+    }
+
+    const recentBattles = Array.isArray(battle.history) ? battle.history.slice(0,6) : [];
+    if (recentBattles.length) {
+      const resultLabels = {win:'승',draw:'무',loss:'패'};
+      const battleText = recentBattles.map(entry => {
+        const date = entry.date ? String(entry.date).slice(5,10) : '';
+        return (entry.opponent || '상대') + ':' + (resultLabels[entry.result] || '?') +
+          (entry.rounds ? entry.rounds + 'R' : '') + (entry.exp ? '+' + entry.exp + 'E' : '') +
+          (date ? '@' + date : '');
+      }).join('·');
+      add('최근 대련:' + battleText, 300);
+    }
+    return lines.join('\n').slice(0,2000);
+  }
+
+  function updateUserNotePanel() {
+    if (!$('userNoteExtra') || !$('userNoteOutput')) return;
+    if (document.activeElement !== $('userNoteExtra')) $('userNoteExtra').value = data.userNoteExtra || '';
+    const output = buildCompressedUserNote();
+    $('userNoteOutput').value = output;
+    $('userNoteCount').textContent = output.length.toLocaleString('ko-KR') + ' / 2,000자';
+    $('copyUserNote').disabled = !output;
+  }
+
+  $('userNoteExtra').addEventListener('input', () => {
+    data.userNoteExtra = $('userNoteExtra').value;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    updateUserNotePanel();
+  });
+  $('generateUserNote').addEventListener('click', () => {
+    data.userNoteExtra = $('userNoteExtra').value;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    updateUserNotePanel();
+    showToast('유저노트를 2,000자 이내로 압축했습니다.');
+  });
+  $('copyUserNote').addEventListener('click', async () => {
+    const value = $('userNoteOutput').value;
+    if (!value) return;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(value);
+      } else {
+        $('userNoteOutput').focus();
+        $('userNoteOutput').select();
+        if (!document.execCommand('copy')) throw new Error('copy unavailable');
+      }
+      showToast('압축된 유저노트를 복사했습니다.');
+    } catch (error) {
+      $('userNoteOutput').focus();
+      $('userNoteOutput').select();
+      showToast('복사 권한이 제한되었습니다. 선택된 내용을 직접 복사해주세요.');
+    }
+  });
+
+  function renderUserNote() {
+    updateUserNotePanel();
+  }
 
   function renderCharacters() {
     const search=($('characterSearch').value||'').trim().toLowerCase();
@@ -946,6 +1206,10 @@
     data=defaultData(); localStorage.removeItem(STORAGE_KEY); saveData('모든 포털 데이터를 초기화했습니다.'); navigate('home');
   });
 
-  function renderAll(){renderHome(); if($('view-profile').classList.contains('active'))renderProfileView(); if($('view-records').classList.contains('active'))renderRecords(); if($('view-exams').classList.contains('active'))renderExams(); if($('view-characters').classList.contains('active'))renderCharacters(); if($('view-battle').classList.contains('active')){renderBattleSetup();renderBattleHistory();} if($('view-exploration').classList.contains('active'))renderExploration();}
+  function renderAll(){renderHome(); if($('view-profile').classList.contains('active'))renderProfileView(); if($('view-records').classList.contains('active'))renderRecords(); if($('view-calendar').classList.contains('active'))renderCalendar(); if($('view-exams').classList.contains('active'))renderExams(); if($('view-characters').classList.contains('active'))renderCharacters(); if($('view-battle').classList.contains('active')){renderBattleSetup();renderBattleHistory();} if($('view-exploration').classList.contains('active'))renderExploration();}
   renderAll();
+  const requestedInitialView = window.location.hash.replace(/^#/, '');
+  if (requestedInitialView && document.getElementById('view-' + requestedInitialView)) {
+    navigate(requestedInitialView, {fromHistory:true, skipTransition:true});
+  }
 })();
