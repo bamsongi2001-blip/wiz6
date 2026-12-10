@@ -144,7 +144,7 @@
     $('sidebar').classList.remove('open');
     const current = document.querySelector('.view.active');
     if (current === target) return;
-    const labels = {home:'포털 홈',profile:'학생 정보',aptitude:'속성 적성 검사',curriculum:'학사 안내',calendar:'학사 일정',exams:'시험 및 성적',characters:'인물 사전',records:'학생 기록실',battle:'전투 시뮬레이터',exploration:'탐험 및 수집'};
+    const labels = {home:'포털 홈',profile:'학생 정보',aptitude:'속성 적성 검사',curriculum:'학사 안내',calendar:'학사 일정',exams:'시험 및 성적',characters:'인물 사전',records:'학생 기록실',usernote:'유저노트 압축',battle:'전투 시뮬레이터',exploration:'탐험 및 수집'};
     if (!options.fromHistory) {
       const nextHash = '#' + view;
       if (window.location.hash !== nextHash) history.pushState({view}, '', window.location.pathname + window.location.search + nextHash);
@@ -159,6 +159,7 @@
     window.scrollTo({top:0, behavior:options.skipTransition ? 'auto' : 'smooth'});
     if (view === 'profile') renderProfileView();
     if (view === 'records') renderRecords();
+    if (view === 'usernote') renderUserNote();
     if (view === 'calendar') renderCalendar();
     if (view === 'exams') renderExams();
     if (view === 'characters') renderCharacters();
@@ -1215,7 +1216,7 @@
     data=defaultData(); localStorage.removeItem(STORAGE_KEY); saveData('모든 포털 데이터를 초기화했습니다.'); navigate('home');
   });
 
-  function renderAll(){renderHome(); if($('view-profile').classList.contains('active'))renderProfileView(); if($('view-records').classList.contains('active'))renderRecords(); if($('view-calendar').classList.contains('active'))renderCalendar(); if($('view-exams').classList.contains('active'))renderExams(); if($('view-characters').classList.contains('active'))renderCharacters(); if($('view-battle').classList.contains('active')){renderBattleSetup();renderBattleHistory();} if($('view-exploration').classList.contains('active'))renderExploration();}
+  function renderAll(){renderHome(); if($('view-profile').classList.contains('active'))renderProfileView(); if($('view-records').classList.contains('active'))renderRecords(); if($('view-usernote').classList.contains('active'))renderUserNote(); if($('view-calendar').classList.contains('active'))renderCalendar(); if($('view-exams').classList.contains('active'))renderExams(); if($('view-characters').classList.contains('active'))renderCharacters(); if($('view-battle').classList.contains('active')){renderBattleSetup();renderBattleHistory();} if($('view-exploration').classList.contains('active'))renderExploration();}
   renderAll();
   const requestedInitialView = window.location.hash.replace(/^#/, '');
   if (requestedInitialView && document.getElementById('view-' + requestedInitialView)) {
