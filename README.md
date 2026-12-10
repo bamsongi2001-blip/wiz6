@@ -141,3 +141,11 @@ GitHub Pages에서 바로 배포할 수 있는 정적 웹사이트입니다. 서
 - 학사 일정 메뉴를 추가했습니다. 3개 학기(각 60일), 학기 사이 20일 방학, 교내 대련, 현장학습, 마력제, 실기 평가, 중간·기말 승급 시험을 학기별로 확인할 수 있습니다.
 - 실제 달력의 기준 연도와 날짜는 세계관 설정에서 확정되지 않았으므로 일정은 학기 시작일 기준 경과 일수로 표시합니다.
 - 기존 저장 키 `alkears_portal_v1`을 유지하며 추가 메모는 기존 브라우저 데이터와 함께 저장되고 JSON 백업에도 포함됩니다.
+
+
+## v3.8 — Post-intro portal redesign
+- Rebuilt the post-intro portal shell as an arcane academy dashboard with a persistent campus navigation rail, refined masthead, dark atmospheric panels, interactive cards and consistent controls.
+- Moved the user-note compressor into its own clearly named navigation screen instead of nesting it low in the student-record page.
+- Kept the 2,000-character cap, saved extra memo, character roster and copy action.
+- Removed the curriculum's "학생 스탯 안내" subsection; editable growth parameters remain in the student record room.
+- Existing battle, exploration, exam and character data structures remain unchanged.
