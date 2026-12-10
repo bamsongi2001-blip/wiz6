@@ -20,16 +20,21 @@
       </a>
       <div class="sidebar-label">STUDENT PORTAL</div>
       <nav class="main-nav" aria-label="주 메뉴">
-        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span> 포털 홈</button>
-        <button class="nav-item" data-view="profile"><span class="nav-icon">◉</span> 학생 정보</button>
-        <button class="nav-item" data-view="aptitude"><span class="nav-icon">✧</span> 속성 적성 검사</button>
-        <button class="nav-item" data-view="curriculum"><span class="nav-icon">▤</span> 학사 안내</button>
-        <button class="nav-item" data-view="calendar"><span class="nav-icon">✦</span> 학사 일정</button>
-        <button class="nav-item" data-view="exams"><span class="nav-icon">✎</span> 시험 및 성적</button>
-        <button class="nav-item" data-view="characters"><span class="nav-icon">♙</span> 인물 사전</button>
-        <button class="nav-item" data-view="records"><span class="nav-icon">▣</span> 학생 기록실</button>
-        <button class="nav-item" data-view="battle"><span class="nav-icon">⚔</span> 전투 시뮬레이터</button>
-        <button class="nav-item" data-view="exploration"><span class="nav-icon">⌖</span> 탐험 및 수집</button>
+        <div class="nav-section-label">CAMPUS</div>
+        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span><span>포털 홈</span><kbd>01</kbd></button>
+        <button class="nav-item" data-view="calendar"><span class="nav-icon">✦</span><span>학사 일정</span><kbd>02</kbd></button>
+        <div class="nav-section-label">STUDENT</div>
+        <button class="nav-item" data-view="profile"><span class="nav-icon">◉</span><span>학생 정보</span><kbd>03</kbd></button>
+        <button class="nav-item" data-view="aptitude"><span class="nav-icon">✧</span><span>속성 적성 검사</span><kbd>04</kbd></button>
+        <button class="nav-item" data-view="records"><span class="nav-icon">▣</span><span>학생 기록실</span><kbd>05</kbd></button>
+        <button class="nav-item" data-view="usernote"><span class="nav-icon">⌘</span><span>유저노트 압축</span><kbd>06</kbd></button>
+        <div class="nav-section-label">ACADEMY</div>
+        <button class="nav-item" data-view="curriculum"><span class="nav-icon">▤</span><span>학사 안내</span><kbd>07</kbd></button>
+        <button class="nav-item" data-view="exams"><span class="nav-icon">✎</span><span>시험 및 성적</span><kbd>08</kbd></button>
+        <button class="nav-item" data-view="characters"><span class="nav-icon">♙</span><span>인물 사전</span><kbd>09</kbd></button>
+        <div class="nav-section-label">FIELD</div>
+        <button class="nav-item" data-view="battle"><span class="nav-icon">⚔</span><span>전투 시뮬레이터</span><kbd>10</kbd></button>
+        <button class="nav-item" data-view="exploration"><span class="nav-icon">⌖</span><span>탐험 및 수집</span><kbd>11</kbd></button>
       </nav>
       <div class="sidebar-bottom">
         <div class="help-card">
@@ -46,6 +51,7 @@
       <header class="topbar">
         <button class="mobile-menu" id="mobileMenu" aria-label="메뉴 열기">☰</button>
         <div class="breadcrumb"><span>ALKEARS</span><i>/</i><strong id="breadcrumbCurrent">포털 홈</strong></div>
+        <div class="topbar-location"><span class="topbar-location-dot"></span><span>THE ARCANE CAMPUS</span><i>·</i><strong>ACADEMY NETWORK</strong></div>
         <div class="topbar-right">
           <span class="system-status"><b></b> 학생 포털 운영 중</span>
           <button class="avatar-button" data-view="profile" title="학생 정보">학생</button>
@@ -103,6 +109,9 @@
             <button class="shortcut card" data-view="exams"><span>▤</span><strong>중간·기말 시험</strong><small>승급 시험지와 성적 확인</small><b>→</b></button>
             <button class="shortcut card" data-view="battle"><span>⚔</span><strong>전투 시뮬레이터</strong><small>캐릭터·몬스터와 턴제 대련</small><b>→</b></button>
             <button class="shortcut card" data-view="exploration"><span>⌖</span><strong>탐험 및 수집</strong><small>학교 곳곳의 숨겨진 마력 수집품</small><b>→</b></button>
+
+            <button class="shortcut card" data-view="calendar"><span>✦</span><strong>학사 일정</strong><small>대련·현장학습·시험 일정</small><b>→</b></button>
+            <button class="shortcut card" data-view="usernote"><span>⌘</span><strong>유저노트 압축</strong><small>2,000자 이내로 기록 정리</small><b>→</b></button>
           </div>
           <div class="notice-strip"><span class="notice-icon">!</span><p><strong>안내</strong> 이 포털은 개인 플레이 기록을 브라우저에 저장하는 초기 버전입니다. 브라우저 데이터 삭제 또는 다른 기기 사용 시 기록이 사라질 수 있으니 학생 기록실에서 JSON 백업을 보관하세요.</p></div>
         </section>
@@ -202,8 +211,7 @@
           </article>
           <div class="section-heading"><div><div class="eyebrow muted">GRADUATION</div><h2>6학년 전공 마스터</h2></div></div>
           <article class="card detail-card"><p class="detail-lead">6학년 진급 시 전공 속성을 완전히 마스터하며 스킬 개수가 추가됩니다.</p><div class="skill-summary"><div><span>불 · 물 · 나무</span><strong>각 7개</strong><small>기본 5 + 6학년 마스터 2</small></div><div><span>바람</span><strong>9개</strong><small>기본 5 + 4학년 마스터 2 + 6학년 마스터 2</small></div><div><span>땅 마스터</span><strong>9개</strong><small>기본 5 + 4학년 마스터 2 + 6학년 마스터 2</small></div><div><span>금속 선택</span><strong>7개</strong><small>기본 5 + 6학년 마스터 2</small></div></div></article>
-          <div class="section-heading"><div><div class="eyebrow muted">PLAYER STATUS</div><h2>학생 스탯 안내</h2></div></div>
-          <article class="card detail-card"><p class="detail-lead">학생의 성장 방향에 따라 각 분야의 능력치를 관리합니다. 스탯은 학생 기록실에서 직접 수정할 수 있습니다.</p><div class="stat-guide-grid"><div><strong>마나</strong><p>마법 위력, 최대 마력량, 마력 제어력</p></div><div><strong>체력</strong><p>기본 생존력과 물리 전투 지속력</p></div><div><strong>재련</strong><p>무기 성능 강화</p></div><div><strong>연금</strong><p>포션 및 특수 시약 제작</p></div><div><strong>전술</strong><p>실전 전투 효율 및 전투 선택지</p></div><div><strong>리더십</strong><p>동료 지휘, 파티 지원 및 관계 영향</p></div><div><strong>마법역사학</strong><p>시험 가산점 및 특수 탐색</p></div><div><strong>성품</strong><p>별도 조건에 사용되는 숨겨진 성장 지표</p></div></div><p class="field-note">설정 문서에는 단일 스탯 최대 100점, 최종 총합 최대 500점으로 기재되어 있으나 일반 스탯 항목 수와 총합 기준은 추가 정리가 필요합니다. 이 버전에서는 총합을 자동 계산하지 않습니다.</p></article>
+          
         </section>
 
 
@@ -278,17 +286,31 @@
           <article class="card collection-record-strip"><div><span class="mini-label">EXPLORATION RECORD</span><h3>탐험 수집 현황</h3><p id="recordCollectionSummary">수집품 0 / 20 · 탐험 지역 0 / 5</p></div><button class="subtle-button" data-view="exploration">수집 도감 열기 →</button></article>
           <article class="card collection-record-strip exam-record-strip"><div><span class="mini-label">ACADEMIC RECORD</span><h3>승급 시험 성적</h3><p id="recordExamSummaryText">중간·기말 시험 기록이 없습니다.</p></div><button class="subtle-button" data-view="exams">시험 성적 확인 →</button></article>
           
-          <article class="card usernote-panel">
+
+<article class="card form-card stats-card"><div class="card-heading"><div><span class="mini-label">GROWTH PARAMETERS</span><h2>성장 스탯</h2></div><span class="heading-symbol">✧</span></div><p class="field-note">각 항목은 0~100 범위에서 직접 수정할 수 있습니다. 성품은 별도 지표로 관리합니다.</p><div id="statFields" class="stat-fields"></div><div class="form-actions"><button class="primary-button" id="saveStats">스탯 저장 <span>→</span></button></div></article>
+          <div class="section-heading"><div><div class="eyebrow muted">DATA MANAGEMENT</div><h2>데이터 백업 및 복원</h2></div></div>
+          <article class="card detail-card backup-card"><div><h3>내 학생 기록을 안전하게 보관하세요.</h3><p>학생 정보, 스탯, 인물 사전, 전투 전적·전투 경험치, 탐험 및 수집 기록, 중간·기말 시험 성적을 JSON 파일로 저장하거나 기존 백업 파일을 불러올 수 있습니다.</p></div><div class="backup-actions"><button class="primary-button" id="exportData">JSON 백업 다운로드</button><label class="subtle-button file-button">백업 파일 가져오기<input type="file" id="importFile" accept=".json,application/json" hidden></label></div><div id="backupMessage" class="field-note" aria-live="polite"></div></article>
+          <article class="danger-zone"><div><strong>모든 포털 데이터 초기화</strong><p>이 브라우저에 저장된 학생 정보와 직접 등록한 인물 데이터가 삭제됩니다.</p></div><button class="danger-button" id="resetAll">전체 초기화</button></article>
+        </section>
+
+
+        <section class="view" id="view-usernote">
+          <div class="page-intro usernote-page-intro">
+            <div><div class="eyebrow muted">STORY MEMORY · EXPORT STATION</div><h1>유저노트 압축</h1>
+            <p>알케어스의 학생 정보와 세계관 기록을 스토리챗에 옮기기 좋은 형태로 정리합니다.</p></div>
+            <div class="usernote-page-seal"><span>⌘</span><strong>2,000</strong><small>CHARACTER LIMIT</small></div>
+          </div>
+          <div class="usernote-info-strip">
+            <span class="usernote-info-symbol">✧</span>
+            <div><strong>자동으로 모으는 정보</strong><p>학생 프로필 · 전공 · 스탯 · 대련 전적 · 탐험 수집품 · 시험 성적 · 학생/교수 명부 · 최근 기록</p></div>
+          </div>
+                    <article class="card usernote-panel">
             <div class="usernote-heading"><div><span class="mini-label">STORY / USER NOTE</span><h2>유저노트 압축</h2><p>학생 정보, 성장 스탯, 대련 전적, 탐험 수집품과 시험 성적을 한 번에 정리합니다.</p></div><div class="usernote-seal">✧</div></div>
             <label class="field usernote-extra-field"><span>추가로 기록할 설정 메모 <small>선택 사항 · 직접 입력한 내용도 압축본에 포함됩니다.</small></span><textarea id="userNoteExtra" rows="3" maxlength="3000" placeholder="예: 현재 진행 중인 사건, 인물 관계, 세계관에서 기억해야 할 추가 설정 등을 입력하세요."></textarea></label>
             <div class="usernote-actions"><button class="primary-button" type="button" id="generateUserNote">정보 압축하기 <span>✧</span></button><button class="subtle-button" type="button" id="copyUserNote">유저노트 복사</button><span class="usernote-counter" id="userNoteCount">0 / 2,000자</span></div>
             <label class="field usernote-output-field"><span>압축된 유저노트</span><textarea id="userNoteOutput" rows="10" readonly spellcheck="false" aria-label="압축된 유저노트 결과"></textarea></label>
             <p class="field-note usernote-footnote">최대 2,000자까지 생성됩니다. 내용이 길면 우선순위가 낮은 최근 기록부터 자동으로 줄이며, 복사한 내용을 스토리챗의 유저노트에 붙여넣으면 됩니다.</p>
           </article>
-<article class="card form-card stats-card"><div class="card-heading"><div><span class="mini-label">GROWTH PARAMETERS</span><h2>성장 스탯</h2></div><span class="heading-symbol">✧</span></div><p class="field-note">각 항목은 0~100 범위에서 직접 수정할 수 있습니다. 성품은 별도 지표로 관리합니다.</p><div id="statFields" class="stat-fields"></div><div class="form-actions"><button class="primary-button" id="saveStats">스탯 저장 <span>→</span></button></div></article>
-          <div class="section-heading"><div><div class="eyebrow muted">DATA MANAGEMENT</div><h2>데이터 백업 및 복원</h2></div></div>
-          <article class="card detail-card backup-card"><div><h3>내 학생 기록을 안전하게 보관하세요.</h3><p>학생 정보, 스탯, 인물 사전, 전투 전적·전투 경험치, 탐험 및 수집 기록, 중간·기말 시험 성적을 JSON 파일로 저장하거나 기존 백업 파일을 불러올 수 있습니다.</p></div><div class="backup-actions"><button class="primary-button" id="exportData">JSON 백업 다운로드</button><label class="subtle-button file-button">백업 파일 가져오기<input type="file" id="importFile" accept=".json,application/json" hidden></label></div><div id="backupMessage" class="field-note" aria-live="polite"></div></article>
-          <article class="danger-zone"><div><strong>모든 포털 데이터 초기화</strong><p>이 브라우저에 저장된 학생 정보와 직접 등록한 인물 데이터가 삭제됩니다.</p></div><button class="danger-button" id="resetAll">전체 초기화</button></article>
         </section>
 
         <section class="view" id="view-battle">
