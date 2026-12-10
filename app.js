@@ -125,6 +125,10 @@
     data.lastSaved = new Date().toISOString();
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
     renderAll();
+  const requestedInitialView = window.location.hash.replace(/^#/, '');
+  if (requestedInitialView && document.getElementById('view-' + requestedInitialView)) {
+    navigate(requestedInitialView, {fromHistory:true, skipTransition:true});
+  }
     if ($('view-profile')?.classList.contains('active')) renderProfileView();
     showToast(message);
   }
@@ -134,22 +138,70 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2300);
   }
   const $ = id => document.getElementById(id);
-  function navigate(view) {
-    document.querySelectorAll('.view').forEach(el => el.classList.toggle('active', el.id === `view-${view}`));
-    document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.view === view));
-    const label = ({home:'포털 홈',profile:'학생 정보',aptitude:'속성 적성 검사',curriculum:'학사 안내',exams:'시험 및 성적',characters:'인물 사전',records:'학생 기록실',battle:'전투 시뮬레이터',exploration:'탐험 및 수집'})[view] || '포털 홈';
-    $('breadcrumbCurrent').textContent = label;
+  let navigationSequence = 0;
+  let portalCurtain = null;
+  function getPortalCurtain() {
+    if (!portalCurtain) {
+      portalCurtain = document.createElement('div');
+      portalCurtain.className = 'portal-transition';
+      portalCurtain.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(portalCurtain);
+    }
+    return portalCurtain;
+  }
+  function navigate(view, options = {}) {
+    const target = document.getElementById('view-' + view);
+    if (!target) return;
+    const current = document.querySelector('.view.active');
     $('sidebar').classList.remove('open');
-    window.scrollTo({top:0,behavior:'smooth'});
-    if (view === 'profile') renderProfileView();
-    if (view === 'records') renderRecords();
-    if (view === 'exams') renderExams();
-    if (view === 'characters') renderCharacters();
-    if (view === 'battle') { renderBattleSetup(); renderBattleHistory(); }
-    if (view === 'exploration') renderExploration();
+    if (current === target) return;
+    const labels = {home:'포털 홈',profile:'학생 정보',aptitude:'속성 적성 검사',curriculum:'학사 안내',exams:'시험 및 성적',characters:'인물 사전',records:'학생 기록실',battle:'전투 시뮬레이터',exploration:'탐험 및 수집'};
+    const label = labels[view] || '포털 홈';
+    const sequence = ++navigationSequence;
+    const showTarget = () => {
+      if (sequence !== navigationSequence) return;
+      document.querySelectorAll('.view').forEach(el => el.classList.toggle('active', el === target));
+      document.querySelectorAll('.nav-item').forEach(el => {
+        const selected = el.dataset.view === view;
+        el.classList.toggle('active', selected);
+        if (selected) el.setAttribute('aria-current', 'page');
+        else el.removeAttribute('aria-current');
+      });
+      $('breadcrumbCurrent').textContent = label;
+      window.scrollTo({top:0, behavior: options.skipTransition ? 'auto' : 'smooth'});
+      if (view === 'profile') renderProfileView();
+      if (view === 'records') renderRecords();
+      if (view === 'exams') renderExams();
+      if (view === 'characters') renderCharacters();
+      if (view === 'battle') { renderBattleSetup(); renderBattleHistory(); }
+      if (view === 'exploration') renderExploration();
+    };
+    if (!options.fromHistory) {
+      const nextHash = '#' + view;
+      if (window.location.hash !== nextHash) {
+        window.history.pushState({view:view}, '', window.location.pathname + window.location.search + nextHash);
+      }
+    }
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (options.skipTransition || reduceMotion) { showTarget(); return; }
+    const curtain = getPortalCurtain();
+    curtain.classList.remove('is-sweeping');
+    void curtain.offsetWidth;
+    curtain.classList.add('is-sweeping');
+    document.body.classList.add('portal-switching');
+    window.setTimeout(showTarget, 245);
+    window.setTimeout(() => {
+      if (sequence !== navigationSequence) return;
+      curtain.classList.remove('is-sweeping');
+      document.body.classList.remove('portal-switching');
+    }, 790);
   }
   document.querySelectorAll('[data-view]').forEach(el => el.addEventListener('click', () => navigate(el.dataset.view)));
   $('mobileMenu').addEventListener('click', () => $('sidebar').classList.toggle('open'));
+  window.addEventListener('popstate', () => {
+    const viewFromHistory = window.location.hash.replace(/^#/, '') || 'home';
+    navigate(viewFromHistory, {fromHistory:true});
+  });
 
   function renderProfileView() {
     const p = data.profile || DEFAULT_STUDENT_PROFILE;
