@@ -850,3 +850,396 @@ html.intro-lock,html.intro-lock body { overflow:hidden; }
   display:block;
   transform:rotate(calc(var(--glyph-angle) * -1));
 }
+
+
+/* ─────────────────────────────────────────────────────────────
+   ALKEARS ARCANE PORTAL THEME · unify every screen with the intro
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --ink:#e8e2d4;
+  --muted:#a5b0c1;
+  --line:rgba(205,183,143,.20);
+  --paper:#080f1d;
+  --white:#142239;
+  --navy:#091326;
+  --navy2:#1a2c47;
+  --gold:#d5b77e;
+  --gold-pale:#2a3040;
+  --blue-pale:#1b2b43;
+  --green:#82b6a0;
+  --shadow:0 18px 48px rgba(0,0,0,.24),0 1px 0 rgba(232,210,174,.05) inset;
+  --radius:15px;
+}
+body {
+  color:var(--ink)!important;
+  background:
+    radial-gradient(ellipse at 72% 6%,rgba(64,91,128,.16),transparent 36%),
+    radial-gradient(ellipse at 8% 56%,rgba(112,86,123,.09),transparent 32%),
+    linear-gradient(180deg,#080e1a 0%,#0b1525 56%,#080f1c 100%)!important;
+}
+.sidebar {
+  background:
+    radial-gradient(ellipse at 45% 0%,rgba(91,117,154,.16),transparent 44%),
+    linear-gradient(180deg,#0d1a2d 0%,#0a1425 55%,#091222 100%)!important;
+  border-right:1px solid rgba(209,183,139,.18);
+  box-shadow:12px 0 38px rgba(0,0,0,.18);
+}
+.brand {padding-bottom:30px}
+.brand-mark {
+  border-color:rgba(219,192,145,.68)!important;color:#e4ca9b!important;
+  box-shadow:0 0 22px rgba(204,176,130,.14),inset 0 0 14px rgba(204,176,130,.08);
+}
+.brand strong {color:#f1e8d6;letter-spacing:2.8px}
+.brand small,.sidebar-label {color:#899bb5!important}
+.nav-item {
+  color:#aab8cb!important;border:1px solid transparent!important;
+  border-radius:8px!important;background:transparent!important;
+}
+.nav-item:hover {
+  color:#f4e7ce!important;background:rgba(151,174,201,.09)!important;
+  border-color:rgba(204,184,148,.12)!important;
+}
+.nav-item.active {
+  color:#fff1d5!important;
+  border-color:rgba(218,190,145,.26)!important;
+  background:linear-gradient(100deg,rgba(196,164,111,.19),rgba(97,127,164,.12))!important;
+  box-shadow:inset 3px 0 #d4b47b,0 0 22px rgba(174,143,93,.09)!important;
+}
+.nav-icon {color:#d8bd8d!important}
+.help-card {
+  background:linear-gradient(145deg,rgba(49,69,99,.72),rgba(22,37,59,.88))!important;
+  border:1px solid rgba(207,182,139,.19)!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.04),0 12px 30px rgba(0,0,0,.14);
+}
+.help-card p {color:#a9b6c8!important}
+.sidebar-foot {color:#778aa6!important}
+.main-area {background:transparent!important}
+.topbar {
+  background:rgba(9,19,34,.82)!important;
+  border-bottom:1px solid rgba(206,184,147,.17)!important;
+  box-shadow:0 8px 28px rgba(0,0,0,.13);
+}
+.breadcrumb {color:#8293aa!important}
+.breadcrumb i {color:rgba(210,188,150,.42)!important}
+.breadcrumb strong {color:#e8ddc8!important}
+.system-status {color:#a5b4c6!important}
+.system-status b {background:#7ec5a8!important;box-shadow:0 0 10px rgba(126,197,168,.75)}
+.avatar-button {
+  background:linear-gradient(145deg,#243853,#142239)!important;
+  border:1px solid rgba(218,190,145,.36)!important;color:#e5c995!important;
+  box-shadow:0 0 17px rgba(207,177,126,.08);
+}
+.mobile-menu {color:#e4d8c3!important}
+.content-wrap {margin-top:34px}
+.view.active {animation:alkePageArrive .42s cubic-bezier(.2,.72,.24,1) both}
+@keyframes alkePageArrive {from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hero-panel {
+  border:1px solid rgba(219,193,149,.27)!important;
+  background:
+    radial-gradient(circle at 82% 46%,rgba(123,151,185,.21),transparent 32%),
+    radial-gradient(ellipse at 100% 0%,rgba(205,172,120,.12),transparent 42%),
+    linear-gradient(112deg,#0e1b30 0%,#192b45 58%,#253a57 100%)!important;
+  box-shadow:0 22px 60px rgba(0,0,0,.23),inset 0 1px rgba(255,255,255,.055)!important;
+}
+.hero-panel::after {
+  content:"";position:absolute;inset:12px;border:1px solid rgba(224,202,163,.11);
+  border-radius:13px;pointer-events:none;
+}
+.hero-panel h1 {color:#f1e8d8!important;text-shadow:0 4px 28px rgba(0,0,0,.2)}
+.hero-panel h1 em {color:#e4c998!important}
+.hero-panel p {color:#b5c2d2!important}
+.hero-art {filter:drop-shadow(0 0 20px rgba(200,176,132,.18))}
+.orbit {border-color:rgba(221,199,158,.43)!important}
+.sigil,.hero-rune {text-shadow:0 0 38px rgba(212,185,135,.4)!important}
+.hero-caption {color:#9eafc4!important}
+.hero-index {color:#e0c99f!important}
+.eyebrow,.mini-label {color:#c7ad80!important}
+.eyebrow span {background:#d7ba88!important}
+.section-heading h2,.page-intro h1,.card-heading h2,.profile-section-heading h2 {
+  color:#f0e7d8!important;text-shadow:0 2px 20px rgba(174,146,103,.08);
+}
+.updated-label {color:#90a0b6!important}
+.card,.character-card,.exam-choice-card,.records-summary,.detail-card,.profile-detail-card,.profile-stats-card,
+.quiz-card,.quiz-result-card,.form-card,.exploration-panel,.exam-overview-card,.battle-setup-card,
+.battle-controls-card,.battle-log-card,.battle-rule-card,.calendar-event-detail,.usernote-panel {
+  color:var(--ink)!important;
+  background:
+    linear-gradient(145deg,rgba(25,42,65,.97),rgba(15,29,48,.98))!important;
+  border:1px solid rgba(204,181,142,.20)!important;
+  box-shadow:0 15px 40px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.035)!important;
+}
+.student-card,.quick-card {background:linear-gradient(145deg,rgba(25,42,65,.97),rgba(15,29,48,.98))!important}
+.accent-card {background:linear-gradient(145deg,rgba(45,54,72,.98),rgba(25,37,57,.98))!important}
+.card-topline,.profile-section-heading {color:#e7dcc8}
+.status-pill {background:rgba(154,173,198,.12)!important;color:#aab8c9!important;border:1px solid rgba(173,190,211,.12)}
+.status-pill.complete {background:rgba(92,151,126,.15)!important;color:#9fd1b9!important}
+.student-monogram,.profile-portrait-frame,.profile-crest {
+  background:linear-gradient(145deg,#31435d,#172941)!important;
+  border:1px solid rgba(211,185,139,.25);
+  color:#e4c895!important;
+}
+.student-identity h3,.quick-card h3,.shortcut strong,.records-summary h2,.backup-card h3,
+.subject-card h3,.info-tile h3,.empty-state h3,.character-card h3 {color:#eee5d5!important}
+.student-identity p,.quick-card p,.shortcut small,.data-pair span,.detail-lead,
+.info-tile p,.subject-card p,.special-item p,.stat-guide-grid p,.page-intro p,
+.records-summary>p,.field-note,.notice-strip p,.backup-card p,.empty-state p {color:#a1afc2!important}
+.data-pair strong,.summary-bottom strong {color:#e5d0a9!important}
+.student-divider {background:rgba(211,190,155,.17)!important}
+.primary-button {
+  position:relative;color:#fff4df!important;
+  border:1px solid rgba(235,208,164,.5)!important;border-radius:5px!important;
+  background:linear-gradient(105deg,#8e7048 0%,#c0a070 48%,#8d7048 100%)!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.2),0 0 20px rgba(203,172,119,.11),inset 0 1px rgba(255,255,255,.2)!important;
+  transition:transform .22s ease,filter .22s ease,box-shadow .22s ease!important;
+}
+.primary-button:hover {
+  filter:brightness(1.12)!important;transform:translateY(-2px)!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.24),0 0 28px rgba(222,191,139,.2)!important;
+}
+.subtle-button {
+  color:#d4c5a9!important;background:rgba(124,150,181,.10)!important;
+  border:1px solid rgba(204,184,149,.28)!important;border-radius:5px!important;
+}
+.subtle-button:hover {background:rgba(164,184,209,.16)!important;border-color:rgba(225,201,159,.48)!important}
+.text-button {color:#d6b982!important}
+.text-button:hover {color:#ffebc9!important;text-shadow:0 0 14px rgba(216,188,139,.27)}
+.shortcut {
+  color:#e9e0d2!important;background:linear-gradient(145deg,rgba(26,43,66,.96),rgba(15,29,47,.97))!important;
+  border:1px solid rgba(202,181,145,.18)!important;
+}
+.shortcut>span,.shortcut b,.line-icon {color:#d9bd89!important}
+.shortcut:hover,.quick-card:hover,.student-card:hover,.info-tile:hover,.subject-card:hover {
+  transform:translateY(-3px);border-color:rgba(222,195,151,.48)!important;
+  box-shadow:0 20px 42px rgba(0,0,0,.25),0 0 20px rgba(186,157,112,.08)!important;
+}
+.notice-strip {
+  color:#d8cfbd!important;background:rgba(42,52,65,.55)!important;
+  border:1px solid rgba(203,181,141,.19)!important;
+}
+.notice-icon {background:rgba(193,160,108,.18)!important;color:#e0c28e!important}
+.notice-strip strong {color:#e8d6b6!important}
+.page-intro h1 {font-family:'Gowun Batang',serif}
+.form-card,.detail-card {background:linear-gradient(145deg,rgba(25,42,65,.97),rgba(15,29,48,.98))!important}
+.field,.field label,.stat-field label {color:#bdc8d7!important}
+.field input,.field select,.field textarea,.archive-toolbar input,.archive-toolbar select,
+.stat-field input,.school-life-input,#calendarGradeSelect,#userNoteExtra,#userNoteOutput {
+  color:#e7e0d4!important;background:#0b1729!important;
+  border:1px solid rgba(194,176,145,.26)!important;border-radius:5px!important;
+}
+.field input::placeholder,.field textarea::placeholder {color:#76879e!important}
+.field input:focus,.field select:focus,.field textarea:focus,.archive-toolbar input:focus,
+#calendarGradeSelect:focus,#userNoteExtra:focus {
+  border-color:rgba(222,192,143,.68)!important;box-shadow:0 0 0 3px rgba(194,164,112,.12)!important;
+}
+.quiz-intro {background:linear-gradient(120deg,#1d304a,#17263e)!important;border:1px solid rgba(204,181,142,.2)!important}
+.quiz-orb,.result-seal {background:radial-gradient(circle,#354c69,#192d48)!important;color:#e5c991!important;border:1px solid rgba(217,191,145,.32)}
+.quiz-intro h2,.quiz-card h2,.result-top h2 {color:#f1e5d0!important}
+.quiz-intro p,.result-top p {color:#a7b4c5!important}
+.quiz-option {
+  color:#d1d9e2!important;background:rgba(7,17,31,.55)!important;
+  border:1px solid rgba(191,182,165,.18)!important;
+}
+.quiz-option:hover,.quiz-option.selected {
+  color:#f6e8cc!important;background:rgba(171,142,94,.15)!important;
+  border-color:rgba(216,187,140,.5)!important;
+}
+.option-marker {color:#ccb78e!important;border-color:rgba(205,185,149,.25)!important}
+.progress-track,.result-track,.weight-bar,.profile-stat-track,.resource-track,.hp-track,.mp-track {
+  background:rgba(153,172,195,.16)!important;
+}
+.progress-fill,.result-track i,.weight-bar i {background:linear-gradient(90deg,#7f9bb9,#d0b17a)!important}
+.curriculum-hero {
+  border:1px solid rgba(211,186,142,.22)!important;
+  background:
+    radial-gradient(circle at 90% 50%,rgba(167,189,213,.19),transparent 25%),
+    linear-gradient(110deg,#10213a,#263b57)!important;
+}
+.info-tile,.subject-card,.special-item,.skill-summary>div,.stat-guide-grid>div,.result-panel {
+  background:rgba(7,17,31,.34)!important;border:1px solid rgba(194,176,145,.17)!important;
+}
+.special-item,.stat-guide-grid>div {border-color:rgba(194,176,145,.17)!important}
+.weight-row small,.skill-summary span,.skill-summary small {color:#9cabc0!important}
+.weight-value,.skill-summary strong {color:#e2c58e!important}
+.caution-note {background:rgba(176,112,87,.14)!important;color:#e2b29e!important;border:1px solid rgba(193,125,99,.2)}
+.subject-icon.fire,.subject-icon.metal,.subject-icon.potion,.subject-icon.tactics,.subject-icon.history {
+  background:rgba(133,158,184,.13)!important;color:#dfc69c!important;border:1px solid rgba(204,181,142,.2)
+}
+.archive-toolbar input,.archive-toolbar select {background:#0d192b!important;color:#e2ded4!important}
+.character-section-heading h2 {color:#eadfc9!important}
+.character-section-heading p {color:#97a7bc!important}
+.character-card,.character-section,.character-card-info {
+  background:linear-gradient(145deg,rgba(24,41,64,.98),rgba(13,27,45,.99))!important;
+  color:#e9e1d3!important;border-color:rgba(205,183,143,.23)!important;
+}
+#view-characters .character-card {background:linear-gradient(145deg,#1a2d46,#0e1b2e)!important;border-color:rgba(206,183,144,.23)!important}
+#view-characters .character-card h3 {color:#f0e4ce!important}
+#view-characters .character-fact-row {border-color:rgba(201,182,151,.16)!important}
+#view-characters .character-fact-row dt {color:#98a8be!important}
+#view-characters .character-fact-row dd {color:#e3d6bd!important}
+#view-characters .character-card .character-placeholder {background:#273c58!important;color:#e0c18b!important}
+.element-tag {color:#e3c995!important;background:rgba(187,154,102,.14)!important;border:1px solid rgba(203,175,128,.2)}
+.empty-state {background:rgba(13,28,46,.85)!important;color:#e6dfd4!important;border-color:rgba(203,181,143,.26)!important}
+.modal-backdrop {background:rgba(2,7,14,.78)!important;backdrop-filter:blur(8px)!important}
+.modal-panel {
+  background:linear-gradient(145deg,#1b2e48,#101f34)!important;
+  border:1px solid rgba(211,186,142,.28)!important;color:#e9e1d3!important;
+}
+.modal-head h2 {color:#f0e5d1!important}
+.icon-button {background:rgba(137,162,190,.14)!important;color:#d9c6a5!important}
+.profile-hero-card {
+  background:radial-gradient(circle at 85% 40%,rgba(137,168,196,.21),transparent 26%),linear-gradient(112deg,#14263f,#243955)!important;
+  border:1px solid rgba(205,183,143,.25)!important;
+}
+.profile-hero-copy h2,.profile-fact strong,.profile-major-panel strong {color:#f1e6d3!important}
+.profile-hero-copy p,.profile-fact span,.profile-elective-item span,.profile-stat-caption,.profile-stat-note {color:#9dacc0!important}
+.profile-pills span,.profile-status-line span,.profile-elective-item {
+  color:#e4d2ae!important;background:rgba(7,18,33,.35)!important;border-color:rgba(211,185,141,.23)!important;
+}
+.profile-major-panel {background:rgba(8,18,32,.35)!important;border:1px solid rgba(205,183,143,.19)!important}
+.profile-stat-item,.profile-stat-track {background:rgba(142,164,190,.12)!important}
+.records-summary,.collection-record-strip,.backup-card {border-color:rgba(204,181,142,.20)!important}
+.battle-counts div {border-color:rgba(204,181,142,.17)!important}
+.battle-counts strong,.stat-field output {color:#e6c993!important}
+.stat-field input {background:#0a1729!important;color:#f0e4d0!important;border-color:rgba(194,176,145,.26)!important}
+.danger-zone {border-color:rgba(204,181,142,.16)!important}
+.danger-zone strong {color:#dba99a!important}
+.danger-zone p {color:#96a5b8!important}
+.danger-button {background:rgba(153,80,74,.13)!important;border-color:rgba(207,132,122,.27)!important;color:#e3aaa0!important}
+.main-footer {color:#778aa3!important;border-color:rgba(205,183,143,.17)!important}
+.toast {background:linear-gradient(110deg,#283d59,#17283f)!important;border:1px solid rgba(214,190,149,.3)!important;color:#f2e5cf!important}
+
+/* CALENDAR */
+.calendar-page-intro {display:flex;justify-content:space-between;align-items:center;gap:20px}
+.calendar-seal {
+  display:grid;place-items:center;min-width:112px;min-height:112px;border-radius:50%;
+  border:1px solid rgba(213,187,141,.35);box-shadow:0 0 28px rgba(201,171,121,.10),inset 0 0 25px rgba(201,171,121,.08);
+  color:#d8bd8b;background:radial-gradient(circle,rgba(175,151,112,.13),rgba(20,35,56,.25) 70%);
+}
+.calendar-seal span {font-size:30px;line-height:1}
+.calendar-seal strong {font-size:11px;letter-spacing:2px}
+.calendar-seal small {font-size:7px;letter-spacing:2px;color:#91a2b9}
+.calendar-overview {
+  display:flex;align-items:center;justify-content:space-between;gap:28px;padding:25px 28px;
+  background:radial-gradient(circle at 95% 45%,rgba(169,192,215,.14),transparent 25%),linear-gradient(120deg,#152943,#1c304b)!important;
+}
+.calendar-overview h2 {font-family:'Gowun Batang',serif;color:#f0e5d0;font-size:22px;margin:8px 0}
+.calendar-overview p {max-width:540px;color:#a6b4c6;font-size:11px;line-height:1.8;margin:0}
+.calendar-cycle {display:flex;align-items:center;gap:15px;flex:none}
+.calendar-cycle div {display:grid;gap:3px;text-align:center}
+.calendar-cycle strong {font-family:'Gowun Batang',serif;font-size:29px;color:#e4c58f}
+.calendar-cycle span {font-size:9px;color:#9fadc0}
+.calendar-cycle i {width:1px;height:36px;background:rgba(209,185,141,.26)}
+.calendar-toolbar {display:flex;align-items:center;justify-content:space-between;gap:18px;margin:25px 0 27px}
+.calendar-grade-control {display:grid;gap:7px;color:#aab7c8;font-size:10px}
+.calendar-grade-control select {min-width:110px;padding:10px 12px;border-radius:5px}
+.calendar-semester-tabs {display:flex;gap:6px;padding:5px;border:1px solid rgba(203,180,141,.19);background:rgba(10,21,36,.72);border-radius:7px}
+.calendar-semester-tabs button {
+  border:1px solid transparent;background:transparent;color:#9dacc0;padding:10px 22px;border-radius:4px;
+  font-size:11px;transition:all .22s ease;
+}
+.calendar-semester-tabs button:hover {color:#f1e2c4;background:rgba(169,188,212,.08)}
+.calendar-semester-tabs button.active {
+  color:#f6e7c9;border-color:rgba(223,196,151,.34);
+  background:linear-gradient(110deg,rgba(176,145,98,.25),rgba(97,129,165,.16));
+  box-shadow:0 0 18px rgba(196,165,111,.09);
+}
+.calendar-semester-heading {display:flex;justify-content:space-between;align-items:end;margin:0 2px 15px}
+.calendar-semester-heading h2 {font-family:'Gowun Batang',serif;color:#f0e6d5;font-size:24px;margin:7px 0 4px}
+.calendar-semester-heading p {margin:0;color:#9baac0;font-size:11px}
+.calendar-day-range {font-size:9px;letter-spacing:2px;color:#d3b887;padding:8px 10px;border:1px solid rgba(211,184,135,.22);background:rgba(172,143,99,.08)}
+.calendar-layout {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:15px;align-items:start}
+.calendar-timeline {display:grid;gap:9px}
+.calendar-event-card {
+  display:grid;grid-template-columns:64px 1fr 22px;align-items:center;gap:15px;width:100%;
+  min-height:82px;padding:12px 17px;text-align:left;border-radius:8px;
+  background:linear-gradient(120deg,rgba(23,41,64,.96),rgba(13,27,46,.97));
+  border:1px solid rgba(201,180,145,.16);color:#e9e0d3;
+  transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease;
+}
+.calendar-event-card:hover {transform:translateX(3px);border-color:rgba(222,195,151,.42);background:linear-gradient(120deg,rgba(37,58,83,.98),rgba(17,34,55,.98))}
+.calendar-event-card.selected {
+  border-color:rgba(225,195,145,.55);box-shadow:inset 3px 0 #d7b77d,0 0 24px rgba(184,152,102,.08);
+  background:linear-gradient(110deg,rgba(66,69,75,.64),rgba(25,43,65,.98));
+}
+.calendar-event-day {display:grid;justify-items:center;border-right:1px solid rgba(207,184,144,.2);padding-right:12px}
+.calendar-event-day small {font-size:8px;letter-spacing:1.5px;color:#899bb3}
+.calendar-event-day strong {font-family:'Gowun Batang',serif;font-size:27px;line-height:1.2;color:#e2c38f}
+.calendar-event-copy {display:grid;gap:3px}
+.calendar-event-tag {font-size:8px;letter-spacing:1.3px;color:#cbb181}
+.calendar-event-copy strong {font-size:12px;color:#efe5d6;font-weight:700}
+.calendar-event-copy>small:last-child {font-size:9px;color:#91a1b7}
+.calendar-event-arrow {color:#d5b881;font-size:16px;text-align:right}
+.calendar-event-card.duel .calendar-event-tag {color:#db9b8d}
+.calendar-event-card.exam .calendar-event-tag,.calendar-event-card.test .calendar-event-tag {color:#e4bd83}
+.calendar-event-card.field .calendar-event-tag {color:#9fc3bb}
+.calendar-event-card.festival .calendar-event-tag {color:#c6a8dc}
+.calendar-event-detail {position:sticky;top:90px;min-height:330px;padding:23px}
+.calendar-detail-icon {
+  width:58px;height:58px;display:grid;place-items:center;margin:24px 0 19px;border-radius:50%;
+  border:1px solid rgba(217,190,145,.35);color:#e5c895;font-size:28px;
+  background:radial-gradient(circle,rgba(193,163,112,.22),rgba(31,49,72,.24));
+  box-shadow:0 0 25px rgba(201,171,121,.09);
+}
+.calendar-event-detail h3 {font-family:'Gowun Batang',serif;font-size:22px;color:#f1e5d2;margin:0 0 11px}
+.calendar-event-detail p {font-size:11px;color:#aab7c8;line-height:1.9;margin:0}
+.calendar-detail-place {display:flex;justify-content:space-between;gap:10px;margin-top:25px;padding-top:14px;border-top:1px solid rgba(208,185,146,.17);font-size:10px}
+.calendar-detail-place span {color:#91a0b5}
+.calendar-detail-place strong {color:#e3c998;font-weight:600;text-align:right}
+.calendar-break-banner {
+  display:flex;align-items:center;gap:15px;margin-top:17px;padding:15px 19px;
+  border:1px solid rgba(202,180,142,.19);border-radius:7px;
+  background:linear-gradient(100deg,rgba(66,73,79,.36),rgba(24,42,62,.6));
+}
+.calendar-break-banner>span {font-size:24px;color:#e1c28e}
+.calendar-break-banner strong {font-size:11px;color:#e9d9bc}
+.calendar-break-banner p {font-size:10px;color:#9ba9bc;margin:4px 0 0}
+.calendar-break-banner.hidden {display:none}
+
+/* USER NOTE COMPRESSOR */
+.usernote-panel {padding:24px 26px;margin:18px 0 4px}
+.usernote-heading {display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.usernote-heading h2 {font-family:'Gowun Batang',serif;color:#efe4d2;font-size:22px;margin:6px 0}
+.usernote-heading p {color:#a2b0c2;font-size:10px;margin:0;line-height:1.7}
+.usernote-seal {
+  width:58px;height:58px;display:grid;place-items:center;border-radius:50%;
+  border:1px solid rgba(216,188,140,.32);color:#e1c28e;font-size:26px;
+  background:radial-gradient(circle,rgba(193,163,112,.2),rgba(31,49,72,.2));
+}
+.usernote-extra-field {margin:0 0 13px}
+.usernote-extra-field>span small {display:block;font-weight:400;color:#8fa0b6;font-size:9px;margin-top:4px}
+.usernote-actions {display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0 14px}
+.usernote-counter {margin-left:auto;color:#d6bd8d;font-size:10px;font-variant-numeric:tabular-nums}
+.usernote-output-field {margin:0}
+#userNoteOutput {font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;line-height:1.7;resize:vertical;white-space:pre-wrap}
+.usernote-footnote {margin-top:9px}
+#generateUserNote:disabled,#copyUserNote:disabled {opacity:.45;cursor:not-allowed}
+
+@media(max-width:980px) {
+  .calendar-layout {grid-template-columns:1fr}
+  .calendar-event-detail {position:relative;top:auto;min-height:0}
+  .calendar-detail-icon {margin:14px 0}
+  .calendar-overview {align-items:flex-start;flex-direction:column}
+}
+@media(max-width:760px) {
+  .calendar-page-intro {align-items:flex-start}
+  .calendar-seal {min-width:82px;min-height:82px}
+  .calendar-seal strong {font-size:9px}
+  .calendar-overview {padding:20px}
+  .calendar-cycle {width:100%;justify-content:space-around;gap:8px}
+  .calendar-toolbar {align-items:flex-start;flex-direction:column}
+  .calendar-semester-tabs {width:100%}
+  .calendar-semester-tabs button {flex:1;padding:10px 8px}
+  .calendar-semester-heading {align-items:flex-start;gap:10px}
+  .calendar-semester-heading h2 {font-size:20px}
+  .calendar-day-range {white-space:nowrap}
+  .calendar-event-card {grid-template-columns:52px minmax(0,1fr) 16px;gap:10px;padding:11px}
+  .calendar-event-day strong {font-size:23px}
+  .calendar-event-copy strong {font-size:11px}
+  .usernote-panel {padding:19px}
+  .usernote-actions {align-items:stretch}
+  .usernote-actions button {flex:1}
+  .usernote-counter {width:100%;text-align:right}
+}
+@media (prefers-reduced-motion:reduce) {
+  .view.active,.shortcut,.quick-card,.student-card,.info-tile,.subject-card,.calendar-event-card,.nav-item {animation:none!important;transition:none!important}
+}
