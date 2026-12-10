@@ -828,3 +828,25 @@ html.intro-lock,html.intro-lock body { overflow:hidden; }
   }
   .academy-intro.is-entering {animation-duration:.01ms !important}
 }
+
+
+/* Rune glyphs are positioned individually around the seal. */
+.academy-rune-stage > .rune-glyph {
+  display:block;
+  transform:none;
+}
+.academy-rune-stage .rune-glyph-position {
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:start center;
+  color:rgba(237,213,172,.88);
+  font-family:'Gowun Batang',serif;
+  font-size:clamp(11px,1.25vw,16px);
+  text-shadow:0 0 12px rgba(232,202,150,.7);
+  transform:rotate(var(--glyph-angle)) translateY(8%);
+}
+.academy-rune-stage .rune-glyph-position > span {
+  display:block;
+  transform:rotate(calc(var(--glyph-angle) * -1));
+}
