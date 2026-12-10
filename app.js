@@ -491,6 +491,15 @@
       add(line, 110);
     });
 
+    const roster = (Array.isArray(data.characters) ? data.characters : []).slice(0,30).map(entry => {
+      const category = inferCharacterCategory(entry) === 'faculty' ? '교' : '학';
+      const property = entry.propertyLabel || entry.element || '미기재';
+      const gender = entry.gender === '여성' ? 'F' : entry.gender === '남성' ? 'M' : '?';
+      const mbti = entry.mbti && entry.mbti !== '미기재' ? entry.mbti : '';
+      const enneagram = entry.enneagram && entry.enneagram !== '미기재' ? entry.enneagram : '';
+      return entry.name + '(' + [category,property,gender,mbti,enneagram].filter(Boolean).join('/') + ')';
+    });
+    if (roster.length) add('인물 명부:' + roster.join('·'), 520);
     const itemMap = new Map(EXPLORATION_AREAS.flatMap(area => area.items.map(item => [item.id, {item, area:area.name}])));
     const discoveredNames = collected.map(id => {
       const found = itemMap.get(id);
