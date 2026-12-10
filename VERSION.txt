@@ -1,2 +1,2 @@
-ALKEARS PORTAL v3.7
-Arcane fantasy UI theme, 2000-character user-note compressor, interactive three-semester academic calendar.
+ALKEARS PORTAL v3.8
+Post-intro arcane UI rebuild, dedicated user-note screen, curriculum stat-guide section removed.
