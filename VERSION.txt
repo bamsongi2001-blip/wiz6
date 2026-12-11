@@ -1,2 +1,2 @@
-ALKEARS PORTAL v3.17
-Unified portal typography, alignment, spacing rhythm, cards, forms, navigation and responsive layout.
+ALKEARS PORTAL v3.18
+Fixed mobile overflow and spacing on home hero, calendar headers, semester metrics, and user-note forms based on iPhone screenshots.

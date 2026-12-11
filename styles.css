@@ -2833,3 +2833,370 @@ button,input,select,textarea { max-width:100%; }
   .shortcut-grid { grid-template-columns:minmax(0,1fr); }
   .section-heading h2 { font-size:17px; }
 }
+
+
+/* v3.18 — mobile layout corrections based on iPhone screenshots */
+@media (max-width: 760px) {
+  html, body { width:100%; max-width:100%; overflow-x:clip; }
+  .app-shell, .main-area, .content-wrap, .view, .view.active {
+    width:100%; max-width:100%; min-width:0;
+  }
+  .content-wrap {
+    width:calc(100% - 24px)!important;
+    max-width:720px!important;
+    margin:18px auto 34px!important;
+    padding:0!important;
+  }
+  .view > * { max-width:100%; }
+  .view.active p, .view.active h1, .view.active h2, .view.active h3,
+  .view.active label, .view.active small, .view.active strong {
+    min-width:0;
+    overflow-wrap:break-word;
+  }
+
+  /* Home hero: reserve a separate footer lane for the page index. */
+  #view-home .hero-panel {
+    min-height:350px!important;
+    height:auto!important;
+    padding:25px 18px 68px!important;
+    align-items:flex-start!important;
+  }
+  #view-home .hero-copy {
+    width:min(100%, 520px);
+    max-width:100%;
+    min-width:0;
+    padding-bottom:12px;
+  }
+  #view-home .hero-panel h1 {
+    max-width:12ch;
+    font-size:clamp(26px,7vw,32px)!important;
+    line-height:1.38!important;
+    overflow-wrap:normal;
+  }
+  #view-home .hero-panel p {
+    max-width:31ch;
+    font-size:13px!important;
+    line-height:1.8!important;
+  }
+  #view-home .hero-panel .primary-button {
+    max-width:100%;
+    margin-bottom:2px;
+  }
+  #view-home .hero-index {
+    left:18px!important;
+    bottom:17px!important;
+    z-index:3;
+    line-height:1.2;
+  }
+  #view-home .hero-art {
+    right:-82px!important;
+    top:60%!important;
+    width:220px;
+    height:210px;
+    opacity:.17!important;
+    pointer-events:none;
+  }
+  #view-home .hero-caption { right:4px; max-width:80px; }
+
+  /* Page introductions with a decorative seal: text must shrink before the seal. */
+  .calendar-page-intro, .usernote-page-intro {
+    display:flex!important;
+    flex-flow:row nowrap!important;
+    align-items:flex-start!important;
+    gap:12px!important;
+    width:100%;
+  }
+  .calendar-page-intro > div:first-child,
+  .usernote-page-intro > div:first-child {
+    flex:1 1 0%!important;
+    min-width:0!important;
+    max-width:100%;
+  }
+  .calendar-page-intro h1, .usernote-page-intro h1 {
+    max-width:100%;
+    line-height:1.32!important;
+    overflow-wrap:normal;
+  }
+  .calendar-page-intro p, .usernote-page-intro p {
+    max-width:100%!important;
+    overflow-wrap:break-word;
+    word-break:keep-all;
+  }
+  .calendar-seal {
+    flex:0 0 64px!important;
+    width:64px!important;
+    min-width:64px!important;
+    height:64px!important;
+    min-height:64px!important;
+    margin-top:2px;
+  }
+  .calendar-seal span { font-size:22px!important; }
+  .calendar-seal strong { font-size:8px!important; letter-spacing:1.2px!important; }
+  .calendar-seal small { font-size:6px!important; letter-spacing:1px!important; }
+  .usernote-page-seal {
+    flex:0 0 62px!important;
+    width:62px!important;
+    height:62px!important;
+    margin-top:2px;
+  }
+  .usernote-page-seal span { font-size:16px!important; }
+  .usernote-page-seal strong { font-size:14px!important; }
+  .usernote-page-seal small {
+    font-size:5px!important;
+    letter-spacing:.8px!important;
+    text-align:center;
+  }
+
+  /* Calendar: separate semester heading and badge, use a true three-column metric row. */
+  .calendar-overview {
+    width:100%;
+    min-width:0;
+    padding:18px!important;
+    gap:18px!important;
+  }
+  .calendar-overview > div:first-child { width:100%; min-width:0; }
+  .calendar-overview h2 { font-size:19px!important; line-height:1.4!important; }
+  .calendar-overview p { max-width:100%!important; font-size:12px!important; line-height:1.75!important; }
+  .calendar-cycle {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr) 1px minmax(0,1fr)!important;
+    align-items:center!important;
+    justify-content:stretch!important;
+    width:100%!important;
+    gap:0!important;
+    flex:none!important;
+  }
+  .calendar-cycle > div { min-width:0; justify-items:center; text-align:center; }
+  .calendar-cycle strong { font-size:26px!important; line-height:1.2; }
+  .calendar-cycle span { font-size:10px!important; white-space:normal; }
+  .calendar-cycle > i { width:1px!important; height:32px!important; }
+  .calendar-toolbar {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:12px!important;
+    width:100%;
+  }
+  .calendar-grade-control { width:100%; min-width:0; }
+  #calendarGradeSelect { width:100%; max-width:100%; min-height:44px; }
+  .calendar-semester-tabs {
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    width:100%!important;
+    gap:4px!important;
+    padding:4px!important;
+  }
+  .calendar-semester-tabs button {
+    min-width:0;
+    min-height:44px;
+    padding:9px 4px!important;
+    font-size:12px!important;
+    white-space:nowrap;
+  }
+  .calendar-semester-heading {
+    display:flex!important;
+    flex-flow:row wrap!important;
+    align-items:flex-start!important;
+    gap:9px!important;
+    width:100%;
+  }
+  .calendar-semester-heading > div {
+    flex:1 1 100%!important;
+    width:100%;
+    min-width:0;
+  }
+  .calendar-semester-heading h2 {
+    font-size:19px!important;
+    line-height:1.4!important;
+    overflow-wrap:break-word;
+  }
+  .calendar-semester-heading p { font-size:12px!important; line-height:1.7!important; }
+  .calendar-day-range {
+    align-self:flex-start;
+    margin-left:auto;
+    white-space:nowrap;
+    font-size:9px!important;
+  }
+
+  /* User note: keep the seal beside the heading; never let it fall under the text. */
+  #view-usernote .usernote-info-strip {
+    align-items:flex-start!important;
+    gap:11px!important;
+    padding:13px!important;
+  }
+  #view-usernote .usernote-info-strip > .usernote-info-symbol {
+    flex:0 0 36px;
+    width:36px;
+    height:36px;
+  }
+  #view-usernote .usernote-info-strip > div {
+    flex:1 1 0;
+    min-width:0!important;
+    width:auto;
+  }
+  #view-usernote .usernote-info-strip strong {
+    display:block;
+    font-size:11px!important;
+    line-height:1.5;
+  }
+  #view-usernote .usernote-info-strip p {
+    font-size:10px!important;
+    line-height:1.7!important;
+    white-space:normal;
+    overflow-wrap:break-word;
+    word-break:keep-all;
+  }
+  #view-usernote .usernote-panel { padding:15px!important; }
+  #view-usernote .usernote-heading {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) 42px!important;
+    align-items:start!important;
+    gap:10px!important;
+    margin-bottom:18px!important;
+  }
+  #view-usernote .usernote-heading > div:first-child {
+    min-width:0!important;
+    width:auto;
+  }
+  #view-usernote .usernote-heading .mini-label {
+    display:block;
+    line-height:1.5;
+  }
+  #view-usernote .usernote-heading h2 {
+    font-size:19px!important;
+    line-height:1.35!important;
+    margin:6px 0 8px!important;
+  }
+  #view-usernote .usernote-heading p {
+    font-size:12px!important;
+    line-height:1.7!important;
+    overflow-wrap:break-word;
+    word-break:keep-all;
+  }
+  #view-usernote .usernote-seal {
+    width:42px!important;
+    height:42px!important;
+    min-width:42px;
+    margin:20px 0 0!important;
+    font-size:20px!important;
+  }
+  #view-usernote .usernote-extra-field,
+  #view-usernote .usernote-output-field {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:8px!important;
+    width:100%;
+    min-width:0;
+  }
+  #view-usernote .usernote-extra-field > span,
+  #view-usernote .usernote-output-field > span {
+    display:block;
+    min-width:0;
+    font-size:12px!important;
+    line-height:1.55!important;
+    overflow-wrap:break-word;
+  }
+  #view-usernote .usernote-extra-field > span small {
+    display:block;
+    margin-top:4px;
+    font-size:10px!important;
+    line-height:1.55!important;
+  }
+  #view-usernote textarea,
+  #view-usernote #userNoteExtra,
+  #view-usernote #userNoteOutput {
+    display:block;
+    box-sizing:border-box!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    min-height:132px!important;
+    padding:12px 13px!important;
+    font-family:'Noto Sans KR',sans-serif!important;
+    font-size:14px!important;
+    font-weight:400!important;
+    line-height:1.65!important;
+    letter-spacing:0!important;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+    word-break:normal;
+    resize:vertical;
+  }
+  #view-usernote #userNoteOutput { min-height:230px!important; }
+  #view-usernote textarea::placeholder {
+    font-family:'Noto Sans KR',sans-serif!important;
+    font-size:13px!important;
+    font-weight:400!important;
+    line-height:1.65!important;
+    letter-spacing:0!important;
+    color:#91a2b8!important;
+    opacity:1;
+  }
+  #view-usernote .usernote-actions {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:9px!important;
+    width:100%;
+    margin:12px 0 16px;
+  }
+  #view-usernote .usernote-actions button {
+    width:100%!important;
+    min-width:0!important;
+    min-height:46px!important;
+    margin:0!important;
+  }
+  #view-usernote .usernote-counter {
+    display:block;
+    width:100%;
+    text-align:right;
+    line-height:1.5;
+  }
+  #view-usernote .usernote-footnote {
+    font-size:11px!important;
+    line-height:1.7!important;
+    overflow-wrap:break-word;
+  }
+
+  /* Keep common cards, forms and data fields inside the phone viewport. */
+  .section-heading, .card-heading, .profile-section-heading,
+  .battle-arena-heading, .music-section-heading, .records-top,
+  .exam-workspace-head, .exploration-panel-heading {
+    min-width:0;
+    gap:10px;
+  }
+  .section-heading h2, .card-heading h2, .profile-section-heading h2 {
+    max-width:100%;
+    overflow-wrap:break-word;
+  }
+  .field, .field > *, .form-grid > *, .stat-fields > *,
+  .character-grid > *, .dashboard-grid > *, .shortcut-grid > * {
+    min-width:0!important;
+    max-width:100%;
+  }
+  .field input, .field select, .field textarea,
+  .archive-toolbar input, .archive-toolbar select {
+    box-sizing:border-box!important;
+    width:100%;
+    max-width:100%;
+  }
+  .archive-toolbar { width:100%; min-width:0; }
+  .archive-toolbar > * { min-width:0; max-width:100%; }
+  .table-wrap, .table-scroll, .records-table-wrap {
+    width:100%; max-width:100%; overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+}
+@media (max-width: 390px) {
+  #view-home .hero-panel {
+    min-height:365px!important;
+    padding-left:16px!important;
+    padding-right:16px!important;
+  }
+  #view-home .hero-panel h1 { font-size:25px!important; }
+  .calendar-page-intro,.usernote-page-intro { gap:9px!important; }
+  .calendar-seal { flex-basis:58px!important; width:58px!important; min-width:58px!important; height:58px!important; min-height:58px!important; }
+  .usernote-page-seal { flex-basis:56px!important; width:56px!important; height:56px!important; }
+  #view-usernote .usernote-heading { grid-template-columns:minmax(0,1fr) 38px!important; }
+  #view-usernote .usernote-seal { width:38px!important; height:38px!important; min-width:38px; }
+  .calendar-cycle strong { font-size:24px!important; }
+  .calendar-semester-tabs button { font-size:11px!important; }
+}
