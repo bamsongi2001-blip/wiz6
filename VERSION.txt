@@ -1,2 +1,2 @@
-ALKEARS PORTAL v3.11
-Corrected Gail Hayden gender, removed Kei Pshi, and restricted user notes to user-only information.
+ALKEARS PORTAL v3.12
+Added situation-based soundtrack playlists and a living-grimoire portal opening sequence.
