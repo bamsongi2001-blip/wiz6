@@ -11,10 +11,16 @@
   root.innerHTML = [
     '<canvas class="intro-star-canvas" id="introStarCanvas" aria-hidden="true"></canvas>',
     '<div class="intro-ambient-glow" aria-hidden="true"></div>',
+    '<div class="intro-astral-halo" aria-hidden="true"></div>',
+    '<div class="intro-energy-beams" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>',
+    '<div class="intro-floating-runes" id="introFloatingRunes" aria-hidden="true"></div>',
     '<div class="intro-header-mark"><span>THE LOST ARCHIVE</span><i></i><span>ACADEMY RECORD · 15574</span></div>',
     '<div class="intro-title-block"><span class="intro-overline">A SPELLBOUND STORY BEGINS</span><h1>ALKEARS</h1><p>MAGIC ACADEMY</p></div>',
     '<div class="intro-stage" aria-hidden="true">',
+      '<div class="intro-portal-backdrop"></div>',
+      '<div class="intro-portal-flare"></div>',
       '<div class="intro-magic-circle">',
+        '<div class="intro-circle-glyph-band"></div>',
         '<div class="intro-circle-line circle-line-outer"></div><div class="intro-circle-line circle-line-middle"></div><div class="intro-circle-line circle-line-inner"></div>',
         '<div class="intro-circle-diamond"></div><div class="intro-circle-core"></div>',
         '<div class="intro-circle-runes" id="introCircleRunes"></div>',
@@ -36,6 +42,18 @@
 
   const circleRunes = root.querySelector('#introCircleRunes');
   const runeChars = ['ᚨ','ᛟ','ᚱ','ᛉ','ᚲ','ᚹ','ᛞ','ᚷ','ᛊ','ᚾ','✧','◇','ᛗ','ᛁ','ᚨ','ᛟ','ᚱ','ᛉ','ᚲ','ᚹ','ᛞ','ᚷ','ᛊ','ᚾ'];
+  const floatingRunes = root.querySelector('#introFloatingRunes');
+  const floatingGlyphs = ['ᚨ','ᛉ','ᚱ','ᛟ','ᚷ','ᚾ','ᛞ','ᛗ','ᛊ','ᚹ','✧','◇','ᛁ','ᚲ','ᚨ','ᛟ','ᚱ','ᛉ'];
+  floatingGlyphs.forEach((glyph,index) => {
+    const node = document.createElement('span');
+    node.className = 'intro-floating-rune';
+    node.textContent = glyph;
+    node.style.setProperty('--float-x', (8 + (index * 47 % 84)) + 'vw');
+    node.style.setProperty('--float-y', (10 + (index * 31 % 78)) + 'vh');
+    node.style.setProperty('--float-delay', (index * .19) + 's');
+    node.style.setProperty('--float-duration', (5.5 + (index % 5) * 1.1) + 's');
+    floatingRunes.appendChild(node);
+  });
   runeChars.forEach((glyph, index) => {
     const rune = document.createElement('span');
     rune.className = 'intro-circle-rune';
