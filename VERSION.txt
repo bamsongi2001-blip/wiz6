@@ -1,2 +1,2 @@
-ALKEARS PORTAL v3.15
-Art-led fantasy cinematic intro with a closed grimoire reveal, awakened spellbook, arcane energy and portal pull-in.
+ALKEARS PORTAL v3.16
+Removed the forced cinematic intro and normalized mobile typography, spacing, grids, forms, tables and navigation layouts.

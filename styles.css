@@ -2449,3 +2449,177 @@ button { -webkit-tap-highlight-color:transparent; }
 @keyframes cine-pull{to{opacity:0;filter:blur(9px);transform:scale(.12)}}
 @media(max-width:760px){.academy-intro.cinematic-v315 .cine-title{top:9%;width:96vw}.academy-intro.cinematic-v315 .cine-title h1{font-size:clamp(38px,12vw,62px);letter-spacing:.16em;text-indent:.16em}.academy-intro.cinematic-v315 .cine-title>span{font-size:7px;letter-spacing:.2em}.academy-intro.cinematic-v315 .cine-title p{font-size:8px}.academy-intro.cinematic-v315 .cine-title small{font-size:11px}.academy-intro.cinematic-v315 .cine-actions{bottom:12%}.academy-intro.cinematic-v315 .cine-actions button{padding:13px 22px;font-size:10px}.academy-intro.cinematic-v315 .cine-brand{font-size:6px;letter-spacing:1.5px;gap:8px}.academy-intro.cinematic-v315 .cine-brand i{width:16px}.academy-intro.cinematic-v315 .cine-rings i{width:112vw}}
 @media(prefers-reduced-motion:reduce){.academy-intro.cinematic-v315 .cine-shot{display:none!important}.academy-intro.cinematic-v315 .cine-portal{display:grid!important;opacity:1!important;transform:none!important}.academy-intro.cinematic-v315 .cine-title,.academy-intro.cinematic-v315 .cine-brand,.academy-intro.cinematic-v315 .cine-actions{opacity:1!important;animation:none!important}.academy-intro.cinematic-v315 .cine-runes,.academy-intro.cinematic-v315 .cine-particles,.academy-intro.cinematic-v315 .cine-flash,.academy-intro.cinematic-v315 .cine-shock{display:none!important}}
+
+
+/* v3.16 — mobile typography, spacing and overflow normalization */
+html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+img,svg,video,canvas { max-width:100%; }
+button,input,select,textarea { max-width:100%; }
+.app-shell,.main-area,.content-wrap,.view,.card,.card * { min-width:0; }
+.content-wrap { width:min(1180px,91%); }
+.page-intro p,.notice-strip p,.detail-lead,.field-note,.music-hero-copy p,
+.profile-hero-copy p,.calendar-event-detail p,.battle-arena-subtitle,
+.exploration-panel-copy p { overflow-wrap:anywhere; word-break:keep-all; }
+
+@media (max-width:820px) {
+  .main-area { width:100%; }
+  .topbar { gap:10px; padding-inline:14px!important; }
+  .breadcrumb { min-width:0; flex:1; gap:7px; }
+  .breadcrumb span { white-space:nowrap; }
+  .breadcrumb strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .topbar-right { gap:8px; }
+  .content-wrap { width:calc(100% - 30px)!important; max-width:760px; margin:20px auto 34px!important; }
+  .main-footer { padding:18px 16px; gap:8px; flex-wrap:wrap; font-size:10px; }
+  .hero-panel { min-height:330px!important; padding:28px 23px!important; border-radius:16px; }
+  .hero-panel h1 { font-size:clamp(27px,5.2vw,35px)!important; line-height:1.42; }
+  .hero-panel p { max-width:34em; font-size:13px!important; line-height:1.8; }
+  .hero-art { right:-7%!important; opacity:.32; }
+  .section-heading { align-items:flex-start; gap:10px; flex-wrap:wrap; margin-top:28px; }
+  .section-heading h2 { font-size:20px; }
+  .page-intro { margin-bottom:20px; }
+  .page-intro h1 { font-size:clamp(25px,4.6vw,30px)!important; line-height:1.35; }
+  .page-intro p { font-size:13px; line-height:1.7; }
+  .dashboard-grid,.info-grid.three-col,.info-grid.two-col,.result-columns,
+  .profile-overview-grid,.profile-fact-grid,.profile-stats-card .profile-stat-overview,
+  .calendar-layout,.exploration-area-grid,.music-library-layout { grid-template-columns:minmax(0,1fr)!important; }
+  .shortcut-grid { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+  .character-grid { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+  .form-card,.detail-card,.quiz-card,.quiz-result-card,.battle-setup-card,
+  .battle-controls-card,.battle-log-card,.music-track-panel,.music-player-panel { padding:20px!important; }
+  .profile-hero-main { gap:18px; }
+  .profile-hero-copy h2 { font-size:clamp(22px,4.5vw,29px); }
+  .battle-stage { overflow:hidden; }
+  .battle-sprite-lane { gap:8px; }
+  .battle-stage-side { min-width:0; }
+  .battle-stage-side .stage-nameplate { max-width:100%; }
+  .music-hero { gap:12px; }
+  .music-hero-copy h2 { font-size:clamp(24px,4.5vw,31px); }
+  .modal { padding:12px; }
+  .modal-panel { max-height:calc(100dvh - 24px); overflow:auto; padding:20px; }
+}
+
+@media (max-width:620px) {
+  body { font-size:14px; line-height:1.6; }
+  .topbar { height:56px!important; padding:0 11px!important; }
+  .mobile-menu { flex:none; font-size:19px!important; padding:7px!important; }
+  .breadcrumb { font-size:10px; letter-spacing:.4px; }
+  .breadcrumb strong { font-size:12px!important; }
+  .avatar-button { width:31px!important; height:31px!important; font-size:9px; flex:none; }
+  .content-wrap { width:calc(100% - 24px)!important; margin:16px auto 28px!important; }
+  .hero-panel { min-height:310px!important; padding:25px 19px!important; border-radius:14px; }
+  .hero-panel h1 { font-size:clamp(25px,7.1vw,31px)!important; letter-spacing:-1.2px; line-height:1.42; }
+  .hero-panel p { max-width:100%; font-size:12px!important; line-height:1.8; }
+  .hero-art { right:-18%!important; top:62%!important; transform:translateY(-50%) scale(.82)!important; opacity:.22; }
+  .hero-index { left:19px; bottom:15px; font-size:9px; }
+  .eyebrow,.mini-label { font-size:9px; letter-spacing:1.1px; }
+  .section-heading { margin:24px 1px 12px; }
+  .section-heading h2 { font-size:18px; }
+  .updated-label { font-size:10px; line-height:1.5; }
+  .page-intro { margin:2px 1px 18px; }
+  .page-intro h1 { font-size:25px!important; margin:6px 0; }
+  .page-intro p { font-size:12px; line-height:1.7; }
+  .card { border-radius:12px; }
+  .student-card,.quick-card,.card { padding:16px; }
+  .student-identity h3 { font-size:14px; }
+  .data-pair { gap:10px; font-size:11px; }
+  .data-pair strong { font-size:11px; text-align:right; overflow-wrap:anywhere; }
+  .shortcut-grid { gap:8px!important; }
+  .shortcut { min-height:98px; padding:12px!important; gap:5px; }
+  .shortcut strong { font-size:11px!important; line-height:1.45; }
+  .shortcut small { font-size:9px!important; line-height:1.45; }
+  .shortcut b { right:10px; top:13px; }
+  .notice-strip { gap:9px; padding:11px; margin-top:18px; }
+  .notice-strip p { font-size:11px; line-height:1.65; }
+  .form-card,.detail-card,.quiz-card,.quiz-result-card,.battle-setup-card,
+  .battle-controls-card,.battle-log-card,.music-track-panel,.music-player-panel,
+  .profile-stats-card { padding:16px!important; }
+  .card-heading { align-items:flex-start; gap:10px; margin-bottom:17px; }
+  .card-heading h2 { font-size:18px; }
+  .form-grid,.stat-fields,.battle-setup-grid,.battle-action-grid,
+  .exam-card-grid,.opponent-record-grid { grid-template-columns:minmax(0,1fr)!important; gap:13px; }
+  .full-field { grid-column:auto; }
+  .field { font-size:12px; gap:6px; }
+  .field input,.field select,.field textarea,.archive-toolbar input,.archive-toolbar select,
+  input,select,textarea { font-size:16px!important; }
+  .field input,.field select,.field textarea { min-height:44px; padding:11px 12px; }
+  .primary-button,.subtle-button,.danger-button,.file-button,
+  .form-actions button,.modal-actions button { min-height:42px; padding:10px 14px; font-size:12px; }
+  .form-actions,.modal-actions,.result-actions,.archive-toolbar { flex-wrap:wrap; }
+  .form-actions button,.modal-actions button { flex:1 1 auto; }
+  .quiz-intro { padding:18px!important; gap:13px; align-items:flex-start; }
+  .quiz-orb { width:62px; height:62px; font-size:30px; }
+  .quiz-intro h2,.quiz-card h2 { font-size:19px; line-height:1.45; }
+  .quiz-intro p,.quiz-option { font-size:12px; line-height:1.65; }
+  .quiz-card { padding:17px!important; }
+  .quiz-card h2 { overflow-wrap:anywhere; }
+  .quiz-option { align-items:flex-start; padding:12px; }
+  .quiz-controls { gap:8px; }
+  .quiz-controls .primary-button { min-width:0; flex:1; }
+  .curriculum-hero { padding:20px!important; gap:10px; }
+  .curriculum-hero h2 { font-size:19px; }
+  .year-stamp { font-size:42px; }
+  .three-col,.two-col { grid-template-columns:minmax(0,1fr)!important; }
+  .weight-row { grid-template-columns:minmax(0,1fr) 42px!important; gap:8px; }
+  .weight-bar { grid-column:1/-1; }
+  .calendar-toolbar,.calendar-semester-tabs,.calendar-grade-control { flex-wrap:wrap; gap:8px; }
+  .calendar-event-card { grid-template-columns:38px minmax(0,1fr) 12px!important; gap:8px; }
+  .calendar-event-card * { min-width:0; overflow-wrap:anywhere; }
+  .character-grid { grid-template-columns:minmax(0,1fr)!important; gap:12px; }
+  #view-characters .character-card { grid-template-columns:minmax(0,1fr)!important; }
+  #view-characters .character-card-info { padding:15px!important; }
+  .character-card h3 { font-size:17px; }
+  .records-top,.usernote-heading,.battle-arena-heading,.music-page-intro,
+  .profile-hero-top,.profile-hero-main,.profile-section-heading { flex-wrap:wrap; gap:10px; }
+  .records-summary,.battle-counts { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+  .usernote-page-intro { align-items:flex-start; }
+  .usernote-page-seal { width:58px!important; height:58px!important; flex:none; }
+  .usernote-page-seal strong { font-size:14px!important; }
+  #view-usernote .usernote-panel { padding:14px!important; }
+  .usernote-heading h2 { font-size:17px; }
+  .usernote-actions { flex-wrap:wrap; }
+  .usernote-actions button { flex:1 1 100%; min-height:42px; }
+  .usernote-counter { font-size:10px; }
+  .battle-stage { min-height:250px; }
+  .battle-sprite-lane { grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)!important; gap:4px; }
+  .battle-stage-side .stage-nameplate strong { font-size:10px; overflow-wrap:anywhere; }
+  .battle-stage-side .stage-nameplate span { font-size:8px; }
+  .battle-stage-vs { font-size:14px; }
+  .battle-stage-dialogue { font-size:11px; padding:8px; }
+  .battle-unit { padding:10px!important; }
+  .battle-unit h3 { font-size:13px; }
+  .battle-action { min-height:64px; padding:10px!important; }
+  .battle-action strong { font-size:11px; }
+  .music-page-intro { align-items:flex-start; }
+  .music-page-seal { width:58px!important; height:58px!important; }
+  .music-page-seal strong { font-size:11px!important; }
+  .music-page-seal small { display:none; }
+  .music-hero { padding:19px!important; min-height:0; }
+  .music-hero-copy h2 { font-size:23px!important; line-height:1.4; }
+  .music-hero-copy p { font-size:12px; line-height:1.7; }
+  .music-hero-emblem { width:58px!important; height:58px!important; flex:none; }
+  .music-hero-emblem>span { font-size:24px; }
+  .music-hero-emblem small { display:none; }
+  .music-playlist-grid { grid-template-columns:minmax(0,1fr)!important; gap:8px; }
+  .music-playlist-card { padding:12px!important; }
+  .music-track-panel,.music-player-panel { padding:15px!important; }
+  .music-player-controls { gap:10px; }
+  .music-player-controls button { min-width:38px; min-height:38px; }
+  .music-volume-row { gap:8px; }
+  .modal { padding:8px; }
+  .modal-panel { width:100%; max-height:calc(100dvh - 16px); padding:16px!important; border-radius:13px; }
+  .modal-panel h2 { font-size:19px; line-height:1.4; }
+  table { min-width:520px; }
+  .table-wrap,.table-scroll,.records-table-wrap { max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .main-footer { justify-content:center; text-align:center; font-size:9px; }
+}
+
+@media (max-width:380px) {
+  .content-wrap { width:calc(100% - 20px)!important; }
+  .hero-panel { padding:22px 16px!important; }
+  .hero-panel h1 { font-size:24px!important; }
+  .shortcut { padding:10px!important; }
+  .shortcut strong { font-size:10px!important; }
+  .page-intro h1 { font-size:23px!important; }
+  .profile-portrait-frame { width:100%; max-width:220px; }
+  .music-hero-emblem { display:none; }
+}
