@@ -1,2 +1,2 @@
-ALKEARS PORTAL v3.9
-Three-year curriculum, updated character grade labels, faculty subject labels, and skill mastery limits (3 base / 7 advanced / 5 without advanced).
+ALKEARS PORTAL v3.10
+Faculty subject/position labels clarified; character archive portraits use native WebP aspect ratio with zero inner spacing.
