@@ -253,3 +253,7 @@ GitHub Pages에서 바로 배포할 수 있는 정적 웹사이트입니다. 서
 - 오프닝·일상·전투 음원을 사용자 제공 파일명에 맞춰 표시합니다.
 - 플레이어 경로를 `assets/music/opening.m4a`, `assets/music/daily.m4a`, `assets/music/combat.m4a`로 통일했습니다.
 - 업로드된 원본은 MP4 컨테이너에 AAC 오디오가 포함된 파일이므로 영상 스트림만 제거하고 AAC 오디오는 재인코딩 없이 M4A로 패키징했습니다.
+
+
+## v3.24 — 음악 파일 경로 수정
+- 사용자가 GitHub 저장소 최상위에 업로드한 `opening.m4a`, `daily.m4a`, `combat.m4a` 파일을 직접 재생하도록 음원 경로를 수정했습니다.

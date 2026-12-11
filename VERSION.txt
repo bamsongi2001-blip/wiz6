@@ -1,2 +1,2 @@
-ALKEARS PORTAL v3.23
-Track labels and playback paths updated to the extracted M4A audio assets supplied by the user.
+ALKEARS PORTAL v3.24
+Music player paths aligned with root-level opening.m4a, daily.m4a, and combat.m4a files uploaded to the repository.
