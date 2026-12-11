@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3.12" />
 </head>
 <body>
   <div class="app-shell">
@@ -35,6 +35,8 @@
         <div class="nav-section-label">FIELD</div>
         <button class="nav-item" data-view="battle"><span class="nav-icon">⚔</span><span>전투 시뮬레이터</span><kbd>10</kbd></button>
         <button class="nav-item" data-view="exploration"><span class="nav-icon">⌖</span><span>탐험 및 수집</span><kbd>11</kbd></button>
+        <div class="nav-section-label">MEDIA</div>
+        <button class="nav-item" data-view="music"><span class="nav-icon">♫</span><span>음악실</span><kbd>12</kbd></button>
       </nav>
       <div class="sidebar-bottom">
         <div class="help-card">
@@ -377,12 +379,58 @@
           <div id="collectionGallery" class="collection-gallery"></div>
           <div class="notice-strip"><span class="notice-icon">i</span><p><strong>수집 안내</strong> 수집품은 각 지역에서 정해진 목록 중 하나씩 발견됩니다. 한 번 획득한 수집품은 중복 지급되지 않으며, 브라우저 저장 데이터와 JSON 백업에 함께 기록됩니다.</p></div>
         </section>
+
+        <section class="view" id="view-music">
+          <div class="page-intro music-page-intro">
+            <div><div class="eyebrow muted">ALKEARS SOUND ARCHIVE</div><h1>음악실</h1><p>알케어스의 장면과 분위기에 맞는 음악을 모아 듣는 공간입니다.</p></div>
+            <div class="music-page-seal"><span>♫</span><strong>SOUND</strong><small>THE ACADEMY IN MUSIC</small></div>
+          </div>
+          <article class="music-hero">
+            <div class="music-hero-copy">
+              <span class="mini-label">A SOUNDTRACK FOR EVERY MOMENT</span>
+              <h2>장면에 어울리는<br><em>알케어스의 선율.</em></h2>
+              <p>오프닝부터 수업, 대련, 탐험과 이야기의 순간까지. 상황별 플레이리스트를 선택해 감상하세요.</p>
+              <span class="music-file-note">현재 음원 등록 대기 중 · 음원은 포털 배포 파일로 관리됩니다.</span>
+            </div>
+            <div class="music-hero-emblem" aria-hidden="true"><div class="music-emblem-ring"></div><span>♫</span><small>ALKEARS<br>SOUND ARCHIVE</small></div>
+          </article>
+          <div class="section-heading music-section-heading"><div><div class="eyebrow muted">SCENE PLAYLISTS</div><h2>상황별 플레이리스트</h2></div><span class="updated-label">장면을 선택해 곡 목록을 확인하세요.</span></div>
+          <div id="musicPlaylistGrid" class="music-playlist-grid"></div>
+          <div class="music-library-layout">
+            <article class="card music-track-panel">
+              <div class="music-track-heading">
+                <div><span class="mini-label" id="musicPlaylistEyebrow">PLAYLIST 01</span><h2 id="musicPlaylistTitle">오프닝 · 메인 테마</h2><p id="musicPlaylistDesc">알케어스의 문이 열리는 순간</p></div>
+                <span id="musicTrackCount" class="music-track-count">0 TRACKS</span>
+              </div>
+              <div id="musicTrackList" class="music-track-list"></div>
+            </article>
+            <aside class="card music-player-panel" id="musicPlayer">
+              <div class="music-player-top"><span class="mini-label">NOW PLAYING</span><span class="music-live-indicator"><i></i> SOUND SYSTEM</span></div>
+              <div class="music-vinyl" aria-hidden="true"><div class="music-vinyl-label">A</div></div>
+              <div class="music-now-playing"><strong id="musicCurrentTitle">곡을 선택해 주세요</strong><span id="musicCurrentArtist">재생할 음원이 아직 등록되지 않았습니다.</span></div>
+              <div class="music-progress-wrap">
+                <input id="musicSeek" class="music-range" type="range" min="0" max="1000" value="0" disabled aria-label="재생 위치">
+                <div class="music-time-row"><span id="musicCurrentTime">00:00</span><span id="musicDuration">00:00</span></div>
+              </div>
+              <div class="music-player-controls">
+                <button id="musicPrev" type="button" aria-label="이전 곡" disabled>Ⅱ◂</button>
+                <button id="musicPlayToggle" class="music-play-toggle" type="button" aria-label="재생" disabled>▶</button>
+                <button id="musicNext" type="button" aria-label="다음 곡" disabled>▸Ⅱ</button>
+              </div>
+              <div class="music-volume-row"><span>VOL</span><input id="musicVolume" class="music-range" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="음량"></div>
+              <audio id="musicAudio" preload="metadata"></audio>
+              <p class="music-player-footnote">음원 파일이 등록되면 이 플레이어에서 바로 재생됩니다.</p>
+            </aside>
+          </div>
+          <div class="notice-strip music-notice"><span class="notice-icon">i</span><p><strong>음원 안내</strong> 음악 파일은 사이트의 assets/music/ 경로에 배치하고, 배포 코드의 재생목록에 곡 정보를 연결합니다. 방문자가 임의로 파일을 업로드하는 기능은 제공하지 않습니다.</p></div>
+        </section>
+
       </div>
       <footer class="main-footer"><span>ALKEARS · MAGIC ACADEMY</span><span>학생의 가능성을 기록합니다.</span></footer>
     </main>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js"></script>
-  <script src="intro.js"></script>
+  <script src="app.js?v=3.12"></script>
+  <script src="intro.js?v=3.12"></script>
 </body>
 </html>
