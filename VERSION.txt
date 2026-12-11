@@ -1,2 +1,2 @@
-ALKEARS PORTAL v3.8
-Post-intro arcane UI rebuild, dedicated user-note screen, curriculum stat-guide section removed.
+ALKEARS PORTAL v3.9
+Three-year curriculum, updated character grade labels, faculty subject labels, and skill mastery limits (3 base / 7 advanced / 5 without advanced).
