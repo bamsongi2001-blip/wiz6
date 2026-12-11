@@ -331,7 +331,6 @@
   renderMusicLibrary();
 
   function navigate(view, options = {}) {
-  function navigate(view, options = {}) {
     const target = document.getElementById('view-' + view);
     if (!target) return;
     $('sidebar').classList.remove('open');
