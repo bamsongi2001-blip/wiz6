@@ -1,2 +1,2 @@
-ALKEARS PORTAL v3.21
-Character archive now shows student grade; battle opponents are selected only from the character archive; music playlists combine duel and battle/crisis and remove boss, exploration, and event categories.
+ALKEARS PORTAL v3.22
+Removed the class/research playlist and connected the opening, daily-life, and combined duel/combat tracks. Upload the provided audio assets to assets/music/.
