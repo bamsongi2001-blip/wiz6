@@ -1,2 +1,2 @@
-ALKEARS PORTAL v3.16
-Removed the forced cinematic intro and normalized mobile typography, spacing, grids, forms, tables and navigation layouts.
+ALKEARS PORTAL v3.17
+Unified portal typography, alignment, spacing rhythm, cards, forms, navigation and responsive layout.

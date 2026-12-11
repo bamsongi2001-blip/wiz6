@@ -2623,3 +2623,213 @@ button,input,select,textarea { max-width:100%; }
   .profile-portrait-frame { width:100%; max-width:220px; }
   .music-hero-emblem { display:none; }
 }
+
+
+/* v3.17 — unified portal design system: typography, alignment and rhythm */
+:root {
+  --portal-ink: #202b3d; --portal-muted: #788496; --portal-line: #e7e9ed;
+  --portal-paper: #f5f6f8; --portal-card: #fff; --portal-navy: #17243b;
+  --portal-gold: #b99a6b; --portal-radius: 14px; --portal-gap: 16px;
+  --portal-content: 1160px; --portal-shadow: 0 10px 28px rgba(28,41,61,.055);
+}
+html { -webkit-text-size-adjust:100%; text-size-adjust:100%; scroll-behavior:smooth; }
+body {
+  color:var(--portal-ink); background:var(--portal-paper);
+  font-family:'Noto Sans KR',sans-serif; font-size:14px; line-height:1.68;
+  letter-spacing:-.018em; font-kerning:normal;
+}
+button,input,select,textarea { font-family:inherit; }
+button { line-height:1.4; }
+h1,h2,h3,h4,p { margin-top:0; }
+h1,h2,h3 { color:var(--portal-ink); letter-spacing:-.035em; text-wrap:pretty; }
+h1,h2 { font-family:'Gowun Batang',serif; font-weight:700; }
+h3,h4 { font-family:'Noto Sans KR',sans-serif; font-weight:700; }
+p { text-wrap:pretty; }
+.app-shell,.main-area { min-height:100vh; min-width:0; }
+.content-wrap {
+  width:min(var(--portal-content),calc(100% - 72px));
+  max-width:var(--portal-content); margin:30px auto 56px;
+}
+.view,.view>* { width:100%; min-width:0; }
+.view > .hero-panel { margin-bottom:30px; }
+.page-intro,.profile-page-intro,.calendar-page-intro,.exam-page-intro,
+.usernote-page-intro,.music-page-intro { margin:0 0 25px; min-width:0; }
+.page-intro h1,.profile-page-intro h1,.calendar-page-intro h1,
+.exam-page-intro h1,.usernote-page-intro h1,.music-page-intro h1 {
+  margin:7px 0 8px; font-size:clamp(27px,2.5vw,32px);
+  line-height:1.3; letter-spacing:-.045em;
+}
+.page-intro p,.profile-page-intro p,.calendar-page-intro p,
+.exam-page-intro p,.usernote-page-intro p,.music-page-intro p {
+  max-width:66ch; margin:0; color:var(--portal-muted);
+  font-size:13px; line-height:1.75;
+}
+.eyebrow,.mini-label,.sidebar-label,.nav-section-label {
+  line-height:1.4; letter-spacing:.14em;
+}
+.section-heading,.card-heading,.profile-section-heading,
+.calendar-semester-heading,.battle-arena-heading,.music-section-heading,
+.exam-workspace-head,.usernote-heading,.records-top,.profile-hero-top,
+.exploration-panel-heading {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:14px; min-width:0;
+}
+.section-heading { margin:30px 0 15px; align-items:end; }
+.section-heading h2,.card-heading h2,.profile-section-heading h2,
+.music-section-heading h2 {
+  margin:5px 0 0; font-size:21px; line-height:1.35; letter-spacing:-.035em;
+}
+.updated-label,.profile-stat-caption,.profile-stat-note {
+  color:var(--portal-muted); line-height:1.6;
+}
+.card {
+  min-width:0; border-color:var(--portal-line);
+  border-radius:var(--portal-radius); box-shadow:var(--portal-shadow);
+}
+.dashboard-grid,.shortcut-grid,.info-grid,.profile-overview-grid,
+.profile-stat-overview,.calendar-layout,.exploration-area-grid,
+.music-library-layout,.character-grid,.exam-card-grid {
+  align-items:stretch; gap:var(--portal-gap);
+}
+.dashboard-grid>*,.shortcut-grid>*,.info-grid>*,
+.profile-overview-grid>*,.character-grid>*,.exam-card-grid>* { min-width:0; }
+.student-card,.quick-card { min-height:0; }
+.quick-card { justify-content:flex-start; }
+.quick-card .text-button { margin-top:auto; }
+.shortcut {
+  min-height:118px; align-content:start; gap:7px; border-radius:12px;
+  transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+.shortcut:hover {
+  transform:translateY(-2px); border-color:#d8c8ae;
+  box-shadow:0 12px 24px rgba(28,41,61,.07);
+}
+.shortcut strong { line-height:1.5; }
+.shortcut small { line-height:1.55; }
+.student-identity,.student-identity>div:last-child { min-width:0; }
+.student-identity h3 { line-height:1.45; }
+.data-pair { gap:12px; line-height:1.55; }
+.data-pair span { flex:0 0 auto; }
+.data-pair strong { min-width:0; text-align:right; overflow-wrap:anywhere; }
+.card-topline { min-height:20px; gap:10px; }
+.card-heading { margin-bottom:20px; }
+.card-heading>*,.profile-section-heading>*,.section-heading>* { min-width:0; }
+.form-card,.detail-card,.quiz-card,.quiz-result-card,.battle-setup-card,
+.battle-controls-card,.battle-log-card,.music-track-panel,.music-player-panel,
+.profile-detail-card,.profile-stats-card,.usernote-panel,.exploration-panel {
+  border-radius:var(--portal-radius);
+}
+.form-grid,.stat-fields,.battle-setup-grid,.battle-action-grid,
+.exam-card-grid,.opponent-record-grid { align-items:start; gap:16px; }
+.field { gap:7px; line-height:1.5; }
+.field>span { line-height:1.5; }
+.field input,.field select,.field textarea,
+.archive-toolbar input,.archive-toolbar select {
+  min-height:43px; border-radius:8px; line-height:1.45;
+}
+.field textarea { min-height:110px; }
+.field-note { line-height:1.7; }
+.form-actions,.modal-actions,.result-actions { align-items:center; gap:10px; }
+.primary-button,.subtle-button,.danger-button,.file-button {
+  min-height:42px; display:inline-flex; align-items:center; justify-content:center;
+  gap:9px; border-radius:8px; line-height:1.35; white-space:normal;
+}
+.text-button { display:inline-flex; align-items:center; gap:7px; min-height:30px; line-height:1.5; }
+.notice-strip { align-items:flex-start; border-radius:10px; }
+.notice-strip p { line-height:1.75; }
+.topbar { min-height:64px; align-items:center; }
+.breadcrumb { min-width:0; align-items:center; }
+.breadcrumb strong { line-height:1.4; }
+.topbar-right { align-items:center; }
+.system-status { white-space:nowrap; }
+.nav-item {
+  display:grid; grid-template-columns:24px minmax(0,1fr) auto;
+  align-items:center; column-gap:8px; min-height:43px; line-height:1.45;
+}
+.nav-icon { display:inline-grid; width:24px; place-items:center; vertical-align:middle; }
+.nav-item kbd {
+  padding:2px 5px; border:1px solid rgba(255,255,255,.10);
+  border-radius:4px; background:transparent; color:#78879c;
+  font:9px/1.4 'Noto Sans KR',sans-serif;
+}
+.profile-hero-main { align-items:center; }
+.profile-hero-copy,.profile-fact { min-width:0; }
+.profile-hero-copy h2 { line-height:1.3; letter-spacing:-.04em; }
+.profile-fact strong { overflow-wrap:anywhere; line-height:1.5; }
+.profile-stat-overview { align-items:stretch; }
+.character-card { min-width:0; min-height:0; }
+.character-card h3 { line-height:1.4; overflow-wrap:anywhere; }
+.character-card p { line-height:1.65; }
+.archive-toolbar { align-items:center; }
+.archive-toolbar>* { min-width:0; }
+.battle-stage,.battle-arena,.exploration-panel,.music-hero { min-width:0; }
+.battle-stage-dialogue,.battle-stage-side,.stage-nameplate { min-width:0; }
+.stage-nameplate strong { overflow-wrap:anywhere; }
+.music-track-heading,.music-player-top,.music-now-playing,
+.music-track-list { min-width:0; }
+table { border-collapse:collapse; }
+.table-wrap,.table-scroll,.records-table-wrap {
+  max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch;
+}
+img,svg,video,canvas { max-width:100%; }
+button,input,select,textarea { max-width:100%; }
+:focus-visible { outline:2px solid rgba(185,154,107,.78); outline-offset:2px; }
+@media (max-width:1120px) {
+  .content-wrap { width:calc(100% - 52px); }
+  .topbar-location { display:none; }
+}
+@media (max-width:820px) {
+  .content-wrap { width:calc(100% - 32px); margin:22px auto 38px; }
+  .page-intro,.profile-page-intro,.calendar-page-intro,.exam-page-intro,
+  .usernote-page-intro,.music-page-intro { margin-bottom:20px; }
+  .section-heading { margin-top:26px; }
+  .dashboard-grid,.profile-overview-grid,.calendar-layout,
+  .exploration-area-grid,.music-library-layout {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
+@media (max-width:620px) {
+  body { font-size:13px; line-height:1.65; }
+  .content-wrap { width:calc(100% - 24px); margin:17px auto 30px; }
+  .topbar { min-height:56px; }
+  .page-intro h1,.profile-page-intro h1,.calendar-page-intro h1,
+  .exam-page-intro h1,.usernote-page-intro h1,.music-page-intro h1 {
+    font-size:25px; line-height:1.35;
+  }
+  .page-intro p,.profile-page-intro p,.calendar-page-intro p,
+  .exam-page-intro p,.usernote-page-intro p,.music-page-intro p {
+    font-size:12px; line-height:1.7;
+  }
+  .section-heading { align-items:center; margin:24px 0 12px; }
+  .section-heading h2,.card-heading h2,.profile-section-heading h2,
+  .music-section-heading h2 { font-size:18px; }
+  .dashboard-grid,.info-grid,.profile-overview-grid,.profile-fact-grid,
+  .profile-stat-overview,.calendar-layout,.exploration-area-grid,
+  .music-library-layout,.form-grid,.stat-fields,.battle-setup-grid,
+  .battle-action-grid,.exam-card-grid,.opponent-record-grid {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  .shortcut-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  .shortcut { min-height:104px; padding:13px; }
+  .shortcut small { line-height:1.45; }
+  .student-card,.quick-card { padding:16px; }
+  .form-card,.detail-card,.quiz-card,.quiz-result-card,
+  .battle-setup-card,.battle-controls-card,.battle-log-card,
+  .music-track-panel,.music-player-panel,.profile-detail-card,
+  .profile-stats-card,.usernote-panel,.exploration-panel { padding:16px; }
+  .card-heading,.profile-section-heading { align-items:flex-start; }
+  .form-actions,.modal-actions,.result-actions,.archive-toolbar { flex-wrap:wrap; }
+  .form-actions>button,.modal-actions>button { flex:1 1 auto; }
+  .field input,.field select,.field textarea,.archive-toolbar input,
+  .archive-toolbar select,input,select,textarea { font-size:16px!important; }
+  .character-grid { grid-template-columns:minmax(0,1fr); }
+  .profile-hero-main { align-items:flex-start; }
+  .profile-hero-copy { flex:1 1 180px; }
+  .system-status { display:none; }
+  .notice-strip p { font-size:11px; }
+}
+@media (max-width:380px) {
+  .content-wrap { width:calc(100% - 20px); }
+  .shortcut-grid { grid-template-columns:minmax(0,1fr); }
+  .section-heading h2 { font-size:17px; }
+}
