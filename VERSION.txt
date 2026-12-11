@@ -1,2 +1,2 @@
-ALKEARS PORTAL v3.12
-Added situation-based soundtrack playlists and a living-grimoire portal opening sequence.
+ALKEARS PORTAL v3.13
+Enhanced the grimoire intro with a cinematic summoning circle, floating runes, energy beams and portal suction.
