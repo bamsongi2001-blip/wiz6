@@ -1,2 +1,2 @@
-ALKEARS PORTAL v3.6
-Large portrait cards, locked official character archive, grade-specific exams, 60% exploration failure chance.
+ALKEARS PORTAL v3.20
+Restored side-by-side portrait and character information in the mobile character archive; fixed actual generated card selectors.
