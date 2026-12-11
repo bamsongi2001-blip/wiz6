@@ -1,2 +1,2 @@
-ALKEARS PORTAL v3.25
-Attempt opening theme autoplay on homepage entry with first-interaction retry for browser autoplay restrictions.
+ALKEARS PORTAL v3.26
+Added a persistent top-bar music stop/restart control synchronized with the music-room player.

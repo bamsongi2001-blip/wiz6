@@ -186,6 +186,17 @@
     } else if ($('musicSeek')) {
       $('musicSeek').value = '0';
     }
+    const globalToggle = $('globalMusicToggle');
+    if (globalToggle) {
+      const label = playing ? '음악 정지' : '음악 재생';
+      const icon = globalToggle.querySelector('.global-music-icon');
+      const text = globalToggle.querySelector('.global-music-label');
+      if (icon) icon.textContent = playing ? 'Ⅱ' : '▶';
+      if (text) text.textContent = label;
+      globalToggle.setAttribute('aria-label', label);
+      globalToggle.title = label;
+      globalToggle.classList.toggle('is-playing', playing);
+    }
     document.querySelectorAll('.music-track-row').forEach(row => {
       row.classList.toggle('is-current', Number(row.dataset.trackIndex) === activeMusicTrackIndex);
     });
@@ -329,6 +340,20 @@
   $('musicAudio')?.addEventListener('play', updateMusicPlayer);
   $('musicAudio')?.addEventListener('pause', updateMusicPlayer);
   $('musicAudio')?.addEventListener('ended', () => changeMusicTrack(1));
+  $('globalMusicToggle')?.addEventListener('click', () => {
+    const audio = $('musicAudio');
+    if (!audio) return;
+    if (!audio.paused && !audio.ended) {
+      audio.pause();
+      try { audio.currentTime = 0; } catch (_) {}
+      updateMusicPlayer();
+      showToast('음악을 정지했습니다.');
+    } else {
+      const tracks = getActiveMusicPlaylist().tracks || [];
+      if (!tracks.length) { showToast('재생할 음원이 없습니다.'); return; }
+      playMusicTrack(activeMusicTrackIndex >= 0 ? activeMusicTrackIndex : 0);
+    }
+  });
   if ($('musicAudio')) $('musicAudio').volume = 0.8;
   renderMusicLibrary();
 
@@ -341,7 +366,7 @@
     openingAutoplayFallbackBound = false;
   }
   function retryOpeningAutoplayFromGesture(event) {
-    if (event?.target?.closest?.('#musicPlayer, .music-playlist-card, .music-track-row')) return;
+    if (event?.target?.closest?.('#musicPlayer, #globalMusicToggle, .music-playlist-card, .music-track-row')) return;
     const audio = $('musicAudio');
     if (!audio || !audio.paused) { removeOpeningAutoplayFallback(); return; }
     removeOpeningAutoplayFallback();
