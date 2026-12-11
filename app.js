@@ -511,7 +511,8 @@
       const resultLabels = {win:'승',draw:'무',loss:'패'};
       const battleText = recentBattles.map(entry => {
         const date = entry.date ? String(entry.date).slice(5,10) : '';
-        return (resultLabels[entry.result] || '?') +
+        return (entry.opponent ? entry.opponent + ':' : '') +
+          (resultLabels[entry.result] || '?') +
           (entry.rounds ? entry.rounds + 'R' : '') + (entry.exp ? '+' + entry.exp + 'E' : '') +
           (date ? '@' + date : '');
       }).join('·');
