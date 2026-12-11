@@ -1,2 +1,2 @@
-ALKEARS PORTAL v3.18
-Fixed mobile overflow and spacing on home hero, calendar headers, semester metrics, and user-note forms based on iPhone screenshots.
+ALKEARS PORTAL v3.19
+Mobile layout refinements plus accurate user-note scope: personal records only, while battle opponent names remain included.
