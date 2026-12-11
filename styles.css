@@ -2384,3 +2384,68 @@ button { -webkit-tap-highlight-color:transparent; }
   .intro-impact-wave,.intro-arc-lightning,.intro-portal-vortex,.intro-ember-field,.intro-page-glow,.intro-thunder-wash {display:none!important}
   .intro-page-left,.intro-page-right {animation:none!important;opacity:1!important;transform:none!important}
 }
+
+/* v3.15 art-led fantasy cinematic intro */
+.academy-intro.cinematic-v315{position:fixed;inset:0;z-index:9999;overflow:hidden;isolation:isolate;display:block;background:#030611;color:#f7f1e7}
+.academy-intro.cinematic-v315::before,.academy-intro.cinematic-v315::after{content:none!important;display:none!important}
+.academy-intro.cinematic-v315.is-hidden{display:none}
+.academy-intro.cinematic-v315 .cine-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(77,101,150,.3),transparent 43%),linear-gradient(180deg,#02040a,#0a1327 55%,#030611)}
+.academy-intro.cinematic-v315 .cine-shots{position:absolute;inset:0;overflow:hidden}
+.academy-intro.cinematic-v315 .cine-shot{position:absolute;inset:0;display:grid;place-items:center;opacity:0;overflow:hidden;transform:scale(1.02);will-change:transform,opacity,filter}
+.academy-intro.cinematic-v315 .cine-blur{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(28px) brightness(.38) saturate(1.15);transform:scale(1.12)}
+.academy-intro.cinematic-v315 .cine-art{position:relative;width:100%;height:100%;object-fit:cover;object-position:center;filter:contrast(1.05) saturate(1.08) brightness(.9)}
+.academy-intro.cinematic-v315.is-playing .cine-closed{animation:cine-closed 4.1s cubic-bezier(.2,.65,.25,1) both}
+.academy-intro.cinematic-v315.is-playing .cine-open{animation:cine-open 4.9s 3.05s cubic-bezier(.18,.72,.22,1) both}
+.academy-intro.cinematic-v315.is-playing .cine-portal{animation:cine-portal 10.1s 6.7s cubic-bezier(.2,.62,.2,1) both}
+@keyframes cine-closed{0%{opacity:0;transform:scale(1.18) translateY(5%);filter:brightness(.3) blur(9px)}12%{opacity:1;filter:brightness(.78) blur(0)}57%{opacity:1;transform:scale(1.02);filter:brightness(1)}82%{opacity:1;transform:scale(1.13) translateY(-1%);filter:brightness(1.18)}100%{opacity:0;transform:scale(1.23) translateY(-2%);filter:brightness(2.3) blur(5px)}}
+@keyframes cine-open{0%{opacity:0;transform:scale(1.2) translateY(2%);filter:brightness(2.7) blur(8px)}13%{opacity:1;filter:brightness(1.15) blur(0)}65%{opacity:1;transform:scale(1.02);filter:brightness(1)}85%{opacity:1;transform:scale(1.16) translateY(-1%);filter:brightness(1.4)}100%{opacity:0;transform:scale(1.25) translateY(-2%);filter:brightness(2.5) blur(6px)}}
+@keyframes cine-portal{0%{opacity:0;transform:scale(1.2);filter:brightness(2.1) blur(8px)}9%{opacity:1;filter:brightness(1.2) blur(0)}44%{opacity:1;transform:scale(1.03);filter:brightness(1)}79%{opacity:1;transform:scale(1.18);filter:brightness(1.18)}100%{opacity:1;transform:scale(1.38);filter:brightness(1.5)}}
+.academy-intro.cinematic-v315 .cine-vignette{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(1,4,12,.48),transparent 22%,transparent 72%,rgba(1,3,10,.58)),radial-gradient(ellipse at center,transparent 40%,rgba(1,3,10,.4) 100%)}
+.academy-intro.cinematic-v315 .cine-light{position:absolute;left:50%;top:50%;width:34vw;height:130vh;transform:translate(-50%,-50%) rotate(7deg);opacity:0;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(197,219,248,.08),rgba(255,239,205,.28),rgba(185,209,243,.08),transparent);filter:blur(30px);mix-blend-mode:screen}
+.academy-intro.cinematic-v315.is-playing .cine-light{animation:cine-light 5s 6.6s ease-in-out both}
+@keyframes cine-light{0%{opacity:0;transform:translate(-50%,-50%) rotate(7deg) scaleX(.12)}28%{opacity:.95;transform:translate(-50%,-50%) rotate(7deg) scaleX(1)}72%{opacity:.6}100%{opacity:.15;transform:translate(-50%,-50%) rotate(7deg) scaleX(1.5)}}
+.academy-intro.cinematic-v315 .cine-rings{position:absolute;inset:0;pointer-events:none;opacity:0}
+.academy-intro.cinematic-v315.is-playing .cine-rings{animation:cine-rings 5.5s 6.5s ease-out both}
+@keyframes cine-rings{0%{opacity:0;filter:blur(8px)}30%{opacity:.88;filter:blur(0)}100%{opacity:.48}}
+.academy-intro.cinematic-v315 .cine-rings i{position:absolute;left:50%;top:53%;width:min(86vw,1050px);aspect-ratio:1;border:1px solid rgba(234,210,163,.48);border-radius:50%;box-shadow:0 0 18px rgba(197,176,137,.22),inset 0 0 25px rgba(163,198,228,.1)}
+.academy-intro.cinematic-v315 .cine-rings i:before{content:"";position:absolute;inset:9%;border:1px dashed rgba(197,216,238,.42);border-radius:50%}
+.academy-intro.cinematic-v315 .ring-a{transform:translate(-50%,-50%) rotateX(68deg) rotateZ(-18deg);animation:cine-spin 28s linear infinite}
+.academy-intro.cinematic-v315 .ring-b{width:min(72vw,850px)!important;border-color:rgba(175,205,236,.36)!important;transform:translate(-50%,-50%) rotateX(70deg) rotateZ(32deg);animation:cine-spin 22s linear infinite reverse}
+.academy-intro.cinematic-v315 .ring-c{width:min(57vw,700px)!important;border-style:dotted!important;border-color:rgba(230,197,143,.42)!important;transform:translate(-50%,-50%) rotateX(65deg) rotateZ(78deg);animation:cine-spin 36s linear infinite}
+@keyframes cine-spin{to{rotate:360deg}}
+.academy-intro.cinematic-v315 .cine-runes,.academy-intro.cinematic-v315 .cine-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.academy-intro.cinematic-v315 .cine-rune{position:absolute;left:var(--x);top:var(--y);opacity:0;color:rgba(235,215,180,.92);font-family:'Gowun Batang',serif;font-size:clamp(13px,2.2vw,28px);text-shadow:0 0 10px rgba(216,201,171,.9),0 0 28px rgba(142,190,230,.5);animation:cine-rune var(--duration) var(--delay) ease-in-out infinite}
+@keyframes cine-rune{0%{opacity:0;transform:translate3d(0,22px,0) rotate(-22deg) scale(.6);filter:blur(3px)}22%{opacity:.88;filter:blur(0)}78%{opacity:.6}100%{opacity:0;transform:translate3d(18px,-58px,0) rotate(28deg) scale(1.4);filter:blur(4px)}}
+.academy-intro.cinematic-v315 .cine-particle{position:absolute;left:var(--x);top:var(--y);width:2px;height:2px;border-radius:50%;opacity:0;background:#fff3d5;box-shadow:0 0 8px 2px rgba(249,211,146,.9),0 0 20px rgba(146,197,239,.65);animation:cine-particle var(--duration) var(--delay) ease-out infinite}
+@keyframes cine-particle{0%{opacity:0;transform:scale(.2) translateY(12px)}18%{opacity:1}100%{opacity:0;transform:scale(2.5) translateY(-80px)}}
+.academy-intro.cinematic-v315 .cine-flash{position:absolute;inset:0;opacity:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse at center,rgba(255,249,229,.94),rgba(198,219,245,.48) 18%,rgba(139,171,215,.13) 48%,transparent 72%)}
+.academy-intro.cinematic-v315.is-playing .cine-flash{animation:cine-flash 1.25s 2.9s ease-out both}
+@keyframes cine-flash{0%{opacity:0}18%{opacity:1}38%{opacity:.12}57%{opacity:.72}100%{opacity:0}}
+.academy-intro.cinematic-v315 .cine-shock{position:absolute;left:50%;top:53%;width:18vw;aspect-ratio:1;border:2px solid rgba(243,228,193,.85);border-radius:50%;opacity:0;transform:translate(-50%,-50%) scale(.08);pointer-events:none;box-shadow:0 0 22px rgba(222,217,195,.75),inset 0 0 24px rgba(150,199,239,.4)}
+.academy-intro.cinematic-v315.is-playing .cine-shock{animation:cine-shock 1.35s 3s cubic-bezier(.12,.72,.18,1) both}
+@keyframes cine-shock{0%{opacity:0;transform:translate(-50%,-50%) scale(.08)}16%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(8.5);filter:blur(8px)}}
+.academy-intro.cinematic-v315 .cine-brand{position:absolute;top:max(24px,env(safe-area-inset-top));left:50%;display:flex;align-items:center;gap:13px;transform:translateX(-50%);color:rgba(226,216,195,.72);font-size:8px;letter-spacing:3px;white-space:nowrap;opacity:0;text-shadow:0 2px 15px #030611}
+.academy-intro.cinematic-v315 .cine-brand i{display:block;width:28px;height:1px;background:rgba(225,197,151,.65)}
+.academy-intro.cinematic-v315 .cine-title{position:absolute;left:50%;top:12%;width:min(92vw,760px);transform:translateX(-50%);text-align:center;opacity:0;pointer-events:none;text-shadow:0 3px 26px rgba(0,0,0,.92)}
+.academy-intro.cinematic-v315.is-playing .cine-title,.academy-intro.cinematic-v315.is-playing .cine-brand{animation:cine-title 1.8s 10.45s ease-out forwards}
+@keyframes cine-title{from{opacity:0;filter:blur(12px);transform:translate(-50%,14px)}to{opacity:1;filter:blur(0);transform:translate(-50%,0)}}
+.academy-intro.cinematic-v315 .cine-title>span{color:#d6c39e;font-size:9px;letter-spacing:.34em;font-weight:700}
+.academy-intro.cinematic-v315 .cine-title h1{margin:12px 0 0;color:#f5ecd9;font-family:'Gowun Batang',Georgia,serif;font-size:clamp(46px,8vw,92px);font-weight:400;line-height:1;letter-spacing:.27em;text-indent:.27em;text-shadow:0 0 30px rgba(235,214,175,.5),0 4px 30px rgba(0,0,0,.8)}
+.academy-intro.cinematic-v315 .cine-title p{margin:12px 0 0;color:rgba(230,219,197,.84);font-size:9px;letter-spacing:.58em;text-indent:.58em}
+.academy-intro.cinematic-v315 .cine-title>div{width:160px;height:1px;margin:20px auto 16px;background:linear-gradient(90deg,transparent,rgba(234,208,160,.9),transparent);box-shadow:0 0 14px rgba(228,198,145,.65)}
+.academy-intro.cinematic-v315 .cine-title small{color:#e7dfd0;font-family:'Gowun Batang',serif;font-size:14px;letter-spacing:.12em}
+.academy-intro.cinematic-v315 .cine-actions{position:absolute;left:50%;bottom:max(8%,env(safe-area-inset-bottom));transform:translateX(-50%);opacity:0}
+.academy-intro.cinematic-v315.is-playing .cine-actions{animation:cine-action 1.2s 11.25s ease-out forwards}
+@keyframes cine-action{from{opacity:0;transform:translate(-50%,15px)}to{opacity:1;transform:translate(-50%,0)}}
+.academy-intro.cinematic-v315 .cine-actions button{padding:15px 34px;border:1px solid rgba(232,205,158,.83);border-radius:2px;color:#f7ecd8;background:linear-gradient(110deg,rgba(151,117,69,.52),rgba(84,116,153,.4));box-shadow:0 0 32px rgba(197,165,111,.22),inset 0 0 18px rgba(231,215,184,.12);font-size:11px;letter-spacing:2px;cursor:pointer}
+.academy-intro.cinematic-v315 .cine-actions b{margin-left:13px;color:#f3d6a2}
+.academy-intro.cinematic-v315 .cine-skip{position:absolute;right:max(24px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));border:0;background:rgba(1,5,13,.25);color:rgba(232,225,213,.7);padding:10px 12px;font-size:9px;cursor:pointer}
+.academy-intro.cinematic-v315.is-entering{pointer-events:none;animation:cine-world 1.2s cubic-bezier(.72,0,.18,1) forwards}
+.academy-intro.cinematic-v315.is-entering .cine-portal{animation:cine-suck 1.15s cubic-bezier(.2,.75,.18,1) forwards}
+.academy-intro.cinematic-v315.is-entering .cine-rune,.academy-intro.cinematic-v315.is-entering .cine-particle,.academy-intro.cinematic-v315.is-entering .cine-rings{animation:cine-pull .9s ease-in forwards}
+.academy-intro.cinematic-v315.is-entering .cine-title,.academy-intro.cinematic-v315.is-entering .cine-actions,.academy-intro.cinematic-v315.is-entering .cine-brand{opacity:0}
+@keyframes cine-world{0%{opacity:1;filter:brightness(1);transform:scale(1)}42%{opacity:1;filter:brightness(2.8);transform:scale(1.04)}100%{opacity:0;filter:brightness(4.2) blur(9px);transform:scale(1.16)}}
+@keyframes cine-suck{0%{transform:scale(1.25);filter:brightness(1.4)}100%{transform:scale(3.7);filter:brightness(3.6) blur(12px)}}
+@keyframes cine-pull{to{opacity:0;filter:blur(9px);transform:scale(.12)}}
+@media(max-width:760px){.academy-intro.cinematic-v315 .cine-title{top:9%;width:96vw}.academy-intro.cinematic-v315 .cine-title h1{font-size:clamp(38px,12vw,62px);letter-spacing:.16em;text-indent:.16em}.academy-intro.cinematic-v315 .cine-title>span{font-size:7px;letter-spacing:.2em}.academy-intro.cinematic-v315 .cine-title p{font-size:8px}.academy-intro.cinematic-v315 .cine-title small{font-size:11px}.academy-intro.cinematic-v315 .cine-actions{bottom:12%}.academy-intro.cinematic-v315 .cine-actions button{padding:13px 22px;font-size:10px}.academy-intro.cinematic-v315 .cine-brand{font-size:6px;letter-spacing:1.5px;gap:8px}.academy-intro.cinematic-v315 .cine-brand i{width:16px}.academy-intro.cinematic-v315 .cine-rings i{width:112vw}}
+@media(prefers-reduced-motion:reduce){.academy-intro.cinematic-v315 .cine-shot{display:none!important}.academy-intro.cinematic-v315 .cine-portal{display:grid!important;opacity:1!important;transform:none!important}.academy-intro.cinematic-v315 .cine-title,.academy-intro.cinematic-v315 .cine-brand,.academy-intro.cinematic-v315 .cine-actions{opacity:1!important;animation:none!important}.academy-intro.cinematic-v315 .cine-runes,.academy-intro.cinematic-v315 .cine-particles,.academy-intro.cinematic-v315 .cine-flash,.academy-intro.cinematic-v315 .cine-shock{display:none!important}}
