@@ -3200,3 +3200,125 @@ button,input,select,textarea { max-width:100%; }
   .calendar-cycle strong { font-size:24px!important; }
   .calendar-semester-tabs button { font-size:11px!important; }
 }
+
+
+/* v3.20 — character archive: keep portrait and facts side by side on phones */
+@media (max-width: 760px) {
+  #view-characters .character-section-grid {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:14px!important;
+  }
+  #view-characters .character-card {
+    display:grid!important;
+    grid-template-columns:minmax(0,40%) minmax(0,1fr)!important;
+    grid-template-rows:minmax(0,auto)!important;
+    align-items:stretch!important;
+    gap:0!important;
+    min-width:0!important;
+    min-height:0!important;
+    padding:0!important;
+    overflow:hidden!important;
+  }
+  #view-characters .character-portrait-column {
+    display:flex!important;
+    align-self:stretch!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:0!important;
+    height:auto!important;
+    aspect-ratio:3 / 4!important;
+    overflow:hidden!important;
+    border:0!important;
+    border-radius:0!important;
+    background:linear-gradient(145deg,#253b58,#0e1d32)!important;
+  }
+  #view-characters .character-portrait-column .character-portrait,
+  #view-characters .character-portrait-column .character-placeholder {
+    display:block!important;
+    box-sizing:border-box!important;
+    width:100%!important;
+    height:100%!important;
+    min-width:0!important;
+    min-height:0!important;
+    max-width:100%!important;
+    max-height:100%!important;
+    object-fit:contain!important;
+    object-position:center center!important;
+    border:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+  }
+  #view-characters .character-portrait-column .character-placeholder {
+    display:grid!important;
+    place-items:center!important;
+    font-size:38px!important;
+  }
+  #view-characters .character-card-info {
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:center!important;
+    align-self:stretch!important;
+    min-width:0!important;
+    padding:12px 11px!important;
+  }
+  #view-characters .character-card h3 {
+    font-family:'Gowun Batang',serif!important;
+    font-size:clamp(17px,5vw,21px)!important;
+    line-height:1.35!important;
+    margin:0 0 9px!important;
+    overflow-wrap:anywhere!important;
+    word-break:keep-all;
+  }
+  #view-characters .character-facts {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:0!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+    border-top:1px solid rgba(204,182,143,.18)!important;
+  }
+  #view-characters .character-fact-row {
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:6px!important;
+    min-width:0!important;
+    min-height:31px!important;
+    padding:4px 0!important;
+    border-bottom:1px solid rgba(204,182,143,.13)!important;
+  }
+  #view-characters .character-fact-row dt {
+    flex:0 0 auto!important;
+    min-width:0!important;
+    color:#9aabc0!important;
+    font-size:10px!important;
+    line-height:1.45!important;
+    font-weight:500!important;
+  }
+  #view-characters .character-fact-row dd {
+    flex:0 1 auto!important;
+    min-width:0!important;
+    max-width:62%!important;
+    margin:0!important;
+    text-align:right!important;
+    color:#ead8bb!important;
+    font-size:11px!important;
+    line-height:1.45!important;
+    font-weight:600!important;
+    overflow-wrap:anywhere!important;
+  }
+  #view-characters .character-card .character-actions { display:none!important; }
+}
+@media (max-width: 390px) {
+  #view-characters .character-card {
+    grid-template-columns:minmax(0,38%) minmax(0,1fr)!important;
+  }
+  #view-characters .character-card-info { padding:10px 9px!important; }
+  #view-characters .character-card h3 { font-size:17px!important; }
+  #view-characters .character-fact-row dt { font-size:9px!important; }
+  #view-characters .character-fact-row dd { font-size:10px!important; }
+}
