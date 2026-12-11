@@ -1864,3 +1864,79 @@ button { -webkit-tap-highlight-color:transparent; }
 @media(prefers-reduced-motion:reduce) {
   .view.active,.nav-item,.card,.shortcut,.calendar-event-card {animation:none!important;transition:none!important}
 }
+
+
+/* v3.10 — render archive portraits at their native WebP aspect ratio */
+#view-characters .character-section-grid {
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 18px !important;
+}
+#view-characters .character-card {
+  grid-template-columns: minmax(0, 44%) minmax(0, 1fr) !important;
+  align-items: start !important;
+  gap: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+#view-characters .character-portrait-column {
+  align-self: start !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: auto !important;
+  display: block !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+#view-characters .character-portrait-column .character-portrait {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  object-fit: initial !important;
+  object-position: initial !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+#view-characters .character-card-info {
+  align-self: center !important;
+  min-width: 0 !important;
+  padding: 28px 30px !important;
+}
+@media (max-width: 1050px) {
+  #view-characters .character-card {
+    grid-template-columns: minmax(0, 43%) minmax(0, 1fr) !important;
+    min-height: 0 !important;
+    gap: 0 !important;
+    padding: 0 !important;
+  }
+  #view-characters .character-portrait-column,
+  #view-characters .character-portrait-column .character-portrait {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+}
+@media (max-width: 620px) {
+  #view-characters .character-card {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+  }
+  #view-characters .character-portrait-column,
+  #view-characters .character-portrait-column .character-portrait {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+  #view-characters .character-card-info {
+    align-self: stretch !important;
+    padding: 18px 18px 22px !important;
+  }
+}
