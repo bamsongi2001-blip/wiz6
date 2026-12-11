@@ -1,2 +1,2 @@
-ALKEARS PORTAL v4.0
-Complete redesign of the opening, navigation, visual system and all portal sections. Existing application logic and local storage schema retained.
+ALKEARS PORTAL v4.0.1
+Refined the opening replay action so all three intro artworks restart their animation sequence every time the intro is opened.

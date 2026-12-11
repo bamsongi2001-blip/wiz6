@@ -40,6 +40,12 @@
   function open() {
     window.clearTimeout(closeTimer);
     root.classList.remove('is-hidden','is-leaving','is-ready');
+    const frames = root.querySelectorAll('.opening-image');
+    frames.forEach(frame => frame.classList.remove('closed','open','portal'));
+    void root.offsetWidth;
+    if (frames[0]) frames[0].classList.add('closed');
+    if (frames[1]) frames[1].classList.add('open');
+    if (frames[2]) frames[2].classList.add('portal');
     lock(true);
     requestAnimationFrame(() => root.classList.add('is-ready'));
   }
