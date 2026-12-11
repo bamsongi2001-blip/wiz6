@@ -142,13 +142,13 @@
 
   const MUSIC_PLAYLISTS = [
     { id:'opening', title:'오프닝 · 메인 테마', subtitle:'OPENING / MAIN THEME', description:'알케어스의 문이 열리고 이야기가 시작되는 순간', icon:'✧', mood:'THE FIRST PAGE', tracks:[
-      { title:'오프닝 테마', artist:'ALKEARS Original Soundtrack', src:'assets/music/opening.mp3', duration:'02:34' }
+      { title:'오프닝', artist:'사용자 제공 음원', src:'assets/music/opening.m4a', duration:'02:34' }
     ] },
     { id:'campus', title:'학교 · 일상', subtitle:'CAMPUS / DAILY LIFE', description:'복도와 교정, 친구들과 보내는 평범한 하루', icon:'⌂', mood:'A QUIET DAY', tracks:[
-      { title:'일상 테마', artist:'ALKEARS Original Soundtrack', src:'assets/music/daily.mp3', duration:'03:05' }
+      { title:'일상', artist:'사용자 제공 음원', src:'assets/music/daily.m4a', duration:'03:05' }
     ] },
     { id:'combat', title:'교내 대련 · 전투 위기', subtitle:'DUEL / BATTLE CRISIS', description:'연습 대련부터 긴박한 실전과 위기까지 아우르는 전투 장면', icon:'⚔', mood:'TRAINING TO CRISIS', tracks:[
-      { title:'전투 테마', artist:'ALKEARS Original Soundtrack', src:'assets/music/combat.mp3', duration:'04:17' }
+      { title:'전투', artist:'사용자 제공 음원', src:'assets/music/combat.m4a', duration:'04:17' }
     ] }
   ];
   let activeMusicPlaylistId = 'opening';

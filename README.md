@@ -247,3 +247,9 @@ GitHub Pages에서 바로 배포할 수 있는 정적 웹사이트입니다. 서
 - 음악실에서 수업·연구 분류를 제거하고 오프닝, 학교·일상, 교내 대련·전투 위기의 3개 분류로 정리했습니다.
 - 제공된 오프닝·일상·전투 음원을 각각 `assets/music/opening.mp3`, `assets/music/daily.mp3`, `assets/music/combat.mp3` 경로로 연결했습니다.
 - `assets/music/` 폴더의 음원 파일이 배포되어야 실제 웹 플레이어에서 재생됩니다.
+
+
+## v3.23 — 사용자 제공 음원 형식 정리
+- 오프닝·일상·전투 음원을 사용자 제공 파일명에 맞춰 표시합니다.
+- 플레이어 경로를 `assets/music/opening.m4a`, `assets/music/daily.m4a`, `assets/music/combat.m4a`로 통일했습니다.
+- 업로드된 원본은 MP4 컨테이너에 AAC 오디오가 포함된 파일이므로 영상 스트림만 제거하고 AAC 오디오는 재인코딩 없이 M4A로 패키징했습니다.

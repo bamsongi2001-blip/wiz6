@@ -1,2 +1,2 @@
-ALKEARS PORTAL v3.22
-Removed the class/research playlist and connected the opening, daily-life, and combined duel/combat tracks. Upload the provided audio assets to assets/music/.
+ALKEARS PORTAL v3.23
+Track labels and playback paths updated to the extracted M4A audio assets supplied by the user.
