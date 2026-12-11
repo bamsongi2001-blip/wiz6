@@ -1,2 +1,2 @@
-ALKEARS PORTAL v4.1
-Interactive 2-column mobile character gallery with profile modal. Removed book-image references from opening and home hero; opening now uses CSS-only arcane portal geometry.
+ALKEARS PORTAL v3.16
+Removed the forced cinematic intro and normalized mobile typography, spacing, grids, forms, tables and navigation layouts.
