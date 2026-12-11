@@ -621,9 +621,11 @@
         const name=document.createElement('h3'); name.textContent=c.name;
         const details=document.createElement('dl'); details.className='character-facts';
         const isFaculty = inferCharacterCategory(c) === 'faculty';
-        const isAttributeProfessor = isFaculty && /속성 교수/.test(String(c.role || ''));
-        const facultySubject = String(c.role || '').replace(/\s*교수$/, '').replace(/\s*교관$/, '').trim() || '미기재';
-        const facts=[[isFaculty && !isAttributeProfessor ? '담당과목' : '속성',isFaculty && !isAttributeProfessor ? facultySubject : (c.propertyLabel || c.element || '미기재')],['성별',c.gender || '미기재'],['MBTI',c.mbti || '미기재'],['애니어그램',c.enneagram || '미기재']];
+        const facultyRole = String(c.role || '').trim();
+        const isAttributeProfessor = isFaculty && /속성 교수$/.test(facultyRole);
+        const facultySubject = ({'무황':'재련술','레온 크레이그':'연금술','가일 하이덴':'전술교련학','후온':'마법역사학'})[c.name] || facultyRole.replace(/\s*교수$/, '').trim();
+        const facultyPrimaryFact = !isFaculty ? ['속성', c.propertyLabel || c.element || '미기재'] : isAttributeProfessor ? ['속성', c.element || c.propertyLabel || '미기재'] : /교수$/.test(facultyRole) ? ['담당과목', facultySubject || '미기재'] : ['직책', facultyRole || '미기재'];
+        const facts=[facultyPrimaryFact,['성별',c.gender || '미기재'],['MBTI',c.mbti || '미기재'],['애니어그램',c.enneagram || '미기재']];
         facts.forEach(([label,value])=>{
           const row=document.createElement('div'); row.className='character-fact-row';
           const dt=document.createElement('dt'); dt.textContent=label;
