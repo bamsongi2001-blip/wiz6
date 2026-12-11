@@ -1,2 +1,2 @@
-ALKEARS PORTAL v3.16
-Removed the forced cinematic intro and normalized mobile typography, spacing, grids, forms, tables and navigation layouts.
+ALKEARS PORTAL v3.6
+Large portrait cards, locked official character archive, grade-specific exams, 60% exploration failure chance.

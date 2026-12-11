@@ -7,14 +7,14 @@
   // 방문자는 학생 정보 화면에서 이 값을 수정할 수 없습니다.
   const DEFAULT_STUDENT_PROFILE = { name: '', age: '', gender: '남성', year: '1', semester: '1', major: '', specialization: '', elective1: '', elective2: '' };
   const STAT_NAMES = ['마나', '체력', '재련', '연금', '전술', '리더십', '마법역사학', '성품'];
-  const BUNDLED_CHARACTERS = [{"id":"bundled-student-preha","name":"데르할 프레하","category":"student","gender":"여성","element":"불","propertyLabel":"불 · 용암","mbti":"ISTJ","enneagram":"6w5","image":"assets/characters/students/student-12-preha.webp","description":"","role":"3학년 학생","bundled":true},{"id":"bundled-student-muchi","name":"데르할 무치","category":"student","gender":"남성","element":"불","propertyLabel":"불","mbti":"ESFP","enneagram":"3w2","image":"assets/characters/students/student-05-muchi.webp","description":"","role":"1학년 학생","bundled":true},{"id":"bundled-student-cohen","name":"귀네슈어 코헨","category":"student","gender":"남성","element":"물","propertyLabel":"물 · 얼음 / 바람 복수전공","mbti":"ENTJ","enneagram":"3w4","image":"assets/characters/students/student-08-cohen.webp","description":"","role":"3학년 학생","bundled":true},{"id":"bundled-student-heiner","name":"귀네슈어 헤이너","category":"student","gender":"여성","element":"물","propertyLabel":"물","mbti":"INFP","enneagram":"6w7","image":"assets/characters/students/student-13-heiner.webp","description":"","role":"1학년 학생","bundled":true},{"id":"bundled-student-seishu","name":"스피노 세이슈","category":"student","gender":"여성","element":"바람","propertyLabel":"바람","mbti":"ISTJ","enneagram":"1w9","image":"assets/characters/students/student-07-seishu.webp","description":"","role":"3학년 학생","bundled":true},{"id":"bundled-student-tatsuya","name":"스피노 타츠야","category":"student","gender":"남성","element":"바람","propertyLabel":"바람","mbti":"INTJ","enneagram":"5w6","image":"assets/characters/students/student-11-tatsuya.webp","description":"","role":"1학년 학생","bundled":true},{"id":"bundled-student-batsu","name":"에르하트 바츠","category":"student","gender":"남성","element":"땅","propertyLabel":"땅 · 금속","mbti":"ISTJ","enneagram":"1w9","image":"assets/characters/students/student-06-batsu.webp","description":"","role":"3학년 학생","bundled":true},{"id":"bundled-student-romari","name":"에르하트 로마리","category":"student","gender":"남성","element":"땅","propertyLabel":"땅","mbti":"ESTJ","enneagram":"3w2","image":"assets/characters/students/student-04-romari.webp","description":"","role":"1학년 학생","bundled":true},{"id":"bundled-student-lane","name":"하르먼 라네","category":"student","gender":"여성","element":"나무","propertyLabel":"나무 · 독","mbti":"INTJ","enneagram":"5w6","image":"assets/characters/students/student-03-lane.webp","description":"","role":"3학년 학생","bundled":true},{"id":"bundled-student-desis","name":"하르먼 데시스","category":"student","gender":"여성","element":"나무","propertyLabel":"나무","mbti":"INTP","enneagram":"5w4","image":"assets/characters/students/student-02-desis.webp","description":"","role":"1학년 학생","bundled":true},{"id":"bundled-student-kieran","name":"키어런 황","category":"student","gender":"여성","element":"물","propertyLabel":"물","mbti":"ENFJ","enneagram":"2w3","image":"assets/characters/students/student-10-kieran.webp","description":"","role":"3학년 학생","bundled":true},{"id":"bundled-student-kivior","name":"프라텔 키비오르","category":"student","gender":"여성","element":"땅","propertyLabel":"땅","mbti":"ISTJ","enneagram":"6w5","image":"assets/characters/students/student-09-kivior.webp","description":"","role":"1학년 학생","bundled":true},{"id":"bundled-student-takahashi","name":"후이 다카하시","category":"student","gender":"여성","element":"불","propertyLabel":"불","mbti":"ESFP","enneagram":"7w8","image":"assets/characters/students/student-01-takahashi.webp","description":"","role":"1학년 학생","bundled":true},{"id":"bundled-faculty-hines","name":"카엘 하인스","category":"faculty","gender":"여성","element":"불","propertyLabel":"불","mbti":"ENTJ","enneagram":"3w4","image":"assets/characters/faculty/faculty-08-hines.webp","description":"","role":"불 속성 교수","bundled":true},{"id":"bundled-faculty-mitsuki","name":"파르델 미츠키","category":"faculty","gender":"남성","element":"물","propertyLabel":"물","mbti":"INFJ","enneagram":"8w9","image":"assets/characters/faculty/faculty-03-mitsuki.webp","description":"","role":"물 속성 교수","bundled":true},{"id":"bundled-faculty-hatsuki","name":"스피노 하츠키","category":"faculty","gender":"남성","element":"바람","propertyLabel":"바람","mbti":"ENFJ","enneagram":"8w9","image":"assets/characters/faculty/faculty-09-hatsuki.webp","description":"","role":"바람 속성 교수","bundled":true},{"id":"bundled-faculty-riona","name":"미카엘 리오나","category":"faculty","gender":"여성","element":"땅","propertyLabel":"땅","mbti":"ESTJ","enneagram":"3w2","image":"assets/characters/faculty/faculty-01-riona.webp","description":"","role":"땅 속성 교수","bundled":true},{"id":"bundled-faculty-paredes","name":"카미키 파레데스","category":"faculty","gender":"남성","element":"나무","propertyLabel":"나무","mbti":"ENFP","enneagram":"7w6","image":"assets/characters/faculty/faculty-06-paredes.webp","description":"","role":"나무 속성 교수","bundled":true},{"id":"bundled-faculty-muhwang","name":"무황","category":"faculty","gender":"남성","element":"기타","propertyLabel":"미기재","mbti":"ISTP","enneagram":"8w9","image":"assets/characters/faculty/faculty-02-muhwang.webp","description":"","role":"재련술 교수","bundled":true},{"id":"bundled-faculty-craig","name":"레온 크레이그","category":"faculty","gender":"남성","element":"기타","propertyLabel":"미기재","mbti":"INTP","enneagram":"5w4","image":"assets/characters/faculty/faculty-05-craig.webp","description":"","role":"연금술 교수","bundled":true},{"id":"bundled-faculty-hayden","name":"가일 하이덴","category":"faculty","gender":"남성","element":"기타","propertyLabel":"미기재","mbti":"ESTJ","enneagram":"1w2","image":"assets/characters/faculty/faculty-07-hayden.webp","description":"","role":"전술교련학 교수","bundled":true},{"id":"bundled-faculty-huon","name":"후온","category":"faculty","gender":"여성","element":"기타","propertyLabel":"미기재","mbti":"INTJ","enneagram":"5w6","image":"assets/characters/faculty/faculty-10-huon.webp","description":"","role":"마법역사학 교수","bundled":true}];
+  const BUNDLED_CHARACTERS = [{"id":"bundled-student-preha","name":"데르할 프레하","category":"student","gender":"여성","element":"불","propertyLabel":"불 · 용암","mbti":"ISTJ","enneagram":"6w5","image":"assets/characters/students/student-12-preha.webp","description":"","role":"5학년 학생","bundled":true},{"id":"bundled-student-muchi","name":"데르할 무치","category":"student","gender":"남성","element":"불","propertyLabel":"불","mbti":"ESFP","enneagram":"3w2","image":"assets/characters/students/student-05-muchi.webp","description":"","role":"1학년 학생","bundled":true},{"id":"bundled-student-cohen","name":"귀네슈어 코헨","category":"student","gender":"남성","element":"물","propertyLabel":"물 · 얼음 / 바람 복수전공","mbti":"ENTJ","enneagram":"3w4","image":"assets/characters/students/student-08-cohen.webp","description":"","role":"5학년 학생","bundled":true},{"id":"bundled-student-heiner","name":"귀네슈어 헤이너","category":"student","gender":"여성","element":"물","propertyLabel":"물","mbti":"INFP","enneagram":"6w7","image":"assets/characters/students/student-13-heiner.webp","description":"","role":"1학년 학생","bundled":true},{"id":"bundled-student-seishu","name":"스피노 세이슈","category":"student","gender":"여성","element":"바람","propertyLabel":"바람","mbti":"ISTJ","enneagram":"1w9","image":"assets/characters/students/student-07-seishu.webp","description":"","role":"4학년 학생","bundled":true},{"id":"bundled-student-tatsuya","name":"스피노 타츠야","category":"student","gender":"남성","element":"바람","propertyLabel":"바람","mbti":"INTJ","enneagram":"5w6","image":"assets/characters/students/student-11-tatsuya.webp","description":"","role":"1학년 학생","bundled":true},{"id":"bundled-student-batsu","name":"에르하트 바츠","category":"student","gender":"남성","element":"땅","propertyLabel":"땅 · 금속","mbti":"ISTJ","enneagram":"1w9","image":"assets/characters/students/student-06-batsu.webp","description":"","role":"4학년 학생","bundled":true},{"id":"bundled-student-romari","name":"에르하트 로마리","category":"student","gender":"남성","element":"땅","propertyLabel":"땅","mbti":"ESTJ","enneagram":"3w2","image":"assets/characters/students/student-04-romari.webp","description":"","role":"1학년 학생","bundled":true},{"id":"bundled-student-lane","name":"하르먼 라네","category":"student","gender":"여성","element":"나무","propertyLabel":"나무 · 독","mbti":"INTJ","enneagram":"5w6","image":"assets/characters/students/student-03-lane.webp","description":"","role":"6학년 학생","bundled":true},{"id":"bundled-student-desis","name":"하르먼 데시스","category":"student","gender":"여성","element":"나무","propertyLabel":"나무","mbti":"INTP","enneagram":"5w4","image":"assets/characters/students/student-02-desis.webp","description":"","role":"1학년 학생","bundled":true},{"id":"bundled-student-kieran","name":"키어런 황","category":"student","gender":"여성","element":"물","propertyLabel":"물","mbti":"ENFJ","enneagram":"2w3","image":"assets/characters/students/student-10-kieran.webp","description":"","role":"6학년 학생","bundled":true},{"id":"bundled-student-kivior","name":"프라텔 키비오르","category":"student","gender":"여성","element":"땅","propertyLabel":"땅","mbti":"ISTJ","enneagram":"6w5","image":"assets/characters/students/student-09-kivior.webp","description":"","role":"1학년 학생","bundled":true},{"id":"bundled-student-takahashi","name":"후이 다카하시","category":"student","gender":"여성","element":"불","propertyLabel":"불","mbti":"ESFP","enneagram":"7w8","image":"assets/characters/students/student-01-takahashi.webp","description":"","role":"1학년 학생","bundled":true},{"id":"bundled-faculty-hines","name":"카엘 하인스","category":"faculty","gender":"여성","element":"불","propertyLabel":"불","mbti":"ENTJ","enneagram":"3w4","image":"assets/characters/faculty/faculty-08-hines.webp","description":"","role":"불 속성 교수","bundled":true},{"id":"bundled-faculty-mitsuki","name":"파르델 미츠키","category":"faculty","gender":"남성","element":"물","propertyLabel":"물","mbti":"INFJ","enneagram":"8w9","image":"assets/characters/faculty/faculty-03-mitsuki.webp","description":"","role":"물 속성 교수","bundled":true},{"id":"bundled-faculty-hatsuki","name":"스피노 하츠키","category":"faculty","gender":"남성","element":"바람","propertyLabel":"바람","mbti":"ENFJ","enneagram":"8w9","image":"assets/characters/faculty/faculty-09-hatsuki.webp","description":"","role":"바람 속성 교수","bundled":true},{"id":"bundled-faculty-riona","name":"미카엘 리오나","category":"faculty","gender":"여성","element":"땅","propertyLabel":"땅","mbti":"ESTJ","enneagram":"3w2","image":"assets/characters/faculty/faculty-01-riona.webp","description":"","role":"땅 속성 교수","bundled":true},{"id":"bundled-faculty-paredes","name":"카미키 파레데스","category":"faculty","gender":"남성","element":"나무","propertyLabel":"나무","mbti":"ENFP","enneagram":"7w6","image":"assets/characters/faculty/faculty-06-paredes.webp","description":"","role":"나무 속성 교수","bundled":true},{"id":"bundled-faculty-muhwang","name":"무황","category":"faculty","gender":"남성","element":"기타","propertyLabel":"미기재","mbti":"ISTP","enneagram":"8w9","image":"assets/characters/faculty/faculty-02-muhwang.webp","description":"","role":"재련술 교수","bundled":true},{"id":"bundled-faculty-craig","name":"레온 크레이그","category":"faculty","gender":"남성","element":"기타","propertyLabel":"미기재","mbti":"INTP","enneagram":"5w4","image":"assets/characters/faculty/faculty-05-craig.webp","description":"","role":"연금술 교수","bundled":true},{"id":"bundled-faculty-hayden","name":"가일 하이덴","category":"faculty","gender":"여성","element":"기타","propertyLabel":"미기재","mbti":"ESTJ","enneagram":"1w2","image":"assets/characters/faculty/faculty-07-hayden.webp","description":"","role":"전술교련학 교수","bundled":true},{"id":"bundled-faculty-huon","name":"후온","category":"faculty","gender":"여성","element":"기타","propertyLabel":"미기재","mbti":"INTJ","enneagram":"5w6","image":"assets/characters/faculty/faculty-10-huon.webp","description":"","role":"마법역사학 교수","bundled":true},{"id":"bundled-faculty-kei-pshi","name":"케이 프시","category":"faculty","gender":"남성","element":"기타","propertyLabel":"미기재","mbti":"미기재","enneagram":"미기재","image":"assets/characters/faculty/faculty-04-kei-pshi.webp","description":"","role":"교장","bundled":true}];
   const defaultData = () => ({
     profile: { ...DEFAULT_STUDENT_PROFILE },
     stats: { 마나: 0, 체력: 0, 재련: 0, 연금: 0, 전술: 0, 리더십: 0, 마법역사학: 0, 성품: 0 },
     battle: { win: 0, draw: 0, loss: 0, exp: 0, history: [] },
     exploration: { collected: [], visitedAreas: [], lastFinds: [] },
     academic: { years: {} },
-    characters: BUNDLED_CHARACTERS.map(entry => ({ ...entry })), aptitude: null, userNoteExtra: '', lastSaved: null
+    characters: BUNDLED_CHARACTERS.map(entry => ({ ...entry })), aptitude: null, lastSaved: null
   });
   const BATTLE_STUDENTS = [
     { id:'duelist-a', name:'교내 대련생 A', role:'1학년 학생', gender:'여성', element:'불', hp:100, attack:12, magic:18, mp:36, exp:16, description:'기초 화염 마법을 익힌 1학년 대련 상대입니다.' },
@@ -66,9 +66,6 @@
   let activeBattle = null;
   let selectedAreaId = 'garden';
   let data = loadData();
-  let activeCalendarGrade = String(Math.min(3, Math.max(1, Number(data.profile.year) || 1)));
-  let activeCalendarSemester = String(data.profile.semester || '1');
-  let activeCalendarEventIndex = 0;
   let toastTimer;
   let currentQuestion = 0;
   let answers = [];
@@ -115,7 +112,7 @@
       const base = defaultData();
       return {
         ...base, ...parsed,
-        profile: { ...base.profile, ...(parsed.profile || {}), year: String(Math.min(3, Math.max(1, Number((parsed.profile || {}).year) || 1))), gender: (parsed.profile || {}).gender || '남성' },
+        profile: { ...base.profile, ...(parsed.profile || {}), gender: (parsed.profile || {}).gender || '남성' },
         stats: { ...base.stats, ...(parsed.stats || {}) },
         battle: { ...base.battle, ...(parsed.battle || {}), history: Array.isArray(parsed.battle?.history) ? parsed.battle.history : [] },
         exploration: { ...base.exploration, ...(parsed.exploration || {}), collected: Array.isArray(parsed.exploration?.collected) ? parsed.exploration.collected : [], visitedAreas: Array.isArray(parsed.exploration?.visitedAreas) ? parsed.exploration.visitedAreas : [], lastFinds: Array.isArray(parsed.exploration?.lastFinds) ? parsed.exploration.lastFinds : [], attempts: Array.isArray(parsed.exploration?.attempts) ? parsed.exploration.attempts : [] },
@@ -128,7 +125,6 @@
     data.lastSaved = new Date().toISOString();
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
     renderAll();
-
     if ($('view-profile')?.classList.contains('active')) renderProfileView();
     showToast(message);
   }
@@ -138,239 +134,28 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2300);
   }
   const $ = id => document.getElementById(id);
-
-  const MUSIC_PLAYLISTS = [
-    { id:'opening', title:'오프닝 · 메인 테마', subtitle:'OPENING / MAIN THEME', description:'알케어스의 문이 열리고 이야기가 시작되는 순간', icon:'✧', mood:'THE FIRST PAGE', tracks:[] },
-    { id:'campus', title:'학교 · 일상', subtitle:'CAMPUS / DAILY LIFE', description:'복도와 교정, 친구들과 보내는 평범한 하루', icon:'⌂', mood:'A QUIET DAY', tracks:[] },
-    { id:'study', title:'수업 · 연구', subtitle:'CLASS / RESEARCH', description:'마법 수업과 도서관, 실험실의 집중된 시간', icon:'▤', mood:'ARCANE STUDIES', tracks:[] },
-    { id:'duel', title:'교내 대련', subtitle:'PRACTICE / DUEL', description:'훈련과 모의전, 서로의 실력을 겨루는 순간', icon:'⚔', mood:'TEST YOUR SKILL', tracks:[] },
-    { id:'battle', title:'전투 · 위기', subtitle:'BATTLE / CRISIS', description:'긴박한 전투와 흐름을 뒤집어야 하는 순간', icon:'✦', mood:'THE BATTLE BEGINS', tracks:[] },
-    { id:'boss', title:'강적 · 보스전', subtitle:'RIVAL / BOSS BATTLE', description:'압도적인 상대와 마주하는 결정적인 장면', icon:'❖', mood:'FACE THE UNKNOWN', tracks:[] },
-    { id:'explore', title:'탐험 · 미지', subtitle:'EXPLORATION / MYSTERY', description:'고대 유적과 봉인, 숨겨진 장소를 발견하는 여정', icon:'⌖', mood:'BEYOND THE GATE', tracks:[] },
-    { id:'emotion', title:'이벤트 · 감정', subtitle:'EVENT / EMOTION', description:'설렘과 우정, 상실과 감동이 머무는 이야기', icon:'♡', mood:'A MOMENT TO REMEMBER', tracks:[] }
-  ];
-  let activeMusicPlaylistId = 'opening';
-  let activeMusicTrackIndex = -1;
-  function getActiveMusicPlaylist() {
-    return MUSIC_PLAYLISTS.find(playlist => playlist.id === activeMusicPlaylistId) || MUSIC_PLAYLISTS[0];
-  }
-  function formatMusicTime(seconds) {
-    if (!Number.isFinite(seconds) || seconds < 0) return '00:00';
-    const minutes = Math.floor(seconds / 60);
-    const remainder = Math.floor(seconds % 60);
-    return String(minutes).padStart(2, '0') + ':' + String(remainder).padStart(2, '0');
-  }
-  function updateMusicPlayer() {
-    const playlist = getActiveMusicPlaylist();
-    const tracks = playlist.tracks || [];
-    const audio = $('musicAudio');
-    const track = activeMusicTrackIndex >= 0 ? tracks[activeMusicTrackIndex] : null;
-    const playing = !!audio && !audio.paused && !audio.ended;
-    if ($('musicCurrentTitle')) $('musicCurrentTitle').textContent = track ? track.title : '곡을 선택해 주세요';
-    if ($('musicCurrentArtist')) $('musicCurrentArtist').textContent = track ? (track.artist || playlist.title) : '재생할 음원이 아직 등록되지 않았습니다.';
-    if ($('musicPlayToggle')) {
-      $('musicPlayToggle').disabled = !track;
-      $('musicPlayToggle').textContent = playing ? 'Ⅱ' : '▶';
-      $('musicPlayToggle').setAttribute('aria-label', playing ? '일시정지' : '재생');
-    }
-    if ($('musicPrev')) $('musicPrev').disabled = !tracks.length;
-    if ($('musicNext')) $('musicNext').disabled = !tracks.length;
-    if ($('musicSeek')) $('musicSeek').disabled = !track || !Number.isFinite(audio?.duration);
-    if ($('musicPlayer')) $('musicPlayer').classList.toggle('is-playing', playing);
-    if ($('musicCurrentTime')) $('musicCurrentTime').textContent = formatMusicTime(audio?.currentTime || 0);
-    if ($('musicDuration')) $('musicDuration').textContent = formatMusicTime(audio?.duration || 0);
-    if ($('musicSeek') && audio && Number.isFinite(audio.duration) && audio.duration > 0) {
-      $('musicSeek').value = String(Math.round((audio.currentTime / audio.duration) * 1000));
-    } else if ($('musicSeek')) {
-      $('musicSeek').value = '0';
-    }
-    document.querySelectorAll('.music-track-row').forEach(row => {
-      row.classList.toggle('is-current', Number(row.dataset.trackIndex) === activeMusicTrackIndex);
-    });
-  }
-  function renderMusicLibrary() {
-    const grid = $('musicPlaylistGrid');
-    const list = $('musicTrackList');
-    if (!grid || !list) return;
-    grid.innerHTML = '';
-    MUSIC_PLAYLISTS.forEach((playlist, index) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'music-playlist-card' + (playlist.id === activeMusicPlaylistId ? ' is-selected' : '');
-      button.dataset.playlist = playlist.id;
-      button.setAttribute('aria-pressed', playlist.id === activeMusicPlaylistId ? 'true' : 'false');
-      const icon = document.createElement('span');
-      icon.className = 'music-playlist-icon';
-      icon.textContent = playlist.icon;
-      const copy = document.createElement('span');
-      copy.className = 'music-playlist-copy';
-      const title = document.createElement('strong');
-      title.textContent = playlist.title;
-      const subtitle = document.createElement('small');
-      subtitle.textContent = playlist.subtitle;
-      copy.append(title, subtitle);
-      const count = document.createElement('span');
-      count.className = 'music-playlist-count';
-      count.textContent = String((playlist.tracks || []).length).padStart(2, '0');
-      button.append(icon, copy, count);
-      grid.append(button);
-    });
-    const selected = getActiveMusicPlaylist();
-    const tracks = selected.tracks || [];
-    $('musicPlaylistEyebrow').textContent = 'PLAYLIST ' + String(MUSIC_PLAYLISTS.indexOf(selected) + 1).padStart(2, '0') + ' / ' + selected.subtitle;
-    $('musicPlaylistTitle').textContent = selected.title;
-    $('musicPlaylistDesc').textContent = selected.description;
-    $('musicTrackCount').textContent = tracks.length + (tracks.length === 1 ? ' TRACK' : ' TRACKS');
-    list.innerHTML = '';
-    if (!tracks.length) {
-      const empty = document.createElement('div');
-      empty.className = 'music-empty-state';
-      const mark = document.createElement('span');
-      mark.textContent = selected.icon;
-      const heading = document.createElement('strong');
-      heading.textContent = '아직 등록된 음원이 없습니다.';
-      const detail = document.createElement('p');
-      detail.textContent = '이 플레이리스트에 어울리는 음악 파일이 추가되면 이곳에 곡 목록이 표시됩니다.';
-      empty.append(mark, heading, detail);
-      list.append(empty);
-    } else {
-      tracks.forEach((track, index) => {
-        const row = document.createElement('button');
-        row.type = 'button';
-        row.className = 'music-track-row' + (index === activeMusicTrackIndex ? ' is-current' : '');
-        row.dataset.trackIndex = String(index);
-        const number = document.createElement('span');
-        number.className = 'music-track-number';
-        number.textContent = String(index + 1).padStart(2, '0');
-        const copy = document.createElement('span');
-        copy.className = 'music-track-copy';
-        const title = document.createElement('strong');
-        title.textContent = track.title;
-        const artist = document.createElement('small');
-        artist.textContent = track.artist || selected.title;
-        copy.append(title, artist);
-        const duration = document.createElement('span');
-        duration.className = 'music-track-duration';
-        duration.textContent = track.duration || '♪';
-        row.append(number, copy, duration);
-        list.append(row);
-      });
-    }
-    updateMusicPlayer();
-  }
-  function playMusicTrack(index) {
-    const playlist = getActiveMusicPlaylist();
-    const tracks = playlist.tracks || [];
-    if (index < 0 || index >= tracks.length) return;
-    const track = tracks[index];
-    const audio = $('musicAudio');
-    if (!audio) return;
-    activeMusicTrackIndex = index;
-    audio.pause();
-    audio.src = track.src;
-    audio.load();
-    renderMusicLibrary();
-    const attempt = audio.play();
-    if (attempt && typeof attempt.catch === 'function') {
-      attempt.catch(() => showToast('음원을 재생할 수 없습니다. 파일 경로와 형식을 확인해주세요.'));
-    }
-  }
-  function selectMusicPlaylist(id) {
-    const playlist = MUSIC_PLAYLISTS.find(item => item.id === id);
-    if (!playlist) return;
-    activeMusicPlaylistId = id;
-    activeMusicTrackIndex = -1;
-    const audio = $('musicAudio');
-    if (audio) {
-      audio.pause();
-      audio.removeAttribute('src');
-      audio.load();
-    }
-    renderMusicLibrary();
-  }
-  function changeMusicTrack(step) {
-    const tracks = getActiveMusicPlaylist().tracks || [];
-    if (!tracks.length) return;
-    let index = activeMusicTrackIndex;
-    if (index < 0) index = step > 0 ? 0 : tracks.length - 1;
-    else index = (index + step + tracks.length) % tracks.length;
-    playMusicTrack(index);
-  }
-  $('musicPlaylistGrid')?.addEventListener('click', event => {
-    const button = event.target.closest('[data-playlist]');
-    if (button) selectMusicPlaylist(button.dataset.playlist);
-  });
-  $('musicTrackList')?.addEventListener('click', event => {
-    const button = event.target.closest('[data-track-index]');
-    if (button) playMusicTrack(Number(button.dataset.trackIndex));
-  });
-  $('musicPlayToggle')?.addEventListener('click', () => {
-    const audio = $('musicAudio');
-    if (!audio) return;
-    if (audio.paused) {
-      if (activeMusicTrackIndex < 0) playMusicTrack(0);
-      else audio.play().catch(() => showToast('음원을 재생할 수 없습니다. 파일 경로를 확인해주세요.'));
-    } else audio.pause();
-  });
-  $('musicPrev')?.addEventListener('click', () => changeMusicTrack(-1));
-  $('musicNext')?.addEventListener('click', () => changeMusicTrack(1));
-  $('musicSeek')?.addEventListener('input', event => {
-    const audio = $('musicAudio');
-    if (audio && Number.isFinite(audio.duration)) audio.currentTime = audio.duration * Number(event.target.value) / 1000;
-  });
-  $('musicVolume')?.addEventListener('input', event => {
-    const audio = $('musicAudio');
-    if (audio) audio.volume = Number(event.target.value);
-  });
-  $('musicAudio')?.addEventListener('timeupdate', updateMusicPlayer);
-  $('musicAudio')?.addEventListener('loadedmetadata', updateMusicPlayer);
-  $('musicAudio')?.addEventListener('play', updateMusicPlayer);
-  $('musicAudio')?.addEventListener('pause', updateMusicPlayer);
-  $('musicAudio')?.addEventListener('ended', () => changeMusicTrack(1));
-  if ($('musicAudio')) $('musicAudio').volume = 0.8;
-  renderMusicLibrary();
-
-  function navigate(view, options = {}) {
-    const target = document.getElementById('view-' + view);
-    if (!target) return;
+  function navigate(view) {
+    document.querySelectorAll('.view').forEach(el => el.classList.toggle('active', el.id === `view-${view}`));
+    document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.view === view));
+    const label = ({home:'포털 홈',profile:'학생 정보',aptitude:'속성 적성 검사',curriculum:'학사 안내',exams:'시험 및 성적',characters:'인물 사전',records:'학생 기록실',battle:'전투 시뮬레이터',exploration:'탐험 및 수집'})[view] || '포털 홈';
+    $('breadcrumbCurrent').textContent = label;
     $('sidebar').classList.remove('open');
-    const current = document.querySelector('.view.active');
-    if (current === target) return;
-    const labels = {home:'포털 홈',profile:'학생 정보',aptitude:'속성 적성 검사',curriculum:'학사 안내',calendar:'학사 일정',exams:'시험 및 성적',characters:'인물 사전',records:'학생 기록실',usernote:'유저노트 압축',battle:'전투 시뮬레이터',exploration:'탐험 및 수집',music:'음악실'};
-    if (!options.fromHistory) {
-      const nextHash = '#' + view;
-      if (window.location.hash !== nextHash) history.pushState({view}, '', window.location.pathname + window.location.search + nextHash);
-    }
-    document.querySelectorAll('.view').forEach(el => el.classList.toggle('active', el === target));
-    document.querySelectorAll('.nav-item').forEach(el => {
-      const selected = el.dataset.view === view;
-      el.classList.toggle('active', selected);
-      if (selected) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
-    });
-    $('breadcrumbCurrent').textContent = labels[view] || '포털 홈';
-    window.scrollTo({top:0, behavior:options.skipTransition ? 'auto' : 'smooth'});
+    window.scrollTo({top:0,behavior:'smooth'});
     if (view === 'profile') renderProfileView();
     if (view === 'records') renderRecords();
-    if (view === 'usernote') renderUserNote();
-    if (view === 'calendar') renderCalendar();
     if (view === 'exams') renderExams();
     if (view === 'characters') renderCharacters();
     if (view === 'battle') { renderBattleSetup(); renderBattleHistory(); }
     if (view === 'exploration') renderExploration();
-    if (view === 'music') renderMusicLibrary();
   }
   document.querySelectorAll('[data-view]').forEach(el => el.addEventListener('click', () => navigate(el.dataset.view)));
   $('mobileMenu').addEventListener('click', () => $('sidebar').classList.toggle('open'));
-  window.addEventListener('popstate', () => {
-    const viewFromHistory = window.location.hash.replace(/^#/, '') || 'home';
-    navigate(viewFromHistory, {fromHistory:true});
-  });
 
   function renderProfileView() {
     const p = data.profile || DEFAULT_STUDENT_PROFILE;
     const registered = Boolean((p.name || '').trim());
     const gender = p.gender || '남성';
-    const year = String(Math.min(3, Math.max(1, Number(p.year) || 1)));
+    const year = p.year || '1';
     const semester = p.semester || '1';
     const electives = [p.elective1, p.elective2].filter(Boolean);
     const portrait = $('profilePortrait');
@@ -487,7 +272,6 @@
       input.addEventListener('input',()=>{ const v=Math.max(0,Math.min(100,Number(input.value)||0)); output.textContent=`${v}/100`; });
       wrap.append(label,input,output); $('statFields').append(wrap);
     });
-    renderUserNote();
   }
   $('saveStats').addEventListener('click', e => {
     e.preventDefault(); STAT_NAMES.forEach(name => { const val=Number($(`stat-${name}`).value); data.stats[name]=Math.max(0,Math.min(100,Number.isFinite(val)?val:0)); }); saveData('성장 스탯을 저장했습니다.');
@@ -499,263 +283,6 @@
     const values=[win,draw,loss].map(v=>Math.max(0,Math.floor(Number(v)||0)));
     data.battle={...data.battle,win:values[0],draw:values[1],loss:values[2]}; saveData('전투 전적을 수정했습니다.');
   });
-
-
-  const ACADEMIC_CALENDAR = {
-    '1': {
-      title:'개강과 기초 적응',
-      summary:'새로운 학기를 시작하고 기초 마법과 학교생활의 기본을 익힙니다.',
-      events:[
-        {day:1,type:'ceremony',label:'학사 시작',title:'입학 및 개강식',place:'중앙 대강당',desc:'교수진의 환영사와 학사 안내가 진행됩니다. 신입생은 기숙사와 교내 시설을 안내받고, 재학생은 새 학기 시간표를 확인합니다.'},
-        {day:7,type:'class',label:'기초 교육',title:'마법 안전 교육',place:'기초 마법 실습동',desc:'마력 폭주와 주문 오작동에 대비한 안전 수칙을 익힙니다. 모든 학생이 필수로 참여하는 기초 교육입니다.'},
-        {day:18,type:'duel',label:'교내 대련',title:'학년별 기초 대련회',place:'제1 교내 대련장',desc:'학년별로 조를 편성해 기초 공격·방어 주문을 겨룹니다. 승패뿐 아니라 안전 수칙 준수와 전술 이해도도 평가합니다.'},
-        {day:32,type:'field',label:'현장학습',title:'마력 생태 관찰 실습',place:'학교 인근 마력 생태 구역',desc:'교수진과 함께 마력 반응을 보이는 식물과 지형을 관찰합니다. 학년별로 관찰 기록과 실습 과제가 달라집니다.'},
-        {day:46,type:'test',label:'실기 평가',title:'전공 기초 실기 평가',place:'속성별 실습실',desc:'전공 속성의 기초 주문과 마력 제어 능력을 확인합니다. 결과는 개인 성장 기록의 참고 자료로 남습니다.'},
-        {day:58,type:'exam',label:'중간 승급 시험',title:'중간 승급 시험',place:'학년별 시험실',desc:'1학기 말에 실시하는 승급 평가입니다. 학사 규칙과 기초 교육 과정을 중심으로 필기 평가를 진행합니다.'}
-      ]
-    },
-    '2': {
-      title:'응용과 협동',
-      summary:'개인 기술을 응용하고 동료와 함께 과제를 수행하는 학기입니다.',
-      events:[
-        {day:1,type:'ceremony',label:'학사 시작',title:'제2학기 개강식',place:'중앙 대강당',desc:'방학 중 공지된 학사 변경 사항을 안내하고 제2학기 수업과 실습 일정을 시작합니다.'},
-        {day:12,type:'duel',label:'교내 대련',title:'학년 대항 협동 대련',place:'중앙 대련장',desc:'2~3인 단위로 팀을 구성해 제한된 목표를 수행합니다. 개인 화력보다 협동, 역할 분담, 상황 판단을 중점적으로 봅니다.'},
-        {day:26,type:'field',label:'현장학습',title:'고대 마법 유적 답사',place:'교외 지정 유적지',desc:'교수와 인솔 교관의 통제 아래 고대 마법 흔적을 조사합니다. 유물 접촉은 금지되며 관찰과 기록 중심으로 진행됩니다.'},
-        {day:39,type:'festival',label:'교내 행사',title:'알케어스 마력제',place:'중앙 광장 및 교내 전역',desc:'학생들이 전공 마법과 연구 결과를 발표하는 교내 행사입니다. 체험 부스와 소규모 친선 경기도 함께 열립니다.'},
-        {day:51,type:'special',label:'공개 수업',title:'교수진 실전 마법 시범',place:'대형 실습장',desc:'교수진이 마법 응용과 방어 전술을 시연합니다. 시범 종료 후 질의응답과 분석 수업이 이어집니다.'},
-        {day:60,type:'test',label:'학기 과제',title:'전공 연구 보고서 제출',place:'각 전공 담당 교수실',desc:'학기 중 실습과 현장학습에서 얻은 자료를 정리해 보고서를 제출합니다. 전공 이해와 기록의 정확도를 평가합니다.'}
-      ]
-    },
-    '3': {
-      title:'전공 심화와 최종 평가',
-      summary:'전공 숙련도를 점검하고 한 해의 성장을 최종 평가하는 학기입니다.',
-      events:[
-        {day:1,type:'ceremony',label:'학사 시작',title:'제3학기 개강식',place:'중앙 대강당',desc:'마지막 학기의 전공 심화 과정과 시험 범위를 안내합니다. 상급 학년은 졸업 및 진급 준비 사항도 확인합니다.'},
-        {day:14,type:'class',label:'심화 실습',title:'속성 심화 집중 실습',place:'전공별 심화 실습실',desc:'학년별 교육 진도에 맞춰 속성 마법의 응용과 정교한 제어를 연습합니다. 3학년은 전공 심화 실습을 병행합니다.'},
-        {day:27,type:'field',label:'현장학습',title:'외부 마법 연구소 현장학습',place:'협력 마법 연구소',desc:'외부 연구 시설을 방문해 실제 마법 연구와 안전 관리 절차를 살펴봅니다. 상급 학년은 연구 보조 과제를 수행할 수 있습니다.'},
-        {day:42,type:'duel',label:'교내 대련',title:'알케어스 정기 대련전',place:'중앙 대련장',desc:'학년별 예선을 거쳐 진행하는 정기 대련전입니다. 참가자는 자신의 전공과 전술을 활용해 실력을 겨루며, 관람 학생은 분석 기록을 작성합니다.'},
-        {day:56,type:'test',label:'종합 실기',title:'전공 종합 실기 평가',place:'속성별 실습 구역',desc:'전공 마법의 안정성, 응용력, 상황 대응을 종합적으로 확인합니다. 기말 승급 시험 전 마지막 실기 평가입니다.'},
-        {day:58,type:'exam',label:'기말 승급 시험',title:'기말 승급 시험',place:'학년별 시험실',desc:'3학기 말에 실시하는 연간 최종 승급 평가입니다. 전공 심화와 선택과목, 승급 체계에 관한 문항이 출제됩니다.'},
-        {day:60,type:'ceremony',label:'학사 마무리',title:'종강식 및 승급 결과 발표',place:'중앙 대강당',desc:'학기 종료를 알리고 학년별 성적 및 승급 결과를 안내합니다. 이후 20일간 방학에 들어갑니다.'}
-      ]
-    }
-  };
-
-  function adaptCalendarEvent(event, grade) {
-    const copy = {...event};
-    if (copy.type === 'field' && Number(grade) <= 1) copy.title = copy.title.replace('실습', '기초 견학');
-    if (copy.type === 'duel' && Number(grade) >= 3) copy.title = copy.title.replace('기초 대련회', '상급 전술 대련회');
-    return copy;
-  }
-
-  function renderCalendar() {
-    const gradeSelect = $('calendarGradeSelect');
-    if (gradeSelect) gradeSelect.value = activeCalendarGrade;
-    document.querySelectorAll('[data-calendar-semester]').forEach(button => {
-      const selected = button.dataset.calendarSemester === activeCalendarSemester;
-      button.classList.toggle('active', selected);
-      button.setAttribute('aria-selected', selected ? 'true' : 'false');
-    });
-    const schedule = ACADEMIC_CALENDAR[activeCalendarSemester] || ACADEMIC_CALENDAR['1'];
-    $('calendarSemesterEyebrow').textContent = ['','FIRST SEMESTER','SECOND SEMESTER','THIRD SEMESTER'][Number(activeCalendarSemester)];
-    $('calendarSemesterTitle').textContent = '제' + activeCalendarSemester + '학기 · ' + schedule.title;
-    $('calendarSemesterSummary').textContent = schedule.summary;
-    const events = schedule.events.map(event => adaptCalendarEvent(event, activeCalendarGrade));
-    activeCalendarEventIndex = Math.max(0, Math.min(activeCalendarEventIndex, events.length - 1));
-    const timeline = $('calendarTimeline');
-    timeline.innerHTML = '';
-    events.forEach((event, index) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'calendar-event-card ' + event.type + (index === activeCalendarEventIndex ? ' selected' : '');
-      button.dataset.calendarEvent = String(index);
-      button.setAttribute('aria-pressed', index === activeCalendarEventIndex ? 'true' : 'false');
-      const day = document.createElement('span');
-      day.className = 'calendar-event-day';
-      day.innerHTML = '<small>DAY</small><strong>' + String(event.day).padStart(2,'0') + '</strong>';
-      const body = document.createElement('span');
-      body.className = 'calendar-event-copy';
-      const tag = document.createElement('small');
-      tag.className = 'calendar-event-tag';
-      tag.textContent = event.label;
-      const title = document.createElement('strong');
-      title.textContent = event.title;
-      const location = document.createElement('small');
-      location.textContent = event.place;
-      body.append(tag, title, location);
-      const arrow = document.createElement('span');
-      arrow.className = 'calendar-event-arrow';
-      arrow.textContent = '↗';
-      button.append(day, body, arrow);
-      button.addEventListener('click', () => {
-        activeCalendarEventIndex = index;
-        renderCalendar();
-      });
-      timeline.append(button);
-    });
-    const chosen = events[activeCalendarEventIndex];
-    const detail = $('calendarEventDetail');
-    detail.innerHTML = '';
-    const label = document.createElement('span');
-    label.className = 'mini-label';
-    label.textContent = 'DAY ' + String(chosen.day).padStart(2,'0') + ' · ' + chosen.label.toUpperCase();
-    const icon = document.createElement('div');
-    icon.className = 'calendar-detail-icon';
-    icon.textContent = ({ceremony:'✧',class:'✦',duel:'⚔',field:'⌖',test:'◇',exam:'✎',festival:'✹',special:'✧'})[chosen.type] || '✧';
-    const title = document.createElement('h3');
-    title.textContent = chosen.title;
-    const desc = document.createElement('p');
-    desc.textContent = chosen.desc;
-    const place = document.createElement('div');
-    place.className = 'calendar-detail-place';
-    place.innerHTML = '<span>장소</span><strong></strong>';
-    place.querySelector('strong').textContent = chosen.place;
-    detail.append(label, icon, title, desc, place);
-    $('calendarBreakBanner').classList.toggle('hidden', activeCalendarSemester === '3');
-  }
-
-  document.querySelectorAll('[data-calendar-semester]').forEach(button => {
-    button.addEventListener('click', () => {
-      activeCalendarSemester = button.dataset.calendarSemester;
-      activeCalendarEventIndex = 0;
-      renderCalendar();
-    });
-  });
-  $('calendarGradeSelect').addEventListener('change', () => {
-    activeCalendarGrade = String($('calendarGradeSelect').value || '1');
-    activeCalendarEventIndex = 0;
-    renderCalendar();
-  });
-
-  function clipUserNote(text, maxUnits) {
-    let result = '';
-    for (const character of String(text || '')) {
-      if (result.length + character.length > maxUnits) break;
-      result += character;
-    }
-    return result;
-  }
-
-  function buildCompressedUserNote() {
-    const p = data.profile || {};
-    p.year = String(Math.min(3, Math.max(1, Number(p.year) || 1)));
-    const stats = data.stats || {};
-    const battle = data.battle || {};
-    const exploration = data.exploration || {};
-    const collected = Array.isArray(exploration.collected) ? exploration.collected : [];
-    const visited = Array.isArray(exploration.visitedAreas) ? exploration.visitedAreas : [];
-    const statsShort = [
-      ['마','마나'],['체','체력'],['재','재련'],['연','연금'],
-      ['전','전술'],['리','리더십'],['역','마법역사학'],['성','성품']
-    ].map(pair => pair[0] + (Number(stats[pair[1]] || 0))).join(' ');
-    const lines = [];
-    const add = (line, maxLine = 2000) => {
-      if (!line) return true;
-      const prefix = lines.length ? '\n' : '';
-      const room = Math.min(maxLine, 2000 - lines.join('\n').length - prefix.length);
-      if (room <= 0) return false;
-      const clipped = clipUserNote(line, room);
-      if (clipped) lines.push(clipped);
-      return clipped.length === line.length;
-    };
-
-    add('【ALKEARS｜학생 기록】');
-    const identity = [p.name || '미등록', (p.year || '1') + '학년 ' + (p.semester || '1') + '학기', p.gender || '성별 미기재', p.age ? p.age + '세' : ''].filter(Boolean).join('·');
-    add('학생:' + identity, 120);
-    const major = [p.major ? p.major + '속성' : '전공 미선택', p.specialization || '', [p.elective1,p.elective2].filter(Boolean).join('/')]
-      .filter(Boolean).join('·');
-    add('전공:' + major, 140);
-    add('스탯:' + statsShort, 100);
-    add('대련:승' + Number(battle.win || 0) + '/무' + Number(battle.draw || 0) + '/패' + Number(battle.loss || 0) + '·EXP' + Number(battle.exp || 0), 100);
-    add('탐험:' + collected.length + '/20·지역' + visited.length + '/5', 60);
-    add('학사:3학년제·3학기×60일·학기 간 방학 20일', 80);
-
-    const extra = String(data.userNoteExtra || '').trim();
-    if (extra) add('추가 설정:' + extra, 680);
-
-    const years = Object.entries(data.academic?.years || {}).sort((a,b) => Number(a[0]) - Number(b[0]));
-    years.forEach(([year, record]) => {
-      const weighted = computeWeightedGrade(record);
-      const line = year + '학년 시험:중간' + (record.midterm ? record.midterm.score : '-') +
-        '·기말' + (record.final ? record.final.score : '-') +
-        '·생활' + (record.schoolLifeScore ?? '-') +
-        '·환산' + (weighted === null ? '-' : weighted.toFixed(1));
-      add(line, 110);
-    });
-
-    const itemMap = new Map(EXPLORATION_AREAS.flatMap(area => area.items.map(item => [item.id, {item, area:area.name}])));
-    const discoveredNames = collected.map(id => {
-      const found = itemMap.get(id);
-      return found ? found.item.name : '';
-    }).filter(Boolean);
-    if (discoveredNames.length) add('수집품:' + discoveredNames.join('·'), 360);
-
-    const recentFinds = Array.isArray(exploration.lastFinds) ? exploration.lastFinds.slice(0,6) : [];
-    if (recentFinds.length) {
-      const foundText = recentFinds.map(entry => {
-        const found = itemMap.get(entry.id);
-        return (found ? found.item.name : entry.id) + '(' + (entry.area || '') + ')';
-      }).join('·');
-      add('최근 발견:' + foundText, 280);
-    }
-
-    const recentBattles = Array.isArray(battle.history) ? battle.history.slice(0,6) : [];
-    if (recentBattles.length) {
-      const resultLabels = {win:'승',draw:'무',loss:'패'};
-      const battleText = recentBattles.map(entry => {
-        const date = entry.date ? String(entry.date).slice(5,10) : '';
-        return (entry.opponent ? entry.opponent + ':' : '') +
-          (resultLabels[entry.result] || '?') +
-          (entry.rounds ? entry.rounds + 'R' : '') + (entry.exp ? '+' + entry.exp + 'E' : '') +
-          (date ? '@' + date : '');
-      }).join('·');
-      add('최근 대련:' + battleText, 300);
-    }
-    return lines.join('\n').slice(0,2000);
-  }
-
-  function updateUserNotePanel() {
-    if (!$('userNoteExtra') || !$('userNoteOutput')) return;
-    if (document.activeElement !== $('userNoteExtra')) $('userNoteExtra').value = data.userNoteExtra || '';
-    const output = buildCompressedUserNote();
-    $('userNoteOutput').value = output;
-    $('userNoteCount').textContent = output.length.toLocaleString('ko-KR') + ' / 2,000자';
-    $('copyUserNote').disabled = !output;
-  }
-
-  $('userNoteExtra').addEventListener('input', () => {
-    data.userNoteExtra = $('userNoteExtra').value;
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    updateUserNotePanel();
-  });
-  $('generateUserNote').addEventListener('click', () => {
-    data.userNoteExtra = $('userNoteExtra').value;
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    updateUserNotePanel();
-    showToast('유저노트를 2,000자 이내로 압축했습니다.');
-  });
-  $('copyUserNote').addEventListener('click', async () => {
-    const value = $('userNoteOutput').value;
-    if (!value) return;
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(value);
-      } else {
-        $('userNoteOutput').focus();
-        $('userNoteOutput').select();
-        if (!document.execCommand('copy')) throw new Error('copy unavailable');
-      }
-      showToast('압축된 유저노트를 복사했습니다.');
-    } catch (error) {
-      $('userNoteOutput').focus();
-      $('userNoteOutput').select();
-      showToast('복사 권한이 제한되었습니다. 선택된 내용을 직접 복사해주세요.');
-    }
-  });
-
-  function renderUserNote() {
-    updateUserNotePanel();
-  }
 
   function renderCharacters() {
     const search=($('characterSearch').value||'').trim().toLowerCase();
@@ -805,12 +332,7 @@
         const info=document.createElement('div'); info.className='character-card-info';
         const name=document.createElement('h3'); name.textContent=c.name;
         const details=document.createElement('dl'); details.className='character-facts';
-        const isFaculty = inferCharacterCategory(c) === 'faculty';
-        const facultyRole = String(c.role || '').trim();
-        const isAttributeProfessor = isFaculty && /속성 교수$/.test(facultyRole);
-        const facultySubject = ({'무황':'재련술','레온 크레이그':'연금술','가일 하이덴':'전술교련학','후온':'마법역사학'})[c.name] || facultyRole.replace(/\s*교수$/, '').trim();
-        const facultyPrimaryFact = !isFaculty ? ['속성', c.propertyLabel || c.element || '미기재'] : isAttributeProfessor ? ['속성', c.element || c.propertyLabel || '미기재'] : /교수$/.test(facultyRole) ? ['담당과목', facultySubject || '미기재'] : ['직책', facultyRole || '미기재'];
-        const facts=[facultyPrimaryFact,['성별',c.gender || '미기재'],['MBTI',c.mbti || '미기재'],['애니어그램',c.enneagram || '미기재']];
+        const facts=[['속성',c.propertyLabel || c.element || '미기재'],['성별',c.gender || '미기재'],['MBTI',c.mbti || '미기재'],['애니어그램',c.enneagram || '미기재']];
         facts.forEach(([label,value])=>{
           const row=document.createElement('div'); row.className='character-fact-row';
           const dt=document.createElement('dt'); dt.textContent=label;
@@ -1276,11 +798,11 @@
   // ------------------------------
   // Promotion examinations & grade book
   // ------------------------------
-  const EXAM_BANK = {"1":{"midterm":[{"q":"알케어스에서 기본 전공 속성으로 선택할 수 있는 것은?","a":["불·물·바람·땅·나무","불·얼음·금속·독·빛","불·물·얼음·금속·치유","바람·번개·빛·어둠·독"],"c":0,"why":"기본 전공 속성은 불, 물, 바람, 땅, 나무의 다섯 가지입니다."},{"q":"입학할 때 선택하는 주전공 속성은 몇 개인가요?","a":["1개","2개","3개","5개"],"c":0,"why":"입학 시 다섯 속성 중 하나를 전공으로 선택합니다."},{"q":"모든 학생이 필수로 선택하는 선택과목 수는?","a":["1개","2개","3개","4개"],"c":1,"why":"전공 속성 교육과 함께 선택과목 2개를 수강합니다."},{"q":"알케어스의 한 해는 몇 학기로 이루어져 있나요?","a":["2학기","3학기","4학기","6학기"],"c":1,"why":"한 해는 총 3학기로 구성됩니다."},{"q":"한 학기의 기본 진행 기간은?","a":["30일","45일","60일","90일"],"c":2,"why":"한 학기는 60일 단위로 진행됩니다."},{"q":"학기와 학기 사이의 방학은 며칠인가요?","a":["10일","20일","30일","40일"],"c":1,"why":"학기 사이에는 20일의 방학이 있습니다."},{"q":"무기를 관리하고 무기 성능을 높이는 데 연결되는 선택과목은?","a":["연금술","재련술","마법역사학","전술교련학"],"c":1,"why":"재련술은 무기 관리와 물리 전투력 향상에 연결됩니다."},{"q":"포션과 특수 시약을 만드는 능력을 기르는 과목은?","a":["연금술","재련술","전술교련학","마법역사학"],"c":0,"why":"연금술은 포션 및 특수 시약 제작 능력과 연결됩니다."},{"q":"전술과 리더십, 실전 전투를 배우는 과목은?","a":["마법역사학","연금술","전술교련학","재련술"],"c":2,"why":"전술교련학은 전술·리더십·실전 전투를 다룹니다."},{"q":"승급 시험 가산점과 특수 탐색 선택지에 연결되는 과목은?","a":["재련술","마법역사학","연금술","전술교련학"],"c":1,"why":"마법역사학은 승급 시험 가산점과 특수 탐색 선택지를 제공합니다."}],"final":[{"q":"알케어스의 최종 학년은 몇 학년인가요?","a":["1학년","2학년","3학년","졸업 후"],"c":2,"why":"알케어스의 최종 학년은 3학년입니다."},{"q":"학생은 승급을 위해 한 해 동안 몇 번의 승급 시험을 치르나요?","a":["1번","2번","3번","4번"],"c":1,"why":"한 해 동안 중간 승급 시험과 기말 승급 시험, 두 번을 치릅니다."},{"q":"중간 승급 시험의 연간 성적 반영 비율은?","a":["20%","30%","50%","70%"],"c":1,"why":"중간 승급 시험은 30%를 반영합니다."},{"q":"기말 승급 시험의 연간 성적 반영 비율은?","a":["20%","30%","50%","80%"],"c":2,"why":"기말 승급 시험은 50%를 반영합니다."},{"q":"평소 학교생활의 연간 성적 반영 비율은?","a":["10%","20%","30%","50%"],"c":1,"why":"평소 학교생활은 20%를 반영합니다."},{"q":"중간 30%, 기말 50%, 학교생활 20%를 모두 합하면?","a":["80%","90%","100%","110%"],"c":2,"why":"세 평가 항목을 합하면 100%입니다."},{"q":"수강 과목 중 세계의 오래된 기록과 마법의 역사를 배우는 과목은?","a":["재련술","연금술","마법역사학","전술교련학"],"c":2,"why":"마법역사학은 세계의 기록과 마법의 역사를 다룹니다."},{"q":"다음 중 알케어스의 공식 선택과목에 해당하지 않는 것은?","a":["재련술","연금술","전술교련학","화염검술"],"c":3,"why":"공식 선택과목은 재련술, 연금술, 전술교련학, 마법역사학입니다."},{"q":"학생이 무기 종류를 선택할 때 적용되는 규칙은?","a":["검만 사용할 수 있다","지팡이만 사용할 수 있다","무기 선택에는 제한이 없다","학년마다 무기가 지정된다"],"c":2,"why":"설정상 무기는 제한 없이 자유롭게 사용할 수 있습니다."},{"q":"3학년 과정에서 전공 과정에서 가능한 선택은?","a":["전공 교육을 반드시 중단한다","기존 속성 심화 또는 서브 속성과 결합한다","전공을 두 개 모두 포기한다","속성 교육을 중단한다"],"c":1,"why":"3학년 과정에서 기존 전공 심화 또는 복수전공을 선택할 수 있습니다."}]},"2":{"midterm":[{"q":"무기의 상태를 관리하고 물리 전투력을 높이고 싶은 학생에게 가장 알맞은 과목은?","a":["재련술","연금술","마법역사학","전술교련학"],"c":0,"why":"재련술은 무기 관리와 물리 전투력에 연결됩니다."},{"q":"회복 포션과 특수 시약 제작에 관심이 있는 학생은 어떤 과목을 선택하는 것이 좋을까요?","a":["전술교련학","연금술","재련술","마법역사학"],"c":1,"why":"연금술은 포션과 특수 시약 제작을 다룹니다."},{"q":"동료를 지휘하고 전투 상황에서 작전을 세우고 싶은 학생에게 맞는 과목은?","a":["전술교련학","재련술","연금술","마법역사학"],"c":0,"why":"전술교련학은 전술과 리더십, 실전 전투 역량에 연결됩니다."},{"q":"오래된 마법 기록을 읽고 탐색 단서를 찾는 데 도움이 되는 과목은?","a":["연금술","재련술","마법역사학","전술교련학"],"c":2,"why":"마법역사학은 특수 탐색 선택지 해금과 관련됩니다."},{"q":"재련술과 직접적으로 연계되는 스탯은?","a":["연금","재련","성품","마법역사학"],"c":1,"why":"재련술은 재련 스탯과 연결됩니다."},{"q":"연금술과 직접적으로 연계되는 스탯은?","a":["리더십","전술","연금","체력"],"c":2,"why":"연금술은 연금 스탯과 연결됩니다."},{"q":"전술교련학에서 함께 다루는 역량 조합으로 알맞은 것은?","a":["전술과 리더십","연금과 재련","마나와 연금","마법역사와 체력"],"c":0,"why":"전술교련학은 전술과 리더십, 실전 전투 역량을 다룹니다."},{"q":"마법역사학의 효과로 설정에 명시된 것은?","a":["무기 성능 강화","포션 제작","승급 시험 가산점과 특수 탐색 선택지","근접 체력 자동 회복"],"c":2,"why":"마법역사학은 승급 시험 가산점과 특수 탐색 선택지에 연결됩니다."},{"q":"학생이 필수로 수강하는 선택과목은 몇 개인가요?","a":["1개","2개","3개","4개"],"c":1,"why":"모든 학생은 선택과목 2개를 수강해야 합니다."},{"q":"알케어스의 정규 학년 구성으로 알맞은 것은?","a":["1학년","1~2학년","1~3학년","1~3학년 이상"],"c":2,"why":"정규 교육 과정은 1학년부터 3학년까지입니다."}],"final":[{"q":"재련술을 수강한 학생이 3학년 때 도전할 수 있는 땅 속성 심화는?","a":["독","금속","얼음","안개"],"c":1,"why":"땅 속성의 금속 심화에는 재련술 수강이 필요합니다."},{"q":"연금술을 수강한 나무 속성 학생에게 3학년 때 열리는 심화는?","a":["태양","얼음","독","용암"],"c":2,"why":"나무 속성의 독 심화에는 연금술 수강이 필요합니다."},{"q":"중간 시험 80점, 기말 시험 80점, 학교생활 80점이라면 환산 점수는?","a":["70점","76점","80점","84점"],"c":2,"why":"세 항목이 모두 80점이면 가중 평균도 80점입니다."},{"q":"중간 시험 100점은 연간 환산 성적에 몇 점만큼 반영되나요?","a":["20점","30점","50점","100점"],"c":1,"why":"중간 시험은 30%를 반영하므로 100점은 30점으로 반영됩니다."},{"q":"기말 시험 80점은 연간 환산 성적에 몇 점만큼 반영되나요?","a":["16점","24점","40점","50점"],"c":2,"why":"기말 시험은 50%를 반영하므로 80점의 절반인 40점입니다."},{"q":"학교생활 90점은 연간 환산 성적에 몇 점만큼 반영되나요?","a":["9점","18점","27점","45점"],"c":1,"why":"학교생활 점수는 20%를 반영하므로 90점의 20%인 18점입니다."},{"q":"다음 중 공식 선택과목 네 가지를 모두 올바르게 나열한 것은?","a":["재련술·연금술·전술교련학·마법역사학","화염검술·빙결술·연금술·치유학","재련술·검술·소환학·마법역사학","연금술·전술교련학·궁술·치유학"],"c":0,"why":"공식 선택과목은 재련술, 연금술, 전술교련학, 마법역사학입니다."},{"q":"학생이 승급 시험을 한 번만 치렀다면 연간 성적에서 빠진 항목은?","a":["전공 속성","나머지 승급 시험","학생 이름","성별"],"c":1,"why":"한 해 동안 중간 승급 시험과 기말 승급 시험을 모두 치릅니다."},{"q":"수업 외 학교생활 평가에 포함될 수 있는 항목으로 알맞은 것은?","a":["출석과 수업 참여","머리색","가문 문장","무기 종류"],"c":0,"why":"학교생활 점수는 출석, 수업 참여, 과제 등 평소 활동을 평가하는 항목입니다."},{"q":"학생이 전공 속성을 선택하는 시점은?","a":["입학 시","2학년 진급 시","3학년 종료 후","졸업 직전"],"c":0,"why":"입학 시 기본 속성 중 하나를 전공으로 선택합니다."}]},"3":{"midterm":[{"q":"학생이 무기 관리와 물리 전투력을 함께 높이고 싶다면 어떤 선택과목이 가장 직접적으로 맞나요?","a":["재련술","연금술","전술교련학","마법역사학"],"c":0,"why":"재련술은 무기 관리와 물리 전투력 향상에 직접 연결됩니다."},{"q":"학생이 동료 지휘와 실전 작전 수립을 연습하려면 어떤 과목이 적절한가요?","a":["연금술","마법역사학","전술교련학","재련술"],"c":2,"why":"전술교련학은 전술과 리더십, 실전 전투 역량을 다룹니다."},{"q":"마법역사학 수강으로 기대할 수 있는 조합은?","a":["포션 제작과 무기 정비","승급 가산점과 특수 탐색 선택지","최대 체력과 근접 공격","금속 심화와 독 심화 동시 해금"],"c":1,"why":"마법역사학은 승급 시험 가산점과 특수 탐색 선택지를 제공합니다."},{"q":"3학년에 진학하면 전공 과정에서 무엇을 선택할 수 있나요?","a":["기존 속성 심화 또는 서브 속성 결합","전공을 무조건 포기","선택과목을 모두 중단","모든 속성을 동시에 전공"],"c":0,"why":"3학년에는 기존 속성 심화나 서브 속성 결합을 선택할 수 있습니다."},{"q":"불 속성 학생이 땅 속성을 복수전공하면 선택 가능한 심화는?","a":["얼음","용암","독","금속"],"c":1,"why":"불 속성과 땅 속성을 결합하는 심화는 용암입니다."},{"q":"물 속성 학생이 바람 속성을 복수전공하면 선택 가능한 심화는?","a":["안개","태양","얼음","용암"],"c":2,"why":"물 속성과 바람 속성을 결합하는 심화는 얼음입니다."},{"q":"물 속성 학생이 불 속성을 복수전공하면 선택 가능한 심화는?","a":["안개","금속","독","태양"],"c":0,"why":"물 속성과 불 속성을 결합하는 심화는 안개입니다."},{"q":"땅 속성의 금속 심화에 필요한 선택과목은?","a":["연금술","재련술","마법역사학","전술교련학"],"c":1,"why":"금속 심화의 선행 조건은 재련술 수강입니다."},{"q":"나무 속성의 독 심화에 필요한 선택과목은?","a":["재련술","전술교련학","연금술","마법역사학"],"c":2,"why":"독 심화의 선행 조건은 연금술 수강입니다."},{"q":"나무 속성의 치유 심화가 해금되는 선행 조건은?","a":["체력 100","마법역사학 100","선행 스탯 200","전술 200"],"c":2,"why":"치유 심화는 선행 스탯 200 달성 시 해금됩니다."}],"final":[{"q":"땅 속성 학생이 재련술을 수강하지 않았다면 금속 심화를 선택할 수 있나요?","a":["가능하다","불가능하다","성품 200이면 가능하다","3학년부터 자동 해금된다"],"c":1,"why":"금속 심화에는 재련술 수강이 필수입니다."},{"q":"나무 속성 학생이 연금술을 수강하지 않았다면 독 심화를 선택할 수 있나요?","a":["가능하다","불가능하다","전술 100이면 가능하다","기말 시험 이후 자동 해금된다"],"c":1,"why":"독 심화에는 연금술 수강이 필수입니다."},{"q":"불 속성 학생이 복수전공 없이 선택할 수 있는 3학년 심화는?","a":["용암","태양","얼음","안개"],"c":1,"why":"태양은 불 속성의 단독 심화입니다."},{"q":"다음 중 바람 속성의 3학년 선택지로 설정된 것은?","a":["바람 마스터","금속","독","치유"],"c":0,"why":"바람 속성은 3학년 때 바람 마스터를 선택할 수 있습니다."},{"q":"3학년 땅 속성 학생이 땅 마스터를 선택하면 스킬이 몇 개 추가되나요?","a":["1개","2개","3개","4개"],"c":1,"why":"땅 마스터 선택 시 스킬이 2개 추가됩니다."},{"q":"3학년 바람 마스터를 선택했을 때의 스킬 증가량은?","a":["1개","2개","3개","4개"],"c":1,"why":"바람 마스터는 스킬 개수를 2개 증가시킵니다."},{"q":"치유 심화의 선행 스탯이 200일 때 현재 선행 스탯이 180이라면?","a":["즉시 해금","20점이 더 필요","40점이 더 필요","선택과목만 바꾸면 해금"],"c":1,"why":"200점 조건까지 20점이 부족합니다."},{"q":"재련술이 요구되는 심화 속성은?","a":["독","금속","치유","안개"],"c":1,"why":"금속 심화의 조건은 재련술 수강입니다."},{"q":"연금술이 요구되는 심화 속성은?","a":["독","태양","얼음","용암"],"c":0,"why":"독 심화의 조건은 연금술 수강입니다."},{"q":"속성 심화 선택이 시작되는 학년은?","a":["1학년","2학년","3학년","졸업 후"],"c":2,"why":"속성 심화 및 복수전공 선택은 3학년 진학 시 시작됩니다."}]}};
+  const EXAM_BANK = {"1":{"midterm":[{"q":"알케어스에서 기본 전공 속성으로 선택할 수 있는 것은?","a":["불·물·바람·땅·나무","불·얼음·금속·독·빛","불·물·얼음·금속·치유","바람·번개·빛·어둠·독"],"c":0,"why":"기본 전공 속성은 불, 물, 바람, 땅, 나무의 다섯 가지입니다."},{"q":"입학할 때 선택하는 주전공 속성은 몇 개인가요?","a":["1개","2개","3개","5개"],"c":0,"why":"입학 시 다섯 속성 중 하나를 전공으로 선택합니다."},{"q":"모든 학생이 필수로 선택하는 선택과목 수는?","a":["1개","2개","3개","4개"],"c":1,"why":"전공 속성 교육과 함께 선택과목 2개를 수강합니다."},{"q":"알케어스의 한 해는 몇 학기로 이루어져 있나요?","a":["2학기","3학기","4학기","6학기"],"c":1,"why":"한 해는 총 3학기로 구성됩니다."},{"q":"한 학기의 기본 진행 기간은?","a":["30일","45일","60일","90일"],"c":2,"why":"한 학기는 60일 단위로 진행됩니다."},{"q":"학기와 학기 사이의 방학은 며칠인가요?","a":["10일","20일","30일","40일"],"c":1,"why":"학기 사이에는 20일의 방학이 있습니다."},{"q":"무기를 관리하고 무기 성능을 높이는 데 연결되는 선택과목은?","a":["연금술","재련술","마법역사학","전술교련학"],"c":1,"why":"재련술은 무기 관리와 물리 전투력 향상에 연결됩니다."},{"q":"포션과 특수 시약을 만드는 능력을 기르는 과목은?","a":["연금술","재련술","전술교련학","마법역사학"],"c":0,"why":"연금술은 포션 및 특수 시약 제작 능력과 연결됩니다."},{"q":"전술과 리더십, 실전 전투를 배우는 과목은?","a":["마법역사학","연금술","전술교련학","재련술"],"c":2,"why":"전술교련학은 전술·리더십·실전 전투를 다룹니다."},{"q":"승급 시험 가산점과 특수 탐색 선택지에 연결되는 과목은?","a":["재련술","마법역사학","연금술","전술교련학"],"c":1,"why":"마법역사학은 승급 시험 가산점과 특수 탐색 선택지를 제공합니다."}],"final":[{"q":"알케어스의 최종 학년은 몇 학년인가요?","a":["4학년","5학년","6학년","7학년"],"c":2,"why":"알케어스의 최종 학년은 6학년입니다."},{"q":"학생은 승급을 위해 한 해 동안 몇 번의 승급 시험을 치르나요?","a":["1번","2번","3번","4번"],"c":1,"why":"한 해 동안 중간 승급 시험과 기말 승급 시험, 두 번을 치릅니다."},{"q":"중간 승급 시험의 연간 성적 반영 비율은?","a":["20%","30%","50%","70%"],"c":1,"why":"중간 승급 시험은 30%를 반영합니다."},{"q":"기말 승급 시험의 연간 성적 반영 비율은?","a":["20%","30%","50%","80%"],"c":2,"why":"기말 승급 시험은 50%를 반영합니다."},{"q":"평소 학교생활의 연간 성적 반영 비율은?","a":["10%","20%","30%","50%"],"c":1,"why":"평소 학교생활은 20%를 반영합니다."},{"q":"중간 30%, 기말 50%, 학교생활 20%를 모두 합하면?","a":["80%","90%","100%","110%"],"c":2,"why":"세 평가 항목을 합하면 100%입니다."},{"q":"수강 과목 중 세계의 오래된 기록과 마법의 역사를 배우는 과목은?","a":["재련술","연금술","마법역사학","전술교련학"],"c":2,"why":"마법역사학은 세계의 기록과 마법의 역사를 다룹니다."},{"q":"다음 중 알케어스의 공식 선택과목에 해당하지 않는 것은?","a":["재련술","연금술","전술교련학","화염검술"],"c":3,"why":"공식 선택과목은 재련술, 연금술, 전술교련학, 마법역사학입니다."},{"q":"학생이 무기 종류를 선택할 때 적용되는 규칙은?","a":["검만 사용할 수 있다","지팡이만 사용할 수 있다","무기 선택에는 제한이 없다","학년마다 무기가 지정된다"],"c":2,"why":"설정상 무기는 제한 없이 자유롭게 사용할 수 있습니다."},{"q":"4학년 이후 전공 과정에서 가능한 선택은?","a":["전공 교육을 반드시 중단한다","기존 속성 심화 또는 서브 속성과 결합한다","전공을 두 개 모두 포기한다","속성 교육을 중단한다"],"c":1,"why":"4학년부터 기존 전공 심화 또는 복수전공을 선택할 수 있습니다."}]},"2":{"midterm":[{"q":"무기의 상태를 관리하고 물리 전투력을 높이고 싶은 학생에게 가장 알맞은 과목은?","a":["재련술","연금술","마법역사학","전술교련학"],"c":0,"why":"재련술은 무기 관리와 물리 전투력에 연결됩니다."},{"q":"회복 포션과 특수 시약 제작에 관심이 있는 학생은 어떤 과목을 선택하는 것이 좋을까요?","a":["전술교련학","연금술","재련술","마법역사학"],"c":1,"why":"연금술은 포션과 특수 시약 제작을 다룹니다."},{"q":"동료를 지휘하고 전투 상황에서 작전을 세우고 싶은 학생에게 맞는 과목은?","a":["전술교련학","재련술","연금술","마법역사학"],"c":0,"why":"전술교련학은 전술과 리더십, 실전 전투 역량에 연결됩니다."},{"q":"오래된 마법 기록을 읽고 탐색 단서를 찾는 데 도움이 되는 과목은?","a":["연금술","재련술","마법역사학","전술교련학"],"c":2,"why":"마법역사학은 특수 탐색 선택지 해금과 관련됩니다."},{"q":"재련술과 직접적으로 연계되는 스탯은?","a":["연금","재련","성품","마법역사학"],"c":1,"why":"재련술은 재련 스탯과 연결됩니다."},{"q":"연금술과 직접적으로 연계되는 스탯은?","a":["리더십","전술","연금","체력"],"c":2,"why":"연금술은 연금 스탯과 연결됩니다."},{"q":"전술교련학에서 함께 다루는 역량 조합으로 알맞은 것은?","a":["전술과 리더십","연금과 재련","마나와 연금","마법역사와 체력"],"c":0,"why":"전술교련학은 전술과 리더십, 실전 전투 역량을 다룹니다."},{"q":"마법역사학의 효과로 설정에 명시된 것은?","a":["무기 성능 강화","포션 제작","승급 시험 가산점과 특수 탐색 선택지","근접 체력 자동 회복"],"c":2,"why":"마법역사학은 승급 시험 가산점과 특수 탐색 선택지에 연결됩니다."},{"q":"학생이 필수로 수강하는 선택과목은 몇 개인가요?","a":["1개","2개","3개","4개"],"c":1,"why":"모든 학생은 선택과목 2개를 수강해야 합니다."},{"q":"알케어스의 정규 학년 구성으로 알맞은 것은?","a":["1~4학년","1~5학년","1~6학년","1~7학년"],"c":2,"why":"정규 교육 과정은 1학년부터 6학년까지입니다."}],"final":[{"q":"재련술을 수강한 학생이 4학년 때 도전할 수 있는 땅 속성 심화는?","a":["독","금속","얼음","안개"],"c":1,"why":"땅 속성의 금속 심화에는 재련술 수강이 필요합니다."},{"q":"연금술을 수강한 나무 속성 학생에게 4학년 때 열리는 심화는?","a":["태양","얼음","독","용암"],"c":2,"why":"나무 속성의 독 심화에는 연금술 수강이 필요합니다."},{"q":"중간 시험 80점, 기말 시험 80점, 학교생활 80점이라면 환산 점수는?","a":["70점","76점","80점","84점"],"c":2,"why":"세 항목이 모두 80점이면 가중 평균도 80점입니다."},{"q":"중간 시험 100점은 연간 환산 성적에 몇 점만큼 반영되나요?","a":["20점","30점","50점","100점"],"c":1,"why":"중간 시험은 30%를 반영하므로 100점은 30점으로 반영됩니다."},{"q":"기말 시험 80점은 연간 환산 성적에 몇 점만큼 반영되나요?","a":["16점","24점","40점","50점"],"c":2,"why":"기말 시험은 50%를 반영하므로 80점의 절반인 40점입니다."},{"q":"학교생활 90점은 연간 환산 성적에 몇 점만큼 반영되나요?","a":["9점","18점","27점","45점"],"c":1,"why":"학교생활 점수는 20%를 반영하므로 90점의 20%인 18점입니다."},{"q":"다음 중 공식 선택과목 네 가지를 모두 올바르게 나열한 것은?","a":["재련술·연금술·전술교련학·마법역사학","화염검술·빙결술·연금술·치유학","재련술·검술·소환학·마법역사학","연금술·전술교련학·궁술·치유학"],"c":0,"why":"공식 선택과목은 재련술, 연금술, 전술교련학, 마법역사학입니다."},{"q":"학생이 승급 시험을 한 번만 치렀다면 연간 성적에서 빠진 항목은?","a":["전공 속성","나머지 승급 시험","학생 이름","성별"],"c":1,"why":"한 해 동안 중간 승급 시험과 기말 승급 시험을 모두 치릅니다."},{"q":"수업 외 학교생활 평가에 포함될 수 있는 항목으로 알맞은 것은?","a":["출석과 수업 참여","머리색","가문 문장","무기 종류"],"c":0,"why":"학교생활 점수는 출석, 수업 참여, 과제 등 평소 활동을 평가하는 항목입니다."},{"q":"학생이 전공 속성을 선택하는 시점은?","a":["입학 시","3학년 종료 후","4학년 종료 후","졸업 직전"],"c":0,"why":"입학 시 기본 속성 중 하나를 전공으로 선택합니다."}]},"3":{"midterm":[{"q":"학생이 무기 관리와 물리 전투력을 함께 높이고 싶다면 어떤 선택과목이 가장 직접적으로 맞나요?","a":["재련술","연금술","전술교련학","마법역사학"],"c":0,"why":"재련술은 무기 관리와 물리 전투력 향상에 직접 연결됩니다."},{"q":"학생이 동료 지휘와 실전 작전 수립을 연습하려면 어떤 과목이 적절한가요?","a":["연금술","마법역사학","전술교련학","재련술"],"c":2,"why":"전술교련학은 전술과 리더십, 실전 전투 역량을 다룹니다."},{"q":"마법역사학 수강으로 기대할 수 있는 조합은?","a":["포션 제작과 무기 정비","승급 가산점과 특수 탐색 선택지","최대 체력과 근접 공격","금속 심화와 독 심화 동시 해금"],"c":1,"why":"마법역사학은 승급 시험 가산점과 특수 탐색 선택지를 제공합니다."},{"q":"4학년에 진학하면 전공 과정에서 무엇을 선택할 수 있나요?","a":["기존 속성 심화 또는 서브 속성 결합","전공을 무조건 포기","선택과목을 모두 중단","모든 속성을 동시에 전공"],"c":0,"why":"4학년에는 기존 속성 심화나 서브 속성 결합을 선택할 수 있습니다."},{"q":"불 속성 학생이 땅 속성을 복수전공하면 선택 가능한 심화는?","a":["얼음","용암","독","금속"],"c":1,"why":"불 속성과 땅 속성을 결합하는 심화는 용암입니다."},{"q":"물 속성 학생이 바람 속성을 복수전공하면 선택 가능한 심화는?","a":["안개","태양","얼음","용암"],"c":2,"why":"물 속성과 바람 속성을 결합하는 심화는 얼음입니다."},{"q":"물 속성 학생이 불 속성을 복수전공하면 선택 가능한 심화는?","a":["안개","금속","독","태양"],"c":0,"why":"물 속성과 불 속성을 결합하는 심화는 안개입니다."},{"q":"땅 속성의 금속 심화에 필요한 선택과목은?","a":["연금술","재련술","마법역사학","전술교련학"],"c":1,"why":"금속 심화의 선행 조건은 재련술 수강입니다."},{"q":"나무 속성의 독 심화에 필요한 선택과목은?","a":["재련술","전술교련학","연금술","마법역사학"],"c":2,"why":"독 심화의 선행 조건은 연금술 수강입니다."},{"q":"나무 속성의 치유 심화가 해금되는 선행 조건은?","a":["체력 100","마법역사학 100","선행 스탯 200","전술 200"],"c":2,"why":"치유 심화는 선행 스탯 200 달성 시 해금됩니다."}],"final":[{"q":"땅 속성 학생이 재련술을 수강하지 않았다면 금속 심화를 선택할 수 있나요?","a":["가능하다","불가능하다","성품 200이면 가능하다","6학년부터 자동 해금된다"],"c":1,"why":"금속 심화에는 재련술 수강이 필수입니다."},{"q":"나무 속성 학생이 연금술을 수강하지 않았다면 독 심화를 선택할 수 있나요?","a":["가능하다","불가능하다","전술 100이면 가능하다","기말 시험 이후 자동 해금된다"],"c":1,"why":"독 심화에는 연금술 수강이 필수입니다."},{"q":"불 속성 학생이 복수전공 없이 선택할 수 있는 4학년 심화는?","a":["용암","태양","얼음","안개"],"c":1,"why":"태양은 불 속성의 단독 심화입니다."},{"q":"다음 중 바람 속성의 4학년 선택지로 설정된 것은?","a":["바람 마스터","금속","독","치유"],"c":0,"why":"바람 속성은 4학년 때 바람 마스터를 선택할 수 있습니다."},{"q":"4학년 땅 속성 학생이 땅 마스터를 선택하면 스킬이 몇 개 추가되나요?","a":["1개","2개","3개","4개"],"c":1,"why":"땅 마스터 선택 시 스킬이 2개 추가됩니다."},{"q":"4학년 바람 마스터를 선택했을 때의 스킬 증가량은?","a":["1개","2개","3개","4개"],"c":1,"why":"바람 마스터는 스킬 개수를 2개 증가시킵니다."},{"q":"치유 심화의 선행 스탯이 200일 때 현재 선행 스탯이 180이라면?","a":["즉시 해금","20점이 더 필요","40점이 더 필요","선택과목만 바꾸면 해금"],"c":1,"why":"200점 조건까지 20점이 부족합니다."},{"q":"재련술이 요구되는 심화 속성은?","a":["독","금속","치유","안개"],"c":1,"why":"금속 심화의 조건은 재련술 수강입니다."},{"q":"연금술이 요구되는 심화 속성은?","a":["독","태양","얼음","용암"],"c":0,"why":"독 심화의 조건은 연금술 수강입니다."},{"q":"속성 심화 선택이 시작되는 학년은?","a":["2학년","3학년","4학년","6학년"],"c":2,"why":"속성 심화 및 복수전공 선택은 4학년 진학 시 시작됩니다."}]},"4":{"midterm":[{"q":"불 속성과 땅 속성을 결합하는 4학년 심화는?","a":["태양","용암","안개","얼음"],"c":1,"why":"용암은 불 속성과 땅 속성을 결합하는 심화입니다."},{"q":"불 속성을 단독으로 심화할 때 선택할 수 있는 것은?","a":["태양","용암","금속","독"],"c":0,"why":"태양은 불 속성의 단독 심화입니다."},{"q":"물 속성과 바람 속성을 결합한 심화는?","a":["안개","얼음","용암","금속"],"c":1,"why":"얼음은 물 속성과 바람 속성의 복수전공 심화입니다."},{"q":"물 속성과 불 속성을 결합한 심화는?","a":["독","치유","안개","태양"],"c":2,"why":"안개는 물 속성과 불 속성을 결합하는 심화입니다."},{"q":"땅 속성에서 금속 심화를 선택하기 위한 필수 과목은?","a":["연금술","재련술","마법역사학","전술교련학"],"c":1,"why":"금속 심화에는 재련술이 필요합니다."},{"q":"땅 속성 마스터를 선택하면 스킬은 몇 개 증가하나요?","a":["1개","2개","3개","4개"],"c":1,"why":"땅 속성 마스터는 스킬을 2개 늘립니다."},{"q":"바람 속성 마스터를 선택하면 스킬은 몇 개 증가하나요?","a":["1개","2개","3개","4개"],"c":1,"why":"바람 속성 마스터는 스킬을 2개 늘립니다."},{"q":"나무 속성에서 독 심화를 선택하기 위한 과목은?","a":["재련술","연금술","전술교련학","마법역사학"],"c":1,"why":"독 심화에는 연금술이 필요합니다."},{"q":"나무 속성 치유 심화의 선행 스탯 조건은?","a":["100","150","200","250"],"c":2,"why":"치유 심화는 선행 스탯 200 달성 시 해금됩니다."},{"q":"4학년 진학 시 전공을 유지하면서 선택할 수 있는 방식은?","a":["기존 전공 극한 심화","모든 전공 포기","속성 교육 폐지","모든 학생이 동일 속성 선택"],"c":0,"why":"기존 메인 속성을 극한으로 연마하는 방식이 가능합니다."}],"final":[{"q":"재련술을 수강한 땅 속성 학생이 선택할 수 있는 심화는?","a":["독","금속","얼음","안개"],"c":1,"why":"재련술은 금속 심화의 필수 조건입니다."},{"q":"연금술을 수강한 나무 속성 학생이 선택할 수 있는 심화는?","a":["독","금속","태양","용암"],"c":0,"why":"연금술은 독 심화의 필수 조건입니다."},{"q":"바람 속성 마스터의 효과는?","a":["스킬 +1","스킬 +2","마나 +20","체력 +20"],"c":1,"why":"바람 마스터는 속성 스킬을 2개 증가시킵니다."},{"q":"땅 속성 마스터의 효과는?","a":["스킬 +1","스킬 +2","연금 +20","리더십 +20"],"c":1,"why":"땅 마스터는 속성 스킬을 2개 증가시킵니다."},{"q":"선행 스탯이 200일 때 치유 심화가 해금됩니다. 현재 205라면 조건을 충족하나요?","a":["예","아니요","재련술 수강 후에만 가능","6학년이 되어야만 가능"],"c":0,"why":"선행 스탯 200 이상이므로 조건을 충족합니다."},{"q":"물 속성 학생이 불 속성을 복수전공할 때 선택할 심화는?","a":["용암","얼음","안개","태양"],"c":2,"why":"물과 불을 결합한 심화는 안개입니다."},{"q":"불 속성 학생이 땅 속성을 복수전공할 때 선택할 심화는?","a":["용암","얼음","독","금속"],"c":0,"why":"불과 땅을 결합한 심화는 용암입니다."},{"q":"물 속성 학생이 바람 속성을 복수전공할 때 선택할 심화는?","a":["안개","얼음","용암","태양"],"c":1,"why":"물과 바람을 결합한 심화는 얼음입니다."},{"q":"다음 중 4학년 복수전공이 아닌 단독 심화인 것은?","a":["용암","얼음","태양","안개"],"c":2,"why":"태양은 불 속성의 단독 심화입니다."},{"q":"속성별 심화 조건을 확인할 때 함께 살펴야 하는 항목은?","a":["선택과목 및 선행 스탯","이름과 성별","가문 색상","무기 외형"],"c":0,"why":"일부 심화에는 특정 선택과목 또는 선행 스탯 조건이 있습니다."}]},"5":{"midterm":[{"q":"불 속성 학생이 땅 속성을 복수전공해 용암 심화를 선택하려 합니다. 선택 방식은?","a":["불 단독 심화","불과 땅의 결합 심화","물과 바람의 결합 심화","나무 단독 심화"],"c":1,"why":"용암은 불과 땅 속성을 결합하는 심화입니다."},{"q":"물 속성 학생이 바람을 복수전공하고 얼음 심화를 선택하려 합니다. 필요한 조합은?","a":["물+불","물+바람","불+땅","나무+땅"],"c":1,"why":"얼음은 물과 바람을 결합합니다."},{"q":"물 속성 학생이 불을 복수전공할 때 열리는 심화는?","a":["안개","용암","독","금속"],"c":0,"why":"안개는 물과 불을 결합한 심화입니다."},{"q":"땅 속성 학생이 재련술을 수강하지 않았다면 금속 심화 조건은?","a":["충족","미충족","마법역사학으로 대체 가능","성품 200으로 대체 가능"],"c":1,"why":"금속 심화에는 재련술 수강이 필수입니다."},{"q":"나무 속성 학생이 연금술을 수강했다면 어떤 심화의 조건을 충족할 수 있나요?","a":["금속","독","태양","얼음"],"c":1,"why":"독 심화에는 연금술이 필요합니다."},{"q":"나무 속성 치유 심화의 선행 스탯이 200이고 현재 198입니다. 얼마나 더 필요한가요?","a":["1점","2점","10점","20점"],"c":1,"why":"200점까지 2점이 부족합니다."},{"q":"4학년 바람 마스터 선택 시 추가되는 스킬은?","a":["1개","2개","3개","5개"],"c":1,"why":"바람 마스터는 2개를 추가합니다."},{"q":"4학년 땅 마스터 선택 시 추가되는 스킬은?","a":["1개","2개","3개","5개"],"c":1,"why":"땅 마스터는 2개를 추가합니다."},{"q":"불 속성의 단독 심화는?","a":["용암","태양","안개","얼음"],"c":1,"why":"태양은 불 속성의 단독 심화입니다."},{"q":"4학년 속성 심화의 핵심 선택 방식은?","a":["기존 속성 심화 또는 복수전공","전공 강제 변경","속성 무작위 배정","전공 교육 종료"],"c":0,"why":"기존 전공을 심화하거나 서브 속성과 결합할 수 있습니다."}],"final":[{"q":"금속 심화를 선택하려는 땅 속성 학생이 반드시 수강해야 하는 과목은?","a":["연금술","재련술","마법역사학","전술교련학"],"c":1,"why":"금속 심화의 필수 선행 과목은 재련술입니다."},{"q":"독 심화를 선택하려는 나무 속성 학생이 반드시 수강해야 하는 과목은?","a":["재련술","연금술","전술교련학","마법역사학"],"c":1,"why":"독 심화의 필수 선행 과목은 연금술입니다."},{"q":"치유 심화를 선택하려는 나무 속성 학생의 선행 스탯이 185입니다. 해금까지 필요한 점수는?","a":["5점","10점","15점","20점"],"c":2,"why":"선행 스탯 200점까지 15점이 필요합니다."},{"q":"물 속성의 심화 조합으로 올바른 것은?","a":["물+바람=얼음, 물+불=안개","물+땅=얼음, 물+나무=안개","물 단독=용암, 물+불=금속","물+나무=태양, 물+바람=독"],"c":0,"why":"얼음은 물+바람, 안개는 물+불 조합입니다."},{"q":"불 속성의 심화 조합으로 올바른 것은?","a":["불 단독=태양, 불+땅=용암","불 단독=얼음, 불+물=금속","불+바람=독, 불+나무=안개","불 단독=치유, 불+땅=태양"],"c":0,"why":"불은 단독 심화 태양 또는 땅과 결합한 용암을 선택할 수 있습니다."},{"q":"6학년 전공 마스터에서 추가되는 스킬 수는?","a":["1개","2개","3개","4개"],"c":1,"why":"6학년 전공 마스터는 스킬 2개를 추가합니다."},{"q":"땅 속성 학생이 4학년 때 땅 마스터를 선택한 경우, 그때 추가되는 스킬은?","a":["0개","1개","2개","3개"],"c":2,"why":"땅 마스터는 4학년 선택 시 스킬 2개를 추가합니다."},{"q":"바람 속성 학생의 4학년 마스터와 6학년 마스터를 합치면 추가 스킬은?","a":["2개","3개","4개","5개"],"c":2,"why":"바람은 4학년 +2개, 6학년 +2개로 총 4개가 추가됩니다."},{"q":"학교생활 점수는 연간 환산 점수 중 몇 퍼센트인가요?","a":["10%","20%","30%","50%"],"c":1,"why":"학교생활 평가는 20%를 반영합니다."},{"q":"4학년에서 메인 속성 심화 또는 서브 속성 결합을 선택하는 과정은?","a":["전공 심화 및 복수전공 선택","학년 유급","수강 취소","전공 폐지"],"c":0,"why":"4학년에는 메인 속성 심화 또는 서브 속성 복수전공을 선택합니다."}]},"6":{"midterm":[{"q":"6학년 불 속성의 최종 스킬 개수는?","a":["5개","6개","7개","9개"],"c":2,"why":"불은 기본 5개에 6학년 마스터 2개가 추가되어 총 7개입니다."},{"q":"6학년 물 속성의 최종 스킬 개수는?","a":["5개","6개","7개","9개"],"c":2,"why":"물도 기본 5개에 6학년 마스터 2개가 추가되어 총 7개입니다."},{"q":"6학년 나무 속성의 최종 스킬 개수는?","a":["5개","6개","7개","9개"],"c":2,"why":"나무는 기본 5개에 6학년 마스터 2개가 추가되어 총 7개입니다."},{"q":"땅 속성 학생이 4학년 때 금속을 선택하고 6학년 마스터를 완료하면 최종 스킬은?","a":["5개","6개","7개","9개"],"c":2,"why":"금속 선택 시 기본 5개와 6학년 마스터 2개를 합쳐 7개입니다."},{"q":"땅 속성 학생이 4학년 때 땅 마스터를 선택하고 6학년 마스터까지 완료하면?","a":["5개","7개","8개","9개"],"c":3,"why":"땅 마스터 2개와 6학년 마스터 2개가 기본 5개에 더해져 9개입니다."},{"q":"바람 속성의 4학년 마스터와 6학년 마스터를 모두 적용한 최종 스킬 수는?","a":["5개","7개","8개","9개"],"c":3,"why":"바람은 4학년 +2개와 6학년 +2개가 더해져 9개입니다."},{"q":"단일 스탯의 최대치는 몇 점으로 설정되어 있나요?","a":["50점","100점","150점","200점"],"c":1,"why":"단일 스탯의 최대치는 100점입니다."},{"q":"6학년 최종 스탯 총합의 최대치는?","a":["300점","400점","500점","600점"],"c":2,"why":"설정 문서상 최종 스탯 총합의 최대치는 500점입니다."},{"q":"중간 70점, 기말 80점, 학교생활 90점일 때 환산 점수는?","a":["76점","79점","81점","84점"],"c":1,"why":"70×0.3 + 80×0.5 + 90×0.2 = 21+40+18 = 79점입니다."},{"q":"중간 90점, 기말 80점, 학교생활 70점일 때 환산 점수는?","a":["77점","79점","81점","83점"],"c":2,"why":"90×0.3 + 80×0.5 + 70×0.2 = 27+40+14 = 81점입니다."}],"final":[{"q":"중간 80점, 기말 70점, 학교생활 100점일 때 연간 환산 점수는?","a":["75점","77점","79점","81점"],"c":2,"why":"80×0.3 + 70×0.5 + 100×0.2 = 24+35+20 = 79점입니다."},{"q":"중간 100점, 기말 60점, 학교생활 80점일 때 환산 점수는?","a":["70점","74점","76점","80점"],"c":2,"why":"100×0.3 + 60×0.5 + 80×0.2 = 30+30+16 = 76점입니다."},{"q":"중간 60점, 기말 100점, 학교생활 80점일 때 환산 점수는?","a":["80점","82점","84점","86점"],"c":2,"why":"60×0.3 + 100×0.5 + 80×0.2 = 18+50+16 = 84점입니다."},{"q":"연간 환산 점수 계산에서 가장 큰 비중을 차지하는 항목은?","a":["중간 승급 시험","기말 승급 시험","평소 학교생활","세 항목 모두 같다"],"c":1,"why":"기말 승급 시험은 50%로 가장 큰 비중을 차지합니다."},{"q":"중간 시험의 비율을 30%, 기말 시험의 비율을 50%로 알고 있을 때 나머지 학교생활 비율은?","a":["10%","15%","20%","25%"],"c":2,"why":"전체 100%에서 30%와 50%를 제외하면 20%입니다."},{"q":"6학년 전공 마스터로 추가되는 스킬은 몇 개인가요?","a":["1개","2개","3개","4개"],"c":1,"why":"6학년 전공 마스터는 스킬 2개를 추가합니다."},{"q":"불·물·나무의 6학년 최종 스킬 수로 공통된 것은?","a":["5개","7개","8개","9개"],"c":1,"why":"불, 물, 나무는 모두 기본 5개에 마스터 2개가 더해져 7개입니다."},{"q":"땅 속성의 금속 선택과 땅 마스터 선택 중 최종 스킬 수가 더 많은 쪽은?","a":["금속 선택","땅 마스터 선택","같다","비교할 수 없다"],"c":1,"why":"땅 마스터는 4학년과 6학년에 각각 2개씩 추가되어 9개입니다."},{"q":"6학년 바람 속성의 최종 스킬 수가 9개인 이유는?","a":["기본 5개와 마스터 2개가 두 차례 추가되기 때문","기본 스킬이 9개이기 때문","선택과목 4개가 스킬이 되기 때문","복수전공을 반드시 하기 때문"],"c":0,"why":"바람은 4학년 마스터 +2개, 6학년 마스터 +2개입니다."},{"q":"연간 환산 점수에 필요한 세 평가 항목으로 알맞은 것은?","a":["중간 시험·기말 시험·평소 학교생활","출석·전공·성별","전투 전적·수집률·호감도","속성·무기·가문"],"c":0,"why":"연간 환산 점수는 중간 30%, 기말 50%, 학교생활 20%로 계산됩니다."}]}};
   let activeExamType = null;
   let activeExamYear = null;
-  let selectedExamYear = String(Math.min(3, Math.max(1, Number(data.profile.year) || 1)));
-  function getSelectedExamYear() { return String(Math.min(3, Math.max(1, Number($('examGradeSelect')?.value || selectedExamYear || data.profile.year) || 1))); }
+  let selectedExamYear = String(data.profile.year || '1');
+  function getSelectedExamYear() { return String($('examGradeSelect')?.value || selectedExamYear || data.profile.year || '1'); }
   function getCurrentAcademicRecord(yearOverride) {
     const year=String(yearOverride || getSelectedExamYear());
     if(!data.academic) data.academic={years:{}};
@@ -1371,7 +893,7 @@
   });
   function renderExamHistory() {
     const host=$('examHistory'); if(!host)return; host.innerHTML='';
-    const years=Object.entries(data.academic?.years||{}).filter(([year])=>Number(year)>=1 && Number(year)<=3).sort((a,b)=>Number(a[0])-Number(b[0]));
+    const years=Object.entries(data.academic?.years||{}).sort((a,b)=>Number(a[0])-Number(b[0]));
     if(!years.length){const empty=document.createElement('div');empty.className='empty-state';empty.innerHTML='<div class="empty-icon">▤</div><h3>아직 등록된 시험 성적이 없습니다.</h3><p>중간 또는 기말 시험에 응시하면 이곳에 기록됩니다.</p>';host.append(empty);return;}
     years.forEach(([year,rec])=>{
       const row=document.createElement('article');row.className='card exam-history-row';
@@ -1404,10 +926,6 @@
     data=defaultData(); localStorage.removeItem(STORAGE_KEY); saveData('모든 포털 데이터를 초기화했습니다.'); navigate('home');
   });
 
-  function renderAll(){renderHome(); if($('view-profile').classList.contains('active'))renderProfileView(); if($('view-records').classList.contains('active'))renderRecords(); if($('view-usernote').classList.contains('active'))renderUserNote(); if($('view-calendar').classList.contains('active'))renderCalendar(); if($('view-exams').classList.contains('active'))renderExams(); if($('view-characters').classList.contains('active'))renderCharacters(); if($('view-battle').classList.contains('active')){renderBattleSetup();renderBattleHistory();} if($('view-exploration').classList.contains('active'))renderExploration(); if($('view-music').classList.contains('active'))renderMusicLibrary();}
+  function renderAll(){renderHome(); if($('view-profile').classList.contains('active'))renderProfileView(); if($('view-records').classList.contains('active'))renderRecords(); if($('view-exams').classList.contains('active'))renderExams(); if($('view-characters').classList.contains('active'))renderCharacters(); if($('view-battle').classList.contains('active')){renderBattleSetup();renderBattleHistory();} if($('view-exploration').classList.contains('active'))renderExploration();}
   renderAll();
-  const requestedInitialView = window.location.hash.replace(/^#/, '');
-  if (requestedInitialView && document.getElementById('view-' + requestedInitialView)) {
-    navigate(requestedInitialView, {fromHistory:true, skipTransition:true});
-  }
 })();
