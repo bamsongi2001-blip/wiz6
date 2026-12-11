@@ -389,7 +389,7 @@
               <span class="mini-label">A SOUNDTRACK FOR EVERY MOMENT</span>
               <h2>장면에 어울리는<br><em>알케어스의 선율.</em></h2>
               <p>오프닝, 학교·일상, 교내 대련과 전투 위기에 어울리는 음악을 선택해 감상하세요.</p>
-              <span class="music-file-note">현재 음원 등록 대기 중 · 음원은 포털 배포 파일로 관리됩니다.</span>
+              <span class="music-file-note">홈페이지 입장 시 오프닝 테마 자동 재생 · 브라우저가 차단하면 화면을 한 번 눌러주세요.</span>
             </div>
             <div class="music-hero-emblem" aria-hidden="true"><div class="music-emblem-ring"></div><span>♫</span><small>ALKEARS<br>SOUND ARCHIVE</small></div>
           </article>
@@ -417,8 +417,8 @@
                 <button id="musicNext" type="button" aria-label="다음 곡" disabled>▸Ⅱ</button>
               </div>
               <div class="music-volume-row"><span>VOL</span><input id="musicVolume" class="music-range" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="음량"></div>
-              <audio id="musicAudio" preload="metadata"></audio>
-              <p class="music-player-footnote">음원 파일이 등록되면 이 플레이어에서 바로 재생됩니다.</p>
+              <audio id="musicAudio" autoplay preload="auto"></audio>
+              <p class="music-player-footnote">홈페이지 첫 진입 시 오프닝 테마가 자동 재생됩니다. 브라우저 설정에 따라 첫 화면 터치가 필요할 수 있습니다.</p>
             </aside>
           </div>
           <div class="notice-strip music-notice"><span class="notice-icon">i</span><p><strong>음원 안내</strong> 음악 파일은 사이트의 assets/music/ 경로에 배치하고, 배포 코드의 재생목록에 곡 정보를 연결합니다. 방문자가 임의로 파일을 업로드하는 기능은 제공하지 않습니다.</p></div>
@@ -429,6 +429,6 @@
     </main>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=3.24"></script>
+  <script src="app.js?v=3.25"></script>
 </body>
 </html>

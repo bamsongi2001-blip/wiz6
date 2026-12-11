@@ -332,6 +332,63 @@
   if ($('musicAudio')) $('musicAudio').volume = 0.8;
   renderMusicLibrary();
 
+  let openingAutoplayAttempted = false;
+  let openingAutoplayFallbackBound = false;
+  function removeOpeningAutoplayFallback() {
+    if (!openingAutoplayFallbackBound) return;
+    document.removeEventListener('pointerdown', retryOpeningAutoplayFromGesture, true);
+    document.removeEventListener('keydown', retryOpeningAutoplayFromGesture, true);
+    openingAutoplayFallbackBound = false;
+  }
+  function retryOpeningAutoplayFromGesture(event) {
+    if (event?.target?.closest?.('#musicPlayer, .music-playlist-card, .music-track-row')) return;
+    const audio = $('musicAudio');
+    if (!audio || !audio.paused) { removeOpeningAutoplayFallback(); return; }
+    removeOpeningAutoplayFallback();
+    const attempt = audio.play();
+    if (attempt && typeof attempt.then === 'function') {
+      attempt.then(() => { updateMusicPlayer(); }).catch(() => {
+        showToast('오프닝 음원을 재생하지 못했습니다. 음원 파일 경로를 확인해주세요.');
+      });
+    }
+  }
+  function armOpeningAutoplayFallback() {
+    if (openingAutoplayFallbackBound) return;
+    openingAutoplayFallbackBound = true;
+    document.addEventListener('pointerdown', retryOpeningAutoplayFromGesture, true);
+    document.addEventListener('keydown', retryOpeningAutoplayFromGesture, true);
+  }
+  function startOpeningAutoplayOnEntry() {
+    if (openingAutoplayAttempted) return;
+    openingAutoplayAttempted = true;
+    const audio = $('musicAudio');
+    const opening = MUSIC_PLAYLISTS.find(item => item.id === 'opening');
+    const track = opening?.tracks?.[0];
+    if (!audio || !track) return;
+    activeMusicPlaylistId = 'opening';
+    activeMusicTrackIndex = 0;
+    audio.autoplay = true;
+    audio.preload = 'auto';
+    audio.volume = 0.8;
+    audio.src = track.src;
+    audio.load();
+    renderMusicLibrary();
+    const attempt = audio.play();
+    if (attempt && typeof attempt.then === 'function') {
+      attempt.then(() => {
+        removeOpeningAutoplayFallback();
+        updateMusicPlayer();
+      }).catch(error => {
+        if (error?.name === 'NotAllowedError') {
+          showToast('브라우저 자동재생 제한으로 음악이 멈춰 있습니다. 화면을 한 번 누르면 오프닝이 재생됩니다.');
+          armOpeningAutoplayFallback();
+        } else {
+          showToast('오프닝 음원을 불러오지 못했습니다. 파일 경로와 형식을 확인해주세요.');
+        }
+      });
+    }
+  }
+
   function navigate(view, options = {}) {
     const target = document.getElementById('view-' + view);
     if (!target) return;
@@ -1416,4 +1473,5 @@
   if (requestedInitialView && document.getElementById('view-' + requestedInitialView)) {
     navigate(requestedInitialView, {fromHistory:true, skipTransition:true});
   }
+  if ($('view-home')?.classList.contains('active')) startOpeningAutoplayOnEntry();
 })();

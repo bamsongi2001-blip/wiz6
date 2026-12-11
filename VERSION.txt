@@ -1,2 +1,2 @@
-ALKEARS PORTAL v3.24
-Music player paths aligned with root-level opening.m4a, daily.m4a, and combat.m4a files uploaded to the repository.
+ALKEARS PORTAL v3.25
+Attempt opening theme autoplay on homepage entry with first-interaction retry for browser autoplay restrictions.
