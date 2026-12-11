@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#111827" />
+  <meta name="theme-color" content="#091321" />
   <meta name="description" content="마법학교 알케어스 공식 학생 포털" />
-  <title>마법학교 알케어스 | 학생 포털</title>
+  <title>ALKEARS · Arcane Academy Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3.20" />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=4.0" />
 </head>
 <body>
   <div class="app-shell">
@@ -48,6 +48,7 @@
         <div class="sidebar-foot">© ALKEARS ACADEMY<br><span>UNOFFICIAL FAN-MADE PORTAL</span></div>
       </div>
     </aside>
+    <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="메뉴 닫기"></button>
 
     <main class="main-area">
       <header class="topbar">
@@ -70,6 +71,7 @@
               <button class="primary-button" data-view="profile">학생 정보 확인하기 <span>→</span></button>
             </div>
             <div class="hero-art" aria-hidden="true">
+              <img class="hero-portal-image" src="assets/intro/portal.webp" alt="" />
               <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
               <div class="sigil">✧</div><div class="sigil-small">✦</div>
               <div class="hero-rune">A</div>
@@ -425,10 +427,18 @@
         </section>
 
       </div>
-      <footer class="main-footer"><span>ALKEARS · MAGIC ACADEMY</span><span>학생의 가능성을 기록합니다.</span></footer>
+      <nav class="mobile-dock" aria-label="빠른 메뉴">
+        <button class="nav-item active" data-view="home"><span class="dock-icon">⌂</span><small>홈</small></button>
+        <button class="nav-item" data-view="profile"><span class="dock-icon">◉</span><small>학생</small></button>
+        <button class="nav-item" data-view="characters"><span class="dock-icon">♙</span><small>인물</small></button>
+        <button class="nav-item" data-view="battle"><span class="dock-icon">⚔</span><small>대련</small></button>
+        <button class="dock-menu-button" id="mobileDockMenu" type="button" aria-label="전체 메뉴 열기"><span>☷</span><small>메뉴</small></button>
+      </nav>
+      <footer class="main-footer"><span>ALKEARS · MAGIC ACADEMY</span><span>학생의 가능성을 기록합니다.</span><button type="button" class="footer-replay" data-replay-intro>오프닝 다시 보기 ↗</button></footer>
     </main>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=3.12"></script>
+  <script src="intro.js?v=4.0"></script>
+  <script src="app.js?v=4.0"></script>
 </body>
 </html>

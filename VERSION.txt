@@ -1,2 +1,2 @@
-ALKEARS PORTAL v3.20
-Restored side-by-side portrait and character information in the mobile character archive; fixed actual generated card selectors.
+ALKEARS PORTAL v4.0
+Complete redesign of the opening, navigation, visual system and all portal sections. Existing application logic and local storage schema retained.

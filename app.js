@@ -361,6 +361,10 @@
   }
   document.querySelectorAll('[data-view]').forEach(el => el.addEventListener('click', () => navigate(el.dataset.view)));
   $('mobileMenu').addEventListener('click', () => $('sidebar').classList.toggle('open'));
+  const closeSidebar = () => $('sidebar').classList.remove('open');
+  $('sidebarBackdrop').addEventListener('click', closeSidebar);
+  $('mobileDockMenu').addEventListener('click', () => $('sidebar').classList.toggle('open'));
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeSidebar(); });
   window.addEventListener('popstate', () => {
     const viewFromHistory = window.location.hash.replace(/^#/, '') || 'home';
     navigate(viewFromHistory, {fromHistory:true});

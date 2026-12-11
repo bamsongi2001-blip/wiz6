@@ -1,12 +1,59 @@
-(()=>{'use strict';
-const root=document.createElement('div');root.className='academy-intro cinematic-v315';root.id='academyIntro';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');
-root.innerHTML=['<div class="cine-bg"></div>','<div class="cine-shots"><div class="cine-shot cine-closed"><img class="cine-blur" src="assets/intro/closed.webp" alt=""><img class="cine-art" src="assets/intro/closed.webp" alt=""></div><div class="cine-shot cine-open"><img class="cine-blur" src="assets/intro/open.webp" alt=""><img class="cine-art" src="assets/intro/open.webp" alt=""></div><div class="cine-shot cine-portal"><img class="cine-blur" src="assets/intro/portal.webp" alt=""><img class="cine-art" src="assets/intro/portal.webp" alt=""></div></div>','<div class="cine-vignette"></div><div class="cine-light"></div>','<div class="cine-rings"><i class="ring-a"></i><i class="ring-b"></i><i class="ring-c"></i></div>','<div class="cine-runes" id="cineRunes"></div><div class="cine-particles" id="cineParticles"></div>','<div class="cine-flash"></div><div class="cine-shock"></div>','<header class="cine-brand">THE LOST ARCHIVE <i></i> ACADEMY RECORD · 15574</header>','<section class="cine-title"><span>THE ANCIENT GRIMOIRE HAS AWAKENED</span><h1>ALKEARS</h1><p>MAGIC ACADEMY</p><div></div><small>오래된 책이 눈을 뜨고, 알케어스의 문이 열린다.</small></section>','<div class="cine-actions"><button id="cineEnter">알케어스의 문을 연다 <b>↗</b></button></div>','<button class="cine-skip" id="academySkip">인트로 건너뛰기　↗</button>'].join('');
-document.body.appendChild(root);
-['ᚨ','ᛟ','ᚱ','ᛉ','ᚲ','ᚹ','ᛞ','ᚷ','ᛊ','ᚾ','ᛗ','ᛁ','ᛃ','ᚦ','ᚺ','ᛇ','ᛜ','ᛞ','ᚷ','ᚨ','ᛟ','ᚱ','ᛉ','ᚲ'].forEach((g,i)=>{const e=document.createElement('span');e.className='cine-rune';e.textContent=g;e.style.setProperty('--x',(4+i*37%92)+'vw');e.style.setProperty('--y',(8+i*53%80)+'vh');e.style.setProperty('--delay',(2.5+i%9*.19)+'s');e.style.setProperty('--duration',(3.4+i%5*.5)+'s');root.querySelector('#cineRunes').appendChild(e);});
-Array.from({length:48},(_,i)=>{const e=document.createElement('i');e.className='cine-particle';e.style.setProperty('--x',(2+i*23%96)+'vw');e.style.setProperty('--y',(12+i*41%82)+'vh');e.style.setProperty('--delay',(2.9+i%13*.13)+'s');e.style.setProperty('--duration',(1.2+i%6*.24)+'s');root.querySelector('#cineParticles').appendChild(e);});
-let auto=0,exit=0,ending=false;const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function clear(){clearTimeout(auto);clearTimeout(exit)}
-function finish(){if(ending||root.classList.contains('is-hidden'))return;ending=true;clear();root.classList.add('is-entering');root.querySelector('#cineEnter').disabled=true;root.querySelector('#academySkip').disabled=true;exit=setTimeout(()=>{root.classList.add('is-hidden');root.classList.remove('is-entering');document.documentElement.classList.remove('intro-lock');ending=false},1250)}
-function launch(){clear();ending=false;root.classList.remove('is-hidden','is-entering','is-playing');root.querySelector('#cineEnter').disabled=false;root.querySelector('#academySkip').disabled=false;document.documentElement.classList.add('intro-lock');void root.offsetWidth;root.classList.add('is-playing');auto=setTimeout(finish,reduced?3200:16800)}
-root.querySelector('#cineEnter').addEventListener('click',finish);root.querySelector('#academySkip').addEventListener('click',finish);document.addEventListener('click',e=>{if(e.target.closest('[data-replay-intro]'))launch()});launch();
+(() => {
+  'use strict';
+  const KEY = 'alkears_intro_seen_v4';
+  const root = document.createElement('div');
+  root.className = 'academy-intro';
+  root.id = 'academyIntro';
+  root.setAttribute('role', 'dialog');
+  root.setAttribute('aria-modal', 'true');
+  root.setAttribute('aria-label', '알케어스 입장 화면');
+  root.innerHTML = '<div class="opening-art" aria-hidden="true">' +
+    '<img class="opening-image closed" src="assets/intro/closed.webp" alt="">' +
+    '<img class="opening-image open" src="assets/intro/open.webp" alt="">' +
+    '<img class="opening-image portal" src="assets/intro/portal.webp" alt=""></div>' +
+    '<div class="opening-veil" aria-hidden="true"></div><div class="opening-grain" aria-hidden="true"></div>' +
+    '<div class="opening-frame"><div class="opening-topline"><span>THE ALKEARS ARCHIVE</span><span>ACADEMIC RECORD · EST. 307 M.E.</span></div>' +
+    '<section class="opening-center"><span class="opening-kicker">THE ACADEMY OF ARCANE ARTS</span>' +
+    '<h1>ALKEARS</h1><p>마법이 기록되고, 가능성이 자라나는 곳.</p><div class="opening-rule"></div>' +
+    '<div class="opening-caption">오래된 기록의 문을 열고<br>알케어스에서의 오늘을 시작하세요.</div></section>' +
+    '<div class="opening-bottom"><div class="opening-meta">MAGIC ACADEMY<br>STUDENT PORTAL · 15574</div>' +
+    '<button class="opening-enter" id="openingEnter" type="button">알케어스 입장하기 <span>↗</span></button></div></div>' +
+    '<button class="opening-skip" id="openingSkip" type="button">바로 입장하기</button>';
+  document.body.appendChild(root);
+  let closeTimer = 0;
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const safeSession = {
+    get() { try { return sessionStorage.getItem(KEY) === '1'; } catch (_) { return false; } },
+    set() { try { sessionStorage.setItem(KEY, '1'); } catch (_) {} }
+  };
+  function lock(value) { document.documentElement.classList.toggle('intro-lock', value); }
+  function close() {
+    if (root.classList.contains('is-hidden') || root.classList.contains('is-leaving')) return;
+    safeSession.set();
+    root.classList.add('is-leaving');
+    lock(false);
+    closeTimer = window.setTimeout(() => {
+      root.classList.add('is-hidden');
+      root.classList.remove('is-leaving');
+    }, reduced ? 0 : 650);
+  }
+  function open() {
+    window.clearTimeout(closeTimer);
+    root.classList.remove('is-hidden','is-leaving','is-ready');
+    lock(true);
+    requestAnimationFrame(() => root.classList.add('is-ready'));
+  }
+  root.querySelector('#openingEnter').addEventListener('click', close);
+  root.querySelector('#openingSkip').addEventListener('click', close);
+  document.addEventListener('click', event => {
+    if (event.target.closest('[data-replay-intro]')) {
+      event.preventDefault();
+      open();
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !root.classList.contains('is-hidden')) close();
+  });
+  if (safeSession.get()) root.classList.add('is-hidden');
+  else open();
 })();
