@@ -1,2 +1,2 @@
-ALKEARS PORTAL v3.10
-Faculty subject/position labels clarified; character archive portraits use native WebP aspect ratio with zero inner spacing.
+ALKEARS PORTAL v3.11
+Corrected Gail Hayden gender, removed Kei Pshi, and restricted user notes to user-only information.
