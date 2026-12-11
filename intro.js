@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const AUTO_EXIT_DELAY = 12000;
+  const AUTO_EXIT_DELAY = 12500;
   const EXIT_ANIMATION_MS = 1250;
   const root = document.createElement('div');
   root.className = 'academy-intro';
@@ -18,6 +18,11 @@
     '<div class="intro-title-block"><span class="intro-overline">A SPELLBOUND STORY BEGINS</span><h1>ALKEARS</h1><p>MAGIC ACADEMY</p></div>',
     '<div class="intro-stage" aria-hidden="true">',
       '<div class="intro-portal-backdrop"></div>',
+      '<div class="intro-thunder-wash"></div>',
+      '<div class="intro-impact-wave intro-impact-wave-a"></div>',
+      '<div class="intro-impact-wave intro-impact-wave-b"></div>',
+      '<div class="intro-arc-lightning"><i></i><i></i><i></i><i></i><i></i><i></i></div>',
+      '<div class="intro-portal-vortex"></div>',
       '<div class="intro-portal-flare"></div>',
       '<div class="intro-magic-circle">',
         '<div class="intro-circle-glyph-band"></div>',
@@ -32,6 +37,8 @@
         '<div class="intro-book-page intro-page-right"><div class="intro-page-border"></div><div class="intro-page-heading">✧　THE GATE AWAKENS　✧</div><div class="intro-page-script"><span>ᚱ ᚢ ᚾ ᛖ　ᛊ ᛖ ᚨ ᛚ ᛊ</span><span>ᛗ ᚨ ᚷ ᛁ ᚲ　ᚨ ᚱ ᚲ ᚨ ᚾ ᚨ</span><span>✦　ᚨ ᚱ ᚲ ᚨ ᚾ ᚢ ᛗ　✦</span><span>ᚹ ᛖ ᚱ ᛖ ᚾ　ᛟ ᚱ ᛊ</span><span>ᚨ ᛚ ᚲ ᛖ ᚨ ᚱ ᛊ　ᛗ ᚨ ᚷ ᛁ ᚲ</span></div><div class="intro-page-seal">✧</div><div class="intro-page-number">II</div></div>',
         '<div class="intro-book-spine"></div><div class="intro-book-edge"></div>',
       '</div>',
+      '<div class="intro-ember-field" id="introEmberField"></div>',
+      '<div class="intro-page-glow"></div>',
     '</div>',
     '<div class="intro-bottom-copy"><span>THE ANCIENT RUNES HAVE REMEMBERED YOU</span><p>책장을 넘기면, 알케어스의 세계가 펼쳐집니다.</p><button id="academyEnter" type="button">마법의 문을 연다 <b>↗</b></button></div>',
     '<button class="academy-skip-button" id="academySkip" type="button">인트로 건너뛰기　↗</button>',
@@ -39,6 +46,20 @@
     '<div class="intro-corner-note intro-corner-right">MAGIC SYSTEM<br>EST. 307 M.E.</div>'
   ].join('');
   document.body.appendChild(root);
+
+  const emberField = root.querySelector('#introEmberField');
+  if (emberField) {
+    Array.from({length: 48}, (_, index) => {
+      const ember = document.createElement('i');
+      ember.className = 'intro-ember';
+      ember.style.setProperty('--ember-x', (4 + (index * 29 % 92)) + '%');
+      ember.style.setProperty('--ember-y', (14 + (index * 43 % 76)) + '%');
+      ember.style.setProperty('--ember-delay', (1.45 + (index % 12) * .17) + 's');
+      ember.style.setProperty('--ember-duration', (1.1 + (index % 7) * .22) + 's');
+      ember.style.setProperty('--ember-size', (1 + (index % 4)) + 'px');
+      emberField.appendChild(ember);
+    });
+  }
 
   const circleRunes = root.querySelector('#introCircleRunes');
   const runeChars = ['ᚨ','ᛟ','ᚱ','ᛉ','ᚲ','ᚹ','ᛞ','ᚷ','ᛊ','ᚾ','✧','◇','ᛗ','ᛁ','ᚨ','ᛟ','ᚱ','ᛉ','ᚲ','ᚹ','ᛞ','ᚷ','ᛊ','ᚾ'];
