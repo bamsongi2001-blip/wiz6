@@ -138,13 +138,206 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2300);
   }
   const $ = id => document.getElementById(id);
+
+  const MUSIC_PLAYLISTS = [
+    { id:'opening', title:'오프닝 · 메인 테마', subtitle:'OPENING / MAIN THEME', description:'알케어스의 문이 열리고 이야기가 시작되는 순간', icon:'✧', mood:'THE FIRST PAGE', tracks:[] },
+    { id:'campus', title:'학교 · 일상', subtitle:'CAMPUS / DAILY LIFE', description:'복도와 교정, 친구들과 보내는 평범한 하루', icon:'⌂', mood:'A QUIET DAY', tracks:[] },
+    { id:'study', title:'수업 · 연구', subtitle:'CLASS / RESEARCH', description:'마법 수업과 도서관, 실험실의 집중된 시간', icon:'▤', mood:'ARCANE STUDIES', tracks:[] },
+    { id:'duel', title:'교내 대련', subtitle:'PRACTICE / DUEL', description:'훈련과 모의전, 서로의 실력을 겨루는 순간', icon:'⚔', mood:'TEST YOUR SKILL', tracks:[] },
+    { id:'battle', title:'전투 · 위기', subtitle:'BATTLE / CRISIS', description:'긴박한 전투와 흐름을 뒤집어야 하는 순간', icon:'✦', mood:'THE BATTLE BEGINS', tracks:[] },
+    { id:'boss', title:'강적 · 보스전', subtitle:'RIVAL / BOSS BATTLE', description:'압도적인 상대와 마주하는 결정적인 장면', icon:'❖', mood:'FACE THE UNKNOWN', tracks:[] },
+    { id:'explore', title:'탐험 · 미지', subtitle:'EXPLORATION / MYSTERY', description:'고대 유적과 봉인, 숨겨진 장소를 발견하는 여정', icon:'⌖', mood:'BEYOND THE GATE', tracks:[] },
+    { id:'emotion', title:'이벤트 · 감정', subtitle:'EVENT / EMOTION', description:'설렘과 우정, 상실과 감동이 머무는 이야기', icon:'♡', mood:'A MOMENT TO REMEMBER', tracks:[] }
+  ];
+  let activeMusicPlaylistId = 'opening';
+  let activeMusicTrackIndex = -1;
+  function getActiveMusicPlaylist() {
+    return MUSIC_PLAYLISTS.find(playlist => playlist.id === activeMusicPlaylistId) || MUSIC_PLAYLISTS[0];
+  }
+  function formatMusicTime(seconds) {
+    if (!Number.isFinite(seconds) || seconds < 0) return '00:00';
+    const minutes = Math.floor(seconds / 60);
+    const remainder = Math.floor(seconds % 60);
+    return String(minutes).padStart(2, '0') + ':' + String(remainder).padStart(2, '0');
+  }
+  function updateMusicPlayer() {
+    const playlist = getActiveMusicPlaylist();
+    const tracks = playlist.tracks || [];
+    const audio = $('musicAudio');
+    const track = activeMusicTrackIndex >= 0 ? tracks[activeMusicTrackIndex] : null;
+    const playing = !!audio && !audio.paused && !audio.ended;
+    if ($('musicCurrentTitle')) $('musicCurrentTitle').textContent = track ? track.title : '곡을 선택해 주세요';
+    if ($('musicCurrentArtist')) $('musicCurrentArtist').textContent = track ? (track.artist || playlist.title) : '재생할 음원이 아직 등록되지 않았습니다.';
+    if ($('musicPlayToggle')) {
+      $('musicPlayToggle').disabled = !track;
+      $('musicPlayToggle').textContent = playing ? 'Ⅱ' : '▶';
+      $('musicPlayToggle').setAttribute('aria-label', playing ? '일시정지' : '재생');
+    }
+    if ($('musicPrev')) $('musicPrev').disabled = !tracks.length;
+    if ($('musicNext')) $('musicNext').disabled = !tracks.length;
+    if ($('musicSeek')) $('musicSeek').disabled = !track || !Number.isFinite(audio?.duration);
+    if ($('musicPlayer')) $('musicPlayer').classList.toggle('is-playing', playing);
+    if ($('musicCurrentTime')) $('musicCurrentTime').textContent = formatMusicTime(audio?.currentTime || 0);
+    if ($('musicDuration')) $('musicDuration').textContent = formatMusicTime(audio?.duration || 0);
+    if ($('musicSeek') && audio && Number.isFinite(audio.duration) && audio.duration > 0) {
+      $('musicSeek').value = String(Math.round((audio.currentTime / audio.duration) * 1000));
+    } else if ($('musicSeek')) {
+      $('musicSeek').value = '0';
+    }
+    document.querySelectorAll('.music-track-row').forEach(row => {
+      row.classList.toggle('is-current', Number(row.dataset.trackIndex) === activeMusicTrackIndex);
+    });
+  }
+  function renderMusicLibrary() {
+    const grid = $('musicPlaylistGrid');
+    const list = $('musicTrackList');
+    if (!grid || !list) return;
+    grid.innerHTML = '';
+    MUSIC_PLAYLISTS.forEach((playlist, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'music-playlist-card' + (playlist.id === activeMusicPlaylistId ? ' is-selected' : '');
+      button.dataset.playlist = playlist.id;
+      button.setAttribute('aria-pressed', playlist.id === activeMusicPlaylistId ? 'true' : 'false');
+      const icon = document.createElement('span');
+      icon.className = 'music-playlist-icon';
+      icon.textContent = playlist.icon;
+      const copy = document.createElement('span');
+      copy.className = 'music-playlist-copy';
+      const title = document.createElement('strong');
+      title.textContent = playlist.title;
+      const subtitle = document.createElement('small');
+      subtitle.textContent = playlist.subtitle;
+      copy.append(title, subtitle);
+      const count = document.createElement('span');
+      count.className = 'music-playlist-count';
+      count.textContent = String((playlist.tracks || []).length).padStart(2, '0');
+      button.append(icon, copy, count);
+      grid.append(button);
+    });
+    const selected = getActiveMusicPlaylist();
+    const tracks = selected.tracks || [];
+    $('musicPlaylistEyebrow').textContent = 'PLAYLIST ' + String(MUSIC_PLAYLISTS.indexOf(selected) + 1).padStart(2, '0') + ' / ' + selected.subtitle;
+    $('musicPlaylistTitle').textContent = selected.title;
+    $('musicPlaylistDesc').textContent = selected.description;
+    $('musicTrackCount').textContent = tracks.length + (tracks.length === 1 ? ' TRACK' : ' TRACKS');
+    list.innerHTML = '';
+    if (!tracks.length) {
+      const empty = document.createElement('div');
+      empty.className = 'music-empty-state';
+      const mark = document.createElement('span');
+      mark.textContent = selected.icon;
+      const heading = document.createElement('strong');
+      heading.textContent = '아직 등록된 음원이 없습니다.';
+      const detail = document.createElement('p');
+      detail.textContent = '이 플레이리스트에 어울리는 음악 파일이 추가되면 이곳에 곡 목록이 표시됩니다.';
+      empty.append(mark, heading, detail);
+      list.append(empty);
+    } else {
+      tracks.forEach((track, index) => {
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'music-track-row' + (index === activeMusicTrackIndex ? ' is-current' : '');
+        row.dataset.trackIndex = String(index);
+        const number = document.createElement('span');
+        number.className = 'music-track-number';
+        number.textContent = String(index + 1).padStart(2, '0');
+        const copy = document.createElement('span');
+        copy.className = 'music-track-copy';
+        const title = document.createElement('strong');
+        title.textContent = track.title;
+        const artist = document.createElement('small');
+        artist.textContent = track.artist || selected.title;
+        copy.append(title, artist);
+        const duration = document.createElement('span');
+        duration.className = 'music-track-duration';
+        duration.textContent = track.duration || '♪';
+        row.append(number, copy, duration);
+        list.append(row);
+      });
+    }
+    updateMusicPlayer();
+  }
+  function playMusicTrack(index) {
+    const playlist = getActiveMusicPlaylist();
+    const tracks = playlist.tracks || [];
+    if (index < 0 || index >= tracks.length) return;
+    const track = tracks[index];
+    const audio = $('musicAudio');
+    if (!audio) return;
+    activeMusicTrackIndex = index;
+    audio.pause();
+    audio.src = track.src;
+    audio.load();
+    renderMusicLibrary();
+    const attempt = audio.play();
+    if (attempt && typeof attempt.catch === 'function') {
+      attempt.catch(() => showToast('음원을 재생할 수 없습니다. 파일 경로와 형식을 확인해주세요.'));
+    }
+  }
+  function selectMusicPlaylist(id) {
+    const playlist = MUSIC_PLAYLISTS.find(item => item.id === id);
+    if (!playlist) return;
+    activeMusicPlaylistId = id;
+    activeMusicTrackIndex = -1;
+    const audio = $('musicAudio');
+    if (audio) {
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
+    }
+    renderMusicLibrary();
+  }
+  function changeMusicTrack(step) {
+    const tracks = getActiveMusicPlaylist().tracks || [];
+    if (!tracks.length) return;
+    let index = activeMusicTrackIndex;
+    if (index < 0) index = step > 0 ? 0 : tracks.length - 1;
+    else index = (index + step + tracks.length) % tracks.length;
+    playMusicTrack(index);
+  }
+  $('musicPlaylistGrid')?.addEventListener('click', event => {
+    const button = event.target.closest('[data-playlist]');
+    if (button) selectMusicPlaylist(button.dataset.playlist);
+  });
+  $('musicTrackList')?.addEventListener('click', event => {
+    const button = event.target.closest('[data-track-index]');
+    if (button) playMusicTrack(Number(button.dataset.trackIndex));
+  });
+  $('musicPlayToggle')?.addEventListener('click', () => {
+    const audio = $('musicAudio');
+    if (!audio) return;
+    if (audio.paused) {
+      if (activeMusicTrackIndex < 0) playMusicTrack(0);
+      else audio.play().catch(() => showToast('음원을 재생할 수 없습니다. 파일 경로를 확인해주세요.'));
+    } else audio.pause();
+  });
+  $('musicPrev')?.addEventListener('click', () => changeMusicTrack(-1));
+  $('musicNext')?.addEventListener('click', () => changeMusicTrack(1));
+  $('musicSeek')?.addEventListener('input', event => {
+    const audio = $('musicAudio');
+    if (audio && Number.isFinite(audio.duration)) audio.currentTime = audio.duration * Number(event.target.value) / 1000;
+  });
+  $('musicVolume')?.addEventListener('input', event => {
+    const audio = $('musicAudio');
+    if (audio) audio.volume = Number(event.target.value);
+  });
+  $('musicAudio')?.addEventListener('timeupdate', updateMusicPlayer);
+  $('musicAudio')?.addEventListener('loadedmetadata', updateMusicPlayer);
+  $('musicAudio')?.addEventListener('play', updateMusicPlayer);
+  $('musicAudio')?.addEventListener('pause', updateMusicPlayer);
+  $('musicAudio')?.addEventListener('ended', () => changeMusicTrack(1));
+  if ($('musicAudio')) $('musicAudio').volume = 0.8;
+  renderMusicLibrary();
+
+  function navigate(view, options = {}) {
   function navigate(view, options = {}) {
     const target = document.getElementById('view-' + view);
     if (!target) return;
     $('sidebar').classList.remove('open');
     const current = document.querySelector('.view.active');
     if (current === target) return;
-    const labels = {home:'포털 홈',profile:'학생 정보',aptitude:'속성 적성 검사',curriculum:'학사 안내',calendar:'학사 일정',exams:'시험 및 성적',characters:'인물 사전',records:'학생 기록실',usernote:'유저노트 압축',battle:'전투 시뮬레이터',exploration:'탐험 및 수집'};
+    const labels = {home:'포털 홈',profile:'학생 정보',aptitude:'속성 적성 검사',curriculum:'학사 안내',calendar:'학사 일정',exams:'시험 및 성적',characters:'인물 사전',records:'학생 기록실',usernote:'유저노트 압축',battle:'전투 시뮬레이터',exploration:'탐험 및 수집',music:'음악실'};
     if (!options.fromHistory) {
       const nextHash = '#' + view;
       if (window.location.hash !== nextHash) history.pushState({view}, '', window.location.pathname + window.location.search + nextHash);
@@ -165,6 +358,7 @@
     if (view === 'characters') renderCharacters();
     if (view === 'battle') { renderBattleSetup(); renderBattleHistory(); }
     if (view === 'exploration') renderExploration();
+    if (view === 'music') renderMusicLibrary();
   }
   document.querySelectorAll('[data-view]').forEach(el => el.addEventListener('click', () => navigate(el.dataset.view)));
   $('mobileMenu').addEventListener('click', () => $('sidebar').classList.toggle('open'));
@@ -1211,7 +1405,7 @@
     data=defaultData(); localStorage.removeItem(STORAGE_KEY); saveData('모든 포털 데이터를 초기화했습니다.'); navigate('home');
   });
 
-  function renderAll(){renderHome(); if($('view-profile').classList.contains('active'))renderProfileView(); if($('view-records').classList.contains('active'))renderRecords(); if($('view-usernote').classList.contains('active'))renderUserNote(); if($('view-calendar').classList.contains('active'))renderCalendar(); if($('view-exams').classList.contains('active'))renderExams(); if($('view-characters').classList.contains('active'))renderCharacters(); if($('view-battle').classList.contains('active')){renderBattleSetup();renderBattleHistory();} if($('view-exploration').classList.contains('active'))renderExploration();}
+  function renderAll(){renderHome(); if($('view-profile').classList.contains('active'))renderProfileView(); if($('view-records').classList.contains('active'))renderRecords(); if($('view-usernote').classList.contains('active'))renderUserNote(); if($('view-calendar').classList.contains('active'))renderCalendar(); if($('view-exams').classList.contains('active'))renderExams(); if($('view-characters').classList.contains('active'))renderCharacters(); if($('view-battle').classList.contains('active')){renderBattleSetup();renderBattleHistory();} if($('view-exploration').classList.contains('active'))renderExploration(); if($('view-music').classList.contains('active'))renderMusicLibrary();}
   renderAll();
   const requestedInitialView = window.location.hash.replace(/^#/, '');
   if (requestedInitialView && document.getElementById('view-' + requestedInitialView)) {
