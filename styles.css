@@ -2075,3 +2075,78 @@ button { -webkit-tap-highlight-color:transparent; }
   .intro-header-mark,.intro-title-block,.intro-book,.intro-book-page,.intro-page-heading,.intro-page-script span,.intro-page-seal,.intro-book-aura,.intro-magic-circle,.intro-bottom-copy>span,.intro-bottom-copy p,.intro-bottom-copy button {animation:none!important;opacity:1!important;filter:none!important}
   .intro-page-left,.intro-page-right {transform:none!important}.academy-intro.is-entering {animation-duration:.2s}.academy-intro.is-entering .intro-magic-circle {animation-duration:.2s}
 }
+
+/* v3.13 cinematic grimoire opening */
+.academy-intro {
+  background:radial-gradient(ellipse at 50% 54%,rgba(102,133,173,.25),rgba(41,59,88,.22) 24%,transparent 54%),radial-gradient(ellipse at 50% 115%,rgba(176,133,75,.2),transparent 48%),linear-gradient(180deg,#030711 0%,#0a1427 43%,#080d1a 100%);
+}
+.academy-intro::before {opacity:.72;filter:blur(34px);background:radial-gradient(ellipse at 18% 36%,rgba(75,111,164,.22),transparent 28%),radial-gradient(ellipse at 82% 32%,rgba(111,77,145,.2),transparent 30%),radial-gradient(ellipse at 50% 72%,rgba(207,164,99,.18),transparent 40%)}
+.academy-intro::after {opacity:.86;background:linear-gradient(90deg,rgba(1,5,14,.7),transparent 22%,transparent 78%,rgba(1,5,14,.7)),radial-gradient(ellipse at center,transparent 25%,rgba(1,4,12,.72) 100%)}
+.intro-astral-halo {position:absolute;z-index:1;left:50%;top:52%;width:min(115vw,1250px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(191,211,230,.09);box-shadow:0 0 100px rgba(93,135,184,.12),inset 0 0 100px rgba(93,135,184,.08);animation:astral-halo-breathe 5s ease-in-out infinite alternate}
+.intro-astral-halo::before,.intro-astral-halo::after {content:"";position:absolute;inset:7%;border:1px dashed rgba(220,190,140,.14);border-radius:50%;animation:grimoire-spin 90s linear infinite}
+.intro-astral-halo::after {inset:17%;border-style:solid;border-color:rgba(153,190,222,.12);animation-direction:reverse;animation-duration:58s}
+.intro-energy-beams {position:absolute;z-index:2;inset:0;overflow:hidden;pointer-events:none;opacity:.58}
+.intro-energy-beams i {position:absolute;left:50%;top:49%;width:1px;height:75vh;transform-origin:50% 0;background:linear-gradient(180deg,transparent,rgba(192,216,239,.42),rgba(230,195,133,.18),transparent);filter:blur(1px);animation:beam-breathe 3.8s ease-in-out infinite alternate}
+.intro-energy-beams i:nth-child(1){transform:rotate(-62deg)}.intro-energy-beams i:nth-child(2){transform:rotate(-39deg);animation-delay:.4s}.intro-energy-beams i:nth-child(3){transform:rotate(-17deg);animation-delay:.8s}.intro-energy-beams i:nth-child(4){transform:rotate(17deg);animation-delay:1.2s}.intro-energy-beams i:nth-child(5){transform:rotate(39deg);animation-delay:1.6s}.intro-energy-beams i:nth-child(6){transform:rotate(62deg);animation-delay:2s}
+.intro-floating-runes {position:absolute;z-index:3;inset:0;overflow:hidden;pointer-events:none}
+.intro-floating-rune {position:absolute;left:var(--float-x);top:var(--float-y);color:rgba(211,192,158,.38);font-family:'Gowun Batang',serif;font-size:clamp(13px,2vw,25px);text-shadow:0 0 16px rgba(178,207,231,.38);opacity:0;animation:float-rune-drift var(--float-duration) var(--float-delay) ease-in-out infinite}
+.intro-title-block {top:6.5%;z-index:7;animation:grimoire-title-appear 1.5s .1s ease forwards}
+.intro-title-block h1 {font-size:clamp(43px,7vw,82px);letter-spacing:.29em;text-shadow:0 0 24px rgba(222,194,148,.35),0 0 90px rgba(116,162,207,.34)}
+.intro-overline {letter-spacing:5px}
+.intro-stage {top:55%;width:min(96vw,1050px);height:min(76vh,760px);perspective:1700px}
+.intro-portal-backdrop {position:absolute;left:50%;top:52%;width:min(88vw,850px);aspect-ratio:1;transform:translate(-50%,-50%) scale(.35);border-radius:50%;opacity:0;background:radial-gradient(circle,rgba(211,228,245,.18) 0%,rgba(121,164,205,.13) 24%,rgba(175,137,85,.09) 42%,transparent 69%);filter:blur(8px);animation:portal-backdrop-bloom 2.8s 1.2s ease-out forwards}
+.intro-portal-flare {position:absolute;z-index:6;left:50%;top:53%;width:min(95vw,900px);height:3px;transform:translate(-50%,-50%) scaleX(0);background:linear-gradient(90deg,transparent,rgba(171,209,240,.85),#fff4d8,rgba(171,209,240,.85),transparent);box-shadow:0 0 18px #d7e9fa,0 0 65px rgba(166,204,237,.7);opacity:0;animation:portal-flare-burst .9s 3.3s ease-out forwards}
+.intro-magic-circle {width:min(91vw,880px);top:54%;animation:grimoire-circle-awaken 3.3s 1.15s cubic-bezier(.16,.76,.22,1) forwards}
+.intro-circle-line {box-shadow:0 0 32px rgba(204,177,128,.23),inset 0 0 38px rgba(204,177,128,.1)}
+.circle-line-outer {border-width:2px}
+.intro-circle-glyph-band {position:absolute;inset:5%;border:1px dashed rgba(219,194,151,.36);border-radius:50%;box-shadow:0 0 28px rgba(197,174,135,.13);animation:grimoire-spin 65s linear infinite reverse}
+.intro-circle-diamond {inset:29%;border-width:2px;box-shadow:0 0 45px rgba(218,191,144,.25)}
+.intro-circle-core {inset:39%;box-shadow:0 0 110px rgba(165,194,219,.38),inset 0 0 48px rgba(217,193,153,.23)}
+.intro-book-aura {top:55%;width:min(80vw,800px);height:min(48vw,430px);background:radial-gradient(ellipse,rgba(238,205,145,.42),rgba(142,183,220,.2) 42%,transparent 74%);filter:blur(32px)}
+.intro-book {top:54%;width:min(86vw,780px);height:min(47vw,420px);min-height:240px;filter:drop-shadow(0 42px 48px rgba(0,0,0,.72)) drop-shadow(0 0 28px rgba(197,166,111,.18));animation:grimoire-book-rise 1.65s .15s cubic-bezier(.18,.7,.2,1) both}
+.intro-book-cover {border-width:3px;border-color:#b0925e;background:linear-gradient(110deg,#171a20,#51402f 48%,#1b202a);box-shadow:inset 0 0 0 9px rgba(201,169,115,.17),inset 0 0 60px rgba(0,0,0,.78),0 0 0 1px #171c25,0 0 45px rgba(208,175,117,.15)}
+.intro-book-cover::before {content:"";position:absolute;inset:16px;border:1px solid rgba(224,195,145,.42);border-radius:5px;box-shadow:inset 0 0 20px rgba(220,189,135,.1)}
+.intro-book-cover span {font-size:clamp(20px,3vw,34px);letter-spacing:7px;text-shadow:0 0 22px rgba(224,190,132,.5)}
+.intro-book-cover i {font-size:54px}
+.intro-book-page {background:radial-gradient(ellipse at 50% 45%,#f4e8c9 0%,#d8c49b 70%,#bda77d 100%);box-shadow:inset 0 0 50px rgba(90,62,34,.25),0 8px 28px rgba(0,0,0,.36),0 0 24px rgba(235,213,171,.15)}
+.intro-page-border {inset:15px;border-width:2px;border-color:rgba(115,88,52,.55)}
+.intro-page-script {gap:clamp(9px,1.5vw,16px);margin-top:clamp(18px,3vw,30px);font-size:clamp(10px,1.5vw,17px);letter-spacing:3px;text-shadow:0 1px rgba(255,255,255,.35)}
+.intro-page-script span {animation-duration:1.35s}
+.intro-page-script span:nth-child(1){animation-delay:2.05s}.intro-page-script span:nth-child(2){animation-delay:2.35s}.intro-page-script span:nth-child(3){animation-delay:2.65s}.intro-page-script span:nth-child(4){animation-delay:2.95s}.intro-page-script span:nth-child(5){animation-delay:3.25s}
+.intro-page-heading {font-size:clamp(8px,1vw,12px);letter-spacing:2px;animation-delay:2.15s}
+.intro-page-seal {width:clamp(42px,5vw,62px);height:clamp(42px,5vw,62px);font-size:clamp(23px,3vw,34px);box-shadow:0 0 25px rgba(121,89,47,.18);animation-delay:3.45s}
+.intro-bottom-copy {bottom:5%;width:min(92%,650px);text-shadow:0 2px 18px #030711}
+.intro-bottom-copy>span {letter-spacing:4px;font-size:9px;animation-delay:4.25s}
+.intro-bottom-copy p {font-size:13px;letter-spacing:1px;animation-delay:4.55s}
+.intro-bottom-copy button {padding:15px 38px;border:1px solid rgba(235,211,169,.85);background:linear-gradient(110deg,rgba(181,143,85,.38),rgba(101,149,190,.3));font-size:12px;letter-spacing:2px;box-shadow:0 0 28px rgba(194,166,117,.2),inset 0 0 18px rgba(225,210,180,.08);animation-delay:4.8s}
+.intro-header-mark {letter-spacing:3.6px;color:#b6c4d5}
+.academy-intro.is-entering .intro-portal-backdrop {animation:portal-suction-bloom 1.15s ease-in forwards}
+.academy-intro.is-entering .intro-portal-flare {animation:portal-flare-collapse .6s ease-in forwards}
+.academy-intro.is-entering .intro-floating-rune {animation:portal-rune-suck .85s ease-in forwards}
+.academy-intro.is-entering .intro-energy-beams {animation:portal-beams-pull .85s ease-in forwards}
+@keyframes astral-halo-breathe {from{opacity:.3;transform:translate(-50%,-50%) scale(.96)}to{opacity:.85;transform:translate(-50%,-50%) scale(1.04)}}
+@keyframes beam-breathe {from{opacity:.15;filter:blur(2px)}to{opacity:.8;filter:blur(0)}}
+@keyframes float-rune-drift {0%{opacity:0;transform:translate3d(0,24px,0) rotate(-22deg) scale(.7)}25%{opacity:.55}75%{opacity:.35}100%{opacity:0;transform:translate3d(24px,-50px,0) rotate(28deg) scale(1.25)}}
+@keyframes portal-backdrop-bloom {0%{opacity:0;transform:translate(-50%,-50%) scale(.25)}65%{opacity:1}100%{opacity:.72;transform:translate(-50%,-50%) scale(1)}}
+@keyframes portal-flare-burst {0%{opacity:0;transform:translate(-50%,-50%) scaleX(0)}35%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scaleX(1)}}
+@keyframes portal-suction-bloom {0%{opacity:.72;transform:translate(-50%,-50%) scale(1)}100%{opacity:1;transform:translate(-50%,-50%) scale(12)}}
+@keyframes portal-flare-collapse {0%{opacity:.9;transform:translate(-50%,-50%) scaleX(1)}100%{opacity:0;transform:translate(-50%,-50%) scaleX(.05)}}
+@keyframes portal-rune-suck {to{opacity:0;transform:translate3d(0,0,0) scale(.1);filter:blur(8px)}}
+@keyframes portal-beams-pull {to{opacity:0;transform:scale(1.3);filter:blur(8px)}}
+@media(max-width:760px) {
+  .intro-stage {top:53%;width:100vw;height:66vh}
+  .intro-magic-circle {width:min(98vw,650px)}
+  .intro-book {width:94vw;height:min(53vw,300px);min-height:210px;top:53%}
+  .intro-bottom-copy {bottom:8%}
+}
+@media(max-width:430px) {
+  .intro-title-block {top:7%}
+  .intro-title-block h1 {font-size:clamp(36px,10vw,48px)}
+  .intro-book {width:96vw;height:220px;min-height:0}
+  .intro-page-script {font-size:7px;gap:7px;letter-spacing:.4px}
+  .intro-page-heading {font-size:6px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .intro-astral-halo,.intro-energy-beams,.intro-floating-runes,.intro-portal-backdrop,.intro-portal-flare {animation:none!important}
+  .intro-floating-rune {opacity:.25}
+}
