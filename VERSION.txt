@@ -1,2 +1,2 @@
-ALKEARS PORTAL v4.0.1
-Refined the opening replay action so all three intro artworks restart their animation sequence every time the intro is opened.
+ALKEARS PORTAL v4.1
+Interactive 2-column mobile character gallery with profile modal. Removed book-image references from opening and home hero; opening now uses CSS-only arcane portal geometry.

@@ -762,74 +762,214 @@
   }
 
   function renderCharacters() {
-    const search=($('characterSearch').value||'').trim().toLowerCase();
-    const elementFilter=$('characterFilter').value;
-    const categoryFilter=$('characterCategoryFilter').value;
-    const filtered=data.characters.filter(c=>{
-      const category=inferCharacterCategory(c);
-      const property=c.propertyLabel || c.element || '미기재';
-      const haystack=`${c.name} ${property} ${c.gender||''} ${c.mbti||''} ${c.enneagram||''}`.toLowerCase();
-      return (!search || haystack.includes(search)) &&
-        (elementFilter==='all' || c.element===elementFilter) &&
-        (categoryFilter==='all' || category===categoryFilter);
+    const search = ($('characterSearch').value || '').trim().toLowerCase();
+    const elementFilter = $('characterFilter').value;
+    const categoryFilter = $('characterCategoryFilter').value;
+    const filtered = data.characters.filter(character => {
+      const category = inferCharacterCategory(character);
+      const property = character.propertyLabel || character.element || '미기재';
+      const searchable = [
+        character.name, property, character.gender, character.mbti,
+        character.enneagram, character.role, character.description
+      ].filter(Boolean).join(' ').toLowerCase();
+      return (!search || searchable.includes(search)) &&
+        (elementFilter === 'all' || character.element === elementFilter) &&
+        (categoryFilter === 'all' || category === categoryFilter);
     });
-    const grid=$('characterGrid'); grid.innerHTML='';
-    if(!filtered.length){
-      const empty=document.createElement('div'); empty.className='empty-state';
-      empty.innerHTML='<div class="empty-icon">♙</div><h3>검색 결과가 없습니다.</h3><p>이름, 속성, 성별, MBTI 또는 애니어그램을 다시 확인해주세요.</p>';
-      grid.append(empty); return;
+    const grid = $('characterGrid');
+    grid.innerHTML = '';
+    if (!filtered.length) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-state';
+      empty.innerHTML = '<div class="empty-icon">♙</div><h3>검색 결과가 없습니다.</h3><p>이름, 속성, 성별, MBTI 또는 애니어그램을 다시 확인해주세요.</p>';
+      grid.append(empty);
+      return;
     }
     const groups = categoryFilter === 'all'
-      ? [{ key:'student', title:'학생', subtitle:'STUDENTS' }, { key:'faculty', title:'교수진', subtitle:'FACULTY' }]
-      : [{ key:categoryFilter, title:characterCategoryLabel(categoryFilter), subtitle:categoryFilter === 'faculty' ? 'FACULTY' : 'STUDENTS' }];
-    groups.forEach(group=>{
-      const groupItems=filtered.filter(c=>inferCharacterCategory(c)===group.key);
-      if(!groupItems.length) return;
-      const section=document.createElement('section'); section.className='character-section';
-      const title=document.createElement('div'); title.className='character-section-heading';
-      const heading=document.createElement('div');
-      const eyebrow=document.createElement('span'); eyebrow.className='mini-label'; eyebrow.textContent=group.subtitle;
-      const headingText=document.createElement('h2'); headingText.textContent=group.title;
-      heading.append(eyebrow,headingText);
-      const count=document.createElement('span'); count.className='character-section-count'; count.textContent=`${groupItems.length}명`;
-      title.append(heading,count); section.append(title);
-      const cards=document.createElement('div'); cards.className='character-section-grid';
-      groupItems.forEach(c=>{
-        const card=document.createElement('article'); card.className='card character-card';
-        const imageColumn=document.createElement('div'); imageColumn.className='character-portrait-column';
-        const imagePath=normalizeCharacterImage(inferCharacterCategory(c), c.image || '');
-        if(imagePath){
-          const portrait=document.createElement('img'); portrait.className='character-portrait';
-          portrait.src=imagePath; portrait.alt=`${c.name} 초상화`; portrait.loading='lazy';
-          portrait.onerror=()=>{const fallback=document.createElement('div');fallback.className='character-placeholder';fallback.textContent='♙';portrait.replaceWith(fallback);};
-          imageColumn.append(portrait);
+      ? [{key:'student',title:'학생',subtitle:'STUDENTS'},{key:'faculty',title:'교수진',subtitle:'FACULTY'}]
+      : [{key:categoryFilter,title:characterCategoryLabel(categoryFilter),subtitle:categoryFilter === 'faculty' ? 'FACULTY' : 'STUDENTS'}];
+
+    groups.forEach(group => {
+      const groupItems = filtered.filter(character => inferCharacterCategory(character) === group.key);
+      if (!groupItems.length) return;
+      const section = document.createElement('section');
+      section.className = 'character-section';
+      const heading = document.createElement('div');
+      heading.className = 'character-section-heading';
+      const headingCopy = document.createElement('div');
+      const eyebrow = document.createElement('span');
+      eyebrow.className = 'mini-label';
+      eyebrow.textContent = group.subtitle;
+      const title = document.createElement('h2');
+      title.textContent = group.title;
+      headingCopy.append(eyebrow, title);
+      const count = document.createElement('span');
+      count.className = 'character-section-count';
+      count.textContent = groupItems.length + '명';
+      heading.append(headingCopy, count);
+
+      const cards = document.createElement('div');
+      cards.className = 'character-section-grid';
+      groupItems.forEach(character => {
+        const category = inferCharacterCategory(character);
+        const isFaculty = category === 'faculty';
+        const role = String(character.role || (isFaculty ? '교수진' : '학생')).trim();
+        const attributeProfessor = isFaculty && /속성 교수$/.test(role);
+        const subjectMap = {'무황':'재련술','레온 크레이그':'연금술','가일 하이덴':'전술교련학','후온':'마법역사학'};
+        const facultySubject = subjectMap[character.name] || role.replace(/\s*교수$/, '').trim();
+        const specialty = isFaculty
+          ? (attributeProfessor ? (character.propertyLabel || character.element || '미기재') : (facultySubject || '미기재'))
+          : (character.propertyLabel || character.element || '미기재');
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'character-gallery-card';
+        card.dataset.characterId = String(character.id || character.name || '');
+        card.setAttribute('aria-label', character.name + ' 상세 정보 보기');
+
+        const imageFrame = document.createElement('span');
+        imageFrame.className = 'character-gallery-image';
+        const imagePath = normalizeCharacterImage(category, character.image || '');
+        if (imagePath) {
+          const image = document.createElement('img');
+          image.src = imagePath;
+          image.alt = character.name + ' 초상화';
+          image.loading = 'lazy';
+          image.decoding = 'async';
+          image.onerror = () => {
+            const fallback = document.createElement('span');
+            fallback.className = 'character-gallery-placeholder';
+            fallback.textContent = '♙';
+            image.replaceWith(fallback);
+          };
+          imageFrame.append(image);
         } else {
-          const placeholder=document.createElement('div'); placeholder.className='character-placeholder'; placeholder.textContent='♙'; imageColumn.append(placeholder);
+          const fallback = document.createElement('span');
+          fallback.className = 'character-gallery-placeholder';
+          fallback.textContent = '♙';
+          imageFrame.append(fallback);
         }
-        const info=document.createElement('div'); info.className='character-card-info';
-        const name=document.createElement('h3'); name.textContent=c.name;
-        const details=document.createElement('dl'); details.className='character-facts';
-        const isFaculty = inferCharacterCategory(c) === 'faculty';
-        const facultyRole = String(c.role || '').trim();
-        const isAttributeProfessor = isFaculty && /속성 교수$/.test(facultyRole);
-        const facultySubject = ({'무황':'재련술','레온 크레이그':'연금술','가일 하이덴':'전술교련학','후온':'마법역사학'})[c.name] || facultyRole.replace(/\s*교수$/, '').trim();
-        const facultyPrimaryFact = !isFaculty ? ['속성', c.propertyLabel || c.element || '미기재'] : isAttributeProfessor ? ['속성', c.element || c.propertyLabel || '미기재'] : /교수$/.test(facultyRole) ? ['담당과목', facultySubject || '미기재'] : ['직책', facultyRole || '미기재'];
-        const facts=[facultyPrimaryFact,['성별',c.gender || '미기재'],['MBTI',c.mbti || '미기재'],['애니어그램',c.enneagram || '미기재']];
-        facts.forEach(([label,value])=>{
-          const row=document.createElement('div'); row.className='character-fact-row';
-          const dt=document.createElement('dt'); dt.textContent=label;
-          const dd=document.createElement('dd'); dd.textContent=value;
-          row.append(dt,dd); details.append(row);
-        });
-        info.append(name,details);
-        card.append(imageColumn,info); cards.append(card);
+
+        const copy = document.createElement('span');
+        copy.className = 'character-gallery-copy';
+        const label = document.createElement('span');
+        label.className = 'character-gallery-label';
+        label.textContent = role;
+        const name = document.createElement('strong');
+        name.className = 'character-gallery-name';
+        name.textContent = character.name || '이름 미기재';
+        const subline = document.createElement('span');
+        subline.className = 'character-gallery-subline';
+        subline.textContent = isFaculty && !attributeProfessor ? '담당 과목 · ' + specialty : specialty;
+        const arrow = document.createElement('span');
+        arrow.className = 'character-gallery-arrow';
+        arrow.textContent = '↗';
+        copy.append(label, name, subline, arrow);
+        card.append(imageFrame, copy);
+        cards.append(card);
       });
-      section.append(cards); grid.append(section);
+      section.append(heading, cards);
+      grid.append(section);
     });
   }
+
+  function characterFieldValue(value) {
+    if (Array.isArray(value)) return value.map(item => String(item)).filter(Boolean).join(' · ');
+    if (value === null || value === undefined) return '';
+    if (typeof value === 'string' || typeof value === 'number') return String(value).trim();
+    return '';
+  }
+
+  function openCharacterDetail(character) {
+    if (!character) return;
+    const category = inferCharacterCategory(character);
+    const isFaculty = category === 'faculty';
+    const role = String(character.role || (isFaculty ? '교수진' : '학생')).trim();
+    const attributeProfessor = isFaculty && /속성 교수$/.test(role);
+    const subjectMap = {'무황':'재련술','레온 크레이그':'연금술','가일 하이덴':'전술교련학','후온':'마법역사학'};
+    const facultySubject = subjectMap[character.name] || role.replace(/\s*교수$/, '').trim();
+    const specialty = isFaculty
+      ? (attributeProfessor ? (character.propertyLabel || character.element || '미기재') : (facultySubject || '미기재'))
+      : (character.propertyLabel || character.element || '미기재');
+
+    $('characterModalCategory').textContent = isFaculty ? 'FACULTY PROFILE' : 'STUDENT PROFILE';
+    $('characterModalRole').textContent = role;
+    $('characterModalName').textContent = character.name || '이름 미기재';
+
+    const description = $('characterModalDescription');
+    const descriptionText = characterFieldValue(character.description);
+    description.textContent = descriptionText;
+    description.hidden = !descriptionText;
+
+    const facts = [
+      [isFaculty ? '직책' : '학년 / 소속', role],
+      [isFaculty ? (attributeProfessor ? '담당 속성' : '담당 과목') : '속성', specialty],
+      ['성별', characterFieldValue(character.gender) || '미기재'],
+      ['MBTI', characterFieldValue(character.mbti) || '미기재'],
+      ['애니어그램', characterFieldValue(character.enneagram) || '미기재']
+    ];
+    const optionalFields = [
+      ['전공 / 심화', character.specialization],
+      ['출신 / 원전', character.origin || character.source],
+      ['특기', character.abilities || character.skills || character.capabilities]
+    ];
+    optionalFields.forEach(([label, value]) => {
+      const formatted = characterFieldValue(value);
+      if (formatted) facts.push([label, formatted]);
+    });
+
+    const factList = $('characterModalFacts');
+    factList.innerHTML = '';
+    facts.forEach(([label, value]) => {
+      const row = document.createElement('div');
+      row.className = 'character-detail-fact';
+      const term = document.createElement('dt');
+      term.textContent = label;
+      const detail = document.createElement('dd');
+      detail.textContent = value;
+      row.append(term, detail);
+      factList.append(row);
+    });
+
+    const image = $('characterModalImage');
+    const imagePath = normalizeCharacterImage(category, character.image || '');
+    image.hidden = !imagePath;
+    image.alt = (character.name || '인물') + ' 상세 초상화';
+    image.onerror = () => { image.hidden = true; };
+    image.onload = () => { image.hidden = false; };
+    if (imagePath) image.src = imagePath;
+    else image.removeAttribute('src');
+
+    const modal = $('characterDetailModal');
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('character-modal-open');
+    $('characterDetailClose').focus();
+  }
+
+  function closeCharacterDetail() {
+    const modal = $('characterDetailModal');
+    if (!modal || !modal.classList.contains('is-open')) return;
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('character-modal-open');
+  }
+
   $('characterSearch').addEventListener('input',renderCharacters);
   $('characterFilter').addEventListener('change',renderCharacters);
   $('characterCategoryFilter').addEventListener('change',renderCharacters);
+  $('characterGrid').addEventListener('click', event => {
+    const card = event.target.closest('.character-gallery-card');
+    if (!card || !$('characterGrid').contains(card)) return;
+    const id = card.dataset.characterId;
+    const character = data.characters.find(item => String(item.id || item.name || '') === id);
+    if (character) openCharacterDetail(character);
+  });
+  $('characterDetailClose').addEventListener('click',closeCharacterDetail);
+  $('characterDetailBackdrop').addEventListener('click',closeCharacterDetail);
+  document.addEventListener('keydown',event => {
+    if (event.key === 'Escape') closeCharacterDetail();
+  });
 
   // ------------------------------
   // Battle simulator

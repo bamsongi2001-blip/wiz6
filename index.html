@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4.0" />
+  <link rel="stylesheet" href="styles.css?v=4.1" />
 </head>
 <body>
   <div class="app-shell">
@@ -71,7 +71,7 @@
               <button class="primary-button" data-view="profile">학생 정보 확인하기 <span>→</span></button>
             </div>
             <div class="hero-art" aria-hidden="true">
-              <img class="hero-portal-image" src="assets/intro/portal.webp" alt="" />
+              
               <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
               <div class="sigil">✧</div><div class="sigil-small">✦</div>
               <div class="hero-rune">A</div>
@@ -275,7 +275,7 @@
         </section>
 
         <section class="view" id="view-characters">
-          <div class="page-intro"><div class="eyebrow muted">CHARACTER ARCHIVE</div><h1>인물 사전</h1><p>알케어스 공식 학생과 교수진의 정보를 열람할 수 있습니다.</p></div>
+          <div class="page-intro"><div class="eyebrow muted">CHARACTER ARCHIVE</div><h1>인물 사전</h1><p>학생과 교수진의 초상화를 선택해 상세 프로필을 확인하세요.</p></div>
           <div class="archive-toolbar"><input id="characterSearch" placeholder="이름 또는 속성으로 검색" aria-label="인물 검색"><select id="characterCategoryFilter" aria-label="인물 분류"><option value="all">전체 인물</option><option value="student">학생</option><option value="faculty">교수진</option></select><select id="characterFilter" aria-label="속성 필터"><option value="all">전체 속성</option><option>불</option><option>물</option><option>바람</option><option>땅</option><option>나무</option><option>기타</option></select></div>
           <div class="character-upload-guide"><strong>알케어스 공식 인물 명부 · 총 23명</strong><span>학생 13명과 교수진 10명. 인물 정보는 배포본에 고정되어 있으며 이용자는 이름·속성·성별·MBTI·애니어그램을 수정하거나 새 인물을 등록할 수 없습니다.</span></div>
           <div id="characterGrid" class="character-grid"></div>
@@ -437,8 +437,25 @@
       <footer class="main-footer"><span>ALKEARS · MAGIC ACADEMY</span><span>학생의 가능성을 기록합니다.</span><button type="button" class="footer-replay" data-replay-intro>오프닝 다시 보기 ↗</button></footer>
     </main>
   </div>
+  <div id="characterDetailModal" class="character-detail-modal" aria-hidden="true">
+    <button id="characterDetailBackdrop" class="character-detail-backdrop" type="button" aria-label="상세 정보 닫기"></button>
+    <section class="character-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="characterModalName">
+      <header class="character-detail-header">
+        <div><span class="mini-label" id="characterModalCategory">STUDENT PROFILE</span><span class="character-detail-status" id="characterModalRole"></span></div>
+        <button id="characterDetailClose" class="character-detail-close" type="button" aria-label="닫기">닫기 <span>×</span></button>
+      </header>
+      <div class="character-detail-body">
+        <div class="character-detail-portrait"><img id="characterModalImage" src="" alt=""></div>
+        <div class="character-detail-copy">
+          <h2 id="characterModalName"></h2>
+          <p id="characterModalDescription" class="character-detail-description" hidden></p>
+          <dl id="characterModalFacts" class="character-detail-facts"></dl>
+        </div>
+      </div>
+    </section>
+  </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="intro.js?v=4.0.1"></script>
-  <script src="app.js?v=4.0"></script>
+  <script src="intro.js?v=4.1"></script>
+  <script src="app.js?v=4.1"></script>
 </body>
 </html>
