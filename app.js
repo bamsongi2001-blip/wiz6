@@ -16,13 +16,6 @@
     academic: { years: {} },
     characters: BUNDLED_CHARACTERS.map(entry => ({ ...entry })), aptitude: null, userNoteExtra: '', lastSaved: null
   });
-  const BATTLE_STUDENTS = [
-    { id:'duelist-a', name:'교내 대련생 A', role:'1학년 학생', gender:'여성', element:'불', hp:100, attack:12, magic:18, mp:36, exp:16, description:'기초 화염 마법을 익힌 1학년 대련 상대입니다.' },
-    { id:'duelist-b', name:'교내 대련생 B', role:'2학년 학생', gender:'남성', element:'물', hp:112, attack:13, magic:21, mp:45, exp:20, description:'정교한 마력 제어를 연습하는 2학년 대련 상대입니다.' },
-    { id:'duelist-c', name:'교내 대련생 C', role:'전술교련학 수련생', gender:'여성', element:'바람', hp:120, attack:16, magic:19, mp:40, exp:23, description:'빠른 움직임과 빈틈 공략에 능한 대련 상대입니다.' },
-    { id:'duelist-d', name:'교내 대련생 D', role:'상급반 학생', gender:'남성', element:'땅', hp:138, attack:17, magic:20, mp:42, exp:27, description:'방어와 반격을 중심으로 훈련하는 상급반 학생입니다.' },
-    { id:'duelist-e', name:'교내 대련생 E', role:'마법 실습반 학생', gender:'여성', element:'나무', hp:126, attack:14, magic:24, mp:54, exp:29, description:'식물 마법과 회복 계열 응용을 연습하는 학생입니다.' }
-  ];
   const EXPLORATION_AREAS = [
     { id:'garden', name:'중앙 정원', subtitle:'CENTRAL GARDEN', icon:'❧', description:'오래된 나무와 분수 주변에 자연 마력이 머물러 있습니다.', items:[
       {id:'garden-01',name:'이슬 머금은 잎사귀',lore:'새벽의 마력이 맺힌 작은 잎사귀.',stat:'성품',amount:3},
@@ -103,6 +96,14 @@
     return folder + value.replace(/^\/+/, '');
   }
   function characterCategoryLabel(category) { return category === 'faculty' ? '교수진' : '학생'; }
+  function getCharacterGrade(entry) {
+    const explicit = String(entry?.grade ?? entry?.year ?? '').trim();
+    const source = explicit || String(entry?.role || '');
+    const match = source.match(/([1-3])\s*학년/);
+    if (match) return `${match[1]}학년`;
+    if (/^[1-3]$/.test(explicit)) return `${explicit}학년`;
+    return '미기재';
+  }
   function mergeBundledCharacters(existingCharacters) {
     return BUNDLED_CHARACTERS.map(entry => ({ ...entry }));
   }
@@ -143,11 +144,7 @@
     { id:'opening', title:'오프닝 · 메인 테마', subtitle:'OPENING / MAIN THEME', description:'알케어스의 문이 열리고 이야기가 시작되는 순간', icon:'✧', mood:'THE FIRST PAGE', tracks:[] },
     { id:'campus', title:'학교 · 일상', subtitle:'CAMPUS / DAILY LIFE', description:'복도와 교정, 친구들과 보내는 평범한 하루', icon:'⌂', mood:'A QUIET DAY', tracks:[] },
     { id:'study', title:'수업 · 연구', subtitle:'CLASS / RESEARCH', description:'마법 수업과 도서관, 실험실의 집중된 시간', icon:'▤', mood:'ARCANE STUDIES', tracks:[] },
-    { id:'duel', title:'교내 대련', subtitle:'PRACTICE / DUEL', description:'훈련과 모의전, 서로의 실력을 겨루는 순간', icon:'⚔', mood:'TEST YOUR SKILL', tracks:[] },
-    { id:'battle', title:'전투 · 위기', subtitle:'BATTLE / CRISIS', description:'긴박한 전투와 흐름을 뒤집어야 하는 순간', icon:'✦', mood:'THE BATTLE BEGINS', tracks:[] },
-    { id:'boss', title:'강적 · 보스전', subtitle:'RIVAL / BOSS BATTLE', description:'압도적인 상대와 마주하는 결정적인 장면', icon:'❖', mood:'FACE THE UNKNOWN', tracks:[] },
-    { id:'explore', title:'탐험 · 미지', subtitle:'EXPLORATION / MYSTERY', description:'고대 유적과 봉인, 숨겨진 장소를 발견하는 여정', icon:'⌖', mood:'BEYOND THE GATE', tracks:[] },
-    { id:'emotion', title:'이벤트 · 감정', subtitle:'EVENT / EMOTION', description:'설렘과 우정, 상실과 감동이 머무는 이야기', icon:'♡', mood:'A MOMENT TO REMEMBER', tracks:[] }
+    { id:'combat', title:'교내 대련 · 전투 위기', subtitle:'DUEL / BATTLE CRISIS', description:'연습 대련부터 긴박한 실전과 위기까지 아우르는 전투 장면', icon:'⚔', mood:'TRAINING TO CRISIS', tracks:[] }
   ];
   let activeMusicPlaylistId = 'opening';
   let activeMusicTrackIndex = -1;
@@ -764,7 +761,8 @@
     const filtered=data.characters.filter(c=>{
       const category=inferCharacterCategory(c);
       const property=c.propertyLabel || c.element || '미기재';
-      const haystack=`${c.name} ${property} ${c.gender||''} ${c.mbti||''} ${c.enneagram||''}`.toLowerCase();
+      const grade = category === 'student' ? getCharacterGrade(c) : '';
+      const haystack=`${c.name} ${property} ${grade} ${c.gender||''} ${c.mbti||''} ${c.enneagram||''}`.toLowerCase();
       return (!search || haystack.includes(search)) &&
         (elementFilter==='all' || c.element===elementFilter) &&
         (categoryFilter==='all' || category===categoryFilter);
@@ -810,7 +808,7 @@
         const isAttributeProfessor = isFaculty && /속성 교수$/.test(facultyRole);
         const facultySubject = ({'무황':'재련술','레온 크레이그':'연금술','가일 하이덴':'전술교련학','후온':'마법역사학'})[c.name] || facultyRole.replace(/\s*교수$/, '').trim();
         const facultyPrimaryFact = !isFaculty ? ['속성', c.propertyLabel || c.element || '미기재'] : isAttributeProfessor ? ['속성', c.element || c.propertyLabel || '미기재'] : /교수$/.test(facultyRole) ? ['담당과목', facultySubject || '미기재'] : ['직책', facultyRole || '미기재'];
-        const facts=[facultyPrimaryFact,['성별',c.gender || '미기재'],['MBTI',c.mbti || '미기재'],['애니어그램',c.enneagram || '미기재']];
+        const facts=[facultyPrimaryFact,...(isFaculty?[]:[['학년',getCharacterGrade(c)]]),['성별',c.gender || '미기재'],['MBTI',c.mbti || '미기재'],['애니어그램',c.enneagram || '미기재']];
         facts.forEach(([label,value])=>{
           const row=document.createElement('div'); row.className='character-fact-row';
           const dt=document.createElement('dt'); dt.textContent=label;
@@ -849,31 +847,37 @@
     if (!select) return;
     const previous = select.value;
     select.innerHTML = '';
-    const studentGroup = document.createElement('optgroup'); studentGroup.label = '교내 모의 대련생';
-    BATTLE_STUDENTS.forEach(student => {
-      const option = document.createElement('option'); option.value = `student:${student.id}`;
-      option.textContent = `${student.name} · ${student.element} · ${student.role}`; studentGroup.append(option);
-    });
-    select.append(studentGroup);
     if (data.characters.length) {
-      const characterGroup = document.createElement('optgroup'); characterGroup.label = '인물 사전의 캐릭터';
+      const characterGroup = document.createElement('optgroup'); characterGroup.label = '인물 사전';
       data.characters.forEach(character => {
         const option = document.createElement('option'); option.value = `character:${character.id}`;
-        option.textContent = `${character.name} · ${character.element || '기타'} · ${character.gender || '외형 미상'}`; characterGroup.append(option);
+        option.textContent = `${character.name} · ${character.element || '기타'} · ${character.gender || '외형 미상'}`;
+        characterGroup.append(option);
       });
       select.append(characterGroup);
+      select.value = [...select.options].some(option => option.value === previous) ? previous : select.options[0].value;
+    } else {
+      const empty = document.createElement('option'); empty.value = ''; empty.textContent = '선택할 수 있는 인물이 없습니다.';
+      empty.disabled = true; empty.selected = true; select.append(empty);
     }
-    if ([...select.options].some(option => option.value === previous)) select.value = previous;
     const player = getPlayerCombatProfile();
     $('battlePlayerPreview').textContent = `${player.name} · ${player.gender} 도트 · ${player.element} 속성 · HP ${player.maxHp} · MP ${player.maxMp} · 공격력 ${Math.round(player.attack)}`;
     $('battleSetupMessage').textContent = data.profile.major ? `전공 속성 ${data.profile.major}을(를) 기준으로 전투 능력치를 계산합니다.` : '전공 속성을 선택하지 않았습니다. 무속성으로 전투를 진행합니다.';
+    $('startBattle').disabled = !resolveOpponent(select.value);
     renderBattleHistory();
     if (activeBattle) renderBattleArena(); else renderBattlePreview();
   }
   function renderBattlePreview() {
     const opponent = resolveOpponent($('battleOpponent').value);
     const player = getPlayerCombatProfile();
-    if (!opponent) return;
+    if (!opponent) {
+      $('battleArena').classList.add('hidden');
+      $('battleResult').classList.add('hidden');
+      $('battleActionMessage').textContent = '인물 사전에 등록된 인물이 있어야 전투를 시작할 수 있습니다.';
+      $('startBattle').disabled = true;
+      return;
+    }
+    $('startBattle').disabled = false;
     $('battleArena').classList.remove('hidden');
     $('battleResult').classList.add('hidden');
     $('battleArenaTitle').textContent = '모의 대련장 · 전투 준비';
@@ -904,13 +908,10 @@
   }
   function resolveOpponent(value) {
     const [type, id] = String(value || '').split(':');
-    if (type === 'character') {
-      const character = data.characters.find(entry => String(entry.id) === id);
-      if (!character) return null;
-      return { id: `character:${character.id}`, name: character.name, gender: character.gender || '미상', role: character.role || '알케어스 인물', element: ELEMENTS.includes(character.element) ? character.element : '무속성', hp: 108, attack: 12, magic: 18, mp: 30, exp: 20, defense: 2, description: `${character.role || '알케어스 인물'} · ${character.description || '등록된 소개가 없습니다.'}` };
-    }
-    const student = BATTLE_STUDENTS.find(entry => entry.id === id);
-    return student ? { ...student, maxHp: student.hp, defense: 2 + (student.hp - 90) * .035 } : null;
+    if (type !== 'character') return null;
+    const character = data.characters.find(entry => String(entry.id) === id);
+    if (!character) return null;
+    return { id: `character:${character.id}`, name: character.name, gender: character.gender || '미상', role: character.role || '알케어스 인물', element: ELEMENTS.includes(character.element) ? character.element : '무속성', hp: 108, attack: 12, magic: 18, mp: 30, exp: 20, defense: 2, description: `${character.role || '알케어스 인물'} · ${character.description || '등록된 소개가 없습니다.'}` };
   }
   function getSpritePath(gender) { return gender === '여성' ? 'assets/sprites/female-mage.png' : 'assets/sprites/male-mage.png'; }
   function setBattleSprite(elementId, gender, enemy = false) {

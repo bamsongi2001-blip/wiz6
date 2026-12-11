@@ -1,2 +1,2 @@
-ALKEARS PORTAL v3.20
-Restored side-by-side portrait and character information in the mobile character archive; fixed actual generated card selectors.
+ALKEARS PORTAL v3.21
+Character archive now shows student grade; battle opponents are selected only from the character archive; music playlists combine duel and battle/crisis and remove boss, exploration, and event categories.
