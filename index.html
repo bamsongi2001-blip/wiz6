@@ -119,9 +119,9 @@
         </section>
 
         <section class="view" id="view-profile">
-          <div class="page-intro profile-page-intro"><div class="eyebrow muted">OFFICIAL STUDENT RECORD</div><h1>학생 정보</h1><p>알케어스 학적부에 등록된 공식 학생 정보입니다. 이 화면은 열람 전용으로 제공됩니다.</p></div>
+          <div class="page-intro profile-page-intro"><div class="eyebrow muted">MY STUDENT RECORD</div><h1>내 학생 정보</h1><p>나만의 알케어스 학생 정보를 직접 등록하고 관리할 수 있습니다.</p></div>
           <article class="profile-hero-card">
-            <div class="profile-hero-top"><span class="mini-label">ALKEARS ACADEMY · STUDENT DOSSIER</span><span class="profile-readonly-badge">▣ 열람 전용</span></div>
+            <div class="profile-hero-top"><span class="mini-label">ALKEARS ACADEMY · MY DOSSIER</span><span class="profile-readonly-badge">✎ 개인 등록 정보</span></div>
             <div class="profile-hero-main">
               <div class="profile-portrait-frame"><div id="profilePortrait" class="profile-portrait male" aria-hidden="true"></div></div>
               <div class="profile-hero-copy">
@@ -132,6 +132,24 @@
               </div>
               <div class="profile-crest" aria-hidden="true"><span>✧</span><strong>ALKEARS</strong><small>OFFICIAL<br>RECORD</small></div>
             </div>
+          </article>
+          <article class="card form-card profile-edit-card">
+            <div class="card-heading"><div><span class="mini-label">EDIT YOUR DOSSIER</span><h2>학생 정보 입력</h2></div><span class="heading-symbol">✎</span></div>
+            <form id="profileEditForm">
+              <div class="form-grid">
+                <label class="field"><span>학생 이름 <b>*</b></span><input id="studentNameInput" name="studentName" type="text" maxlength="24" placeholder="사용할 학생 이름" required></label>
+                <label class="field"><span>나이</span><input id="studentAgeInput" name="studentAge" type="number" min="19" max="99" step="1" placeholder="만 19세 이상"></label>
+                <label class="field"><span>성별</span><select id="studentGenderInput" name="studentGender"><option value="남성">남성</option><option value="여성">여성</option></select></label>
+                <label class="field"><span>학년</span><select id="studentYearInput" name="studentYear"><option value="1">1학년</option><option value="2">2학년</option><option value="3">3학년</option></select></label>
+                <label class="field"><span>학기</span><select id="studentSemesterInput" name="studentSemester"><option value="1">1학기</option><option value="2">2학기</option><option value="3">3학기</option></select></label>
+                <label class="field"><span>주전공 속성</span><select id="studentMajorInput" name="studentMajor"><option value="">전공 선택</option><option value="불">불</option><option value="물">물</option><option value="바람">바람</option><option value="땅">땅</option><option value="나무">나무</option></select></label>
+                <label class="field full-field"><span>심화과정 / 복수전공</span><input id="studentSpecializationInput" name="studentSpecialization" type="text" maxlength="60" placeholder="예: 얼음 심화 · 바람 복수전공"></label>
+                <label class="field"><span>선택과목 1</span><select id="studentElective1Input" name="studentElective1"><option value="">선택 안 함</option><option value="재련술">재련술</option><option value="연금술">연금술</option><option value="전술교련학">전술교련학</option><option value="마법역사학">마법역사학</option></select></label>
+                <label class="field"><span>선택과목 2</span><select id="studentElective2Input" name="studentElective2"><option value="">선택 안 함</option><option value="재련술">재련술</option><option value="연금술">연금술</option><option value="전술교련학">전술교련학</option><option value="마법역사학">마법역사학</option></select></label>
+              </div>
+              <p class="field-note">저장한 학생 정보는 현재 사용 중인 브라우저에 보관됩니다. 다른 방문자의 정보와 섞이지 않으며, 다른 기기에서 사용하려면 학생 기록실의 JSON 백업을 이용하세요.</p>
+              <div class="form-actions"><button class="primary-button" type="submit">내 학생 정보 저장 <span>→</span></button></div>
+            </form>
           </article>
           <div class="profile-overview-grid">
             <article class="card profile-detail-card">
@@ -155,9 +173,9 @@
           <article class="card profile-stats-card">
             <div class="profile-section-heading"><div><span class="mini-label">03 / GROWTH STATUS</span><h2>성장 현황</h2></div><span class="profile-stat-caption">학생 기록실 기준 · 항목별 100점</span></div>
             <div id="profileStatOverview" class="profile-stat-overview"></div>
-            <p class="profile-stat-note">성장 수치는 전투와 탐험 등 학교 활동에 따라 반영됩니다. 학생 정보 화면에서는 수치를 변경할 수 없습니다.</p>
+            <p class="profile-stat-note">성장 수치는 학교 활동 결과를 기록하며, 학생 기록실에서 개인 기록을 관리할 수 있습니다.</p>
           </article>
-          <div class="notice-strip profile-readonly-note"><span class="notice-icon">i</span><p><strong>공식 학적부 안내</strong> 학생 정보는 학교에 등록된 기록입니다. 이용자는 이 화면에서 정보를 직접 수정할 수 없으며, 변경이 필요한 경우 포털 관리자에게 문의하세요.</p></div>
+          <div class="notice-strip profile-readonly-note"><span class="notice-icon">i</span><p><strong>개인 정보 안내</strong> 이곳은 방문자 본인의 학생 프로필입니다. 입력한 정보는 이 브라우저에만 저장되며, 공식 인물사전의 캐릭터 정보는 변경되지 않습니다.</p></div>
         </section>
 
         <section class="view" id="view-aptitude">
@@ -171,7 +189,7 @@
             <div class="quiz-controls"><button class="subtle-button" id="quizPrev" disabled>← 이전</button><button class="primary-button" id="quizNext" disabled>다음 질문 →</button></div>
           </div>
           <div id="quizResult" class="hidden"></div>
-          <div class="notice-strip"><span class="notice-icon">i</span><p>검사 결과는 캐릭터 설정과 플레이 방향을 정하기 위한 참고용 추천이며 공식 학생 정보에는 자동 반영되지 않습니다. 공식 학적 정보는 포털 관리자가 배포 설정으로 지정합니다.</p></div>
+          <div class="notice-strip"><span class="notice-icon">i</span><p>검사 결과는 전공과 선택과목을 정하기 위한 참고용 추천입니다. 결과를 확인한 뒤 학생 정보 입력 화면에서 원하는 내용을 직접 선택해 저장할 수 있습니다.</p></div>
         </section>
 
         <section class="view" id="view-curriculum">
