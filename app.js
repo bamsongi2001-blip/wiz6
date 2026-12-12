@@ -458,7 +458,7 @@
     const electives = [p.elective1, p.elective2].filter(Boolean);
     const portrait = $('profilePortrait');
     portrait.className = `profile-portrait ${gender === '여성' ? 'female' : 'male'}`;
-    $('profileStatusText').textContent = registered ? '정식 등록 학생' : '정보 배정 대기';
+    $('profileStatusText').textContent = registered ? '프로필 등록 완료' : '정보 입력 대기';
     $('profileYearLabel').textContent = `${year}학년`;
     $('profileSemesterLabel').textContent = `${semester}학기`;
     $('profileDisplayName').textContent = registered ? p.name : '학생 정보 미등록';
@@ -1522,7 +1522,7 @@
       const parsed=JSON.parse(await file.text()); const incoming=parsed.data || parsed;
       if(!incoming || typeof incoming!=='object' || !incoming.profile || !incoming.stats || !Array.isArray(incoming.characters)) throw new Error('형식이 올바르지 않습니다.');
       if(!confirm('현재 포털 데이터를 가져온 백업 내용으로 교체할까요?')) return;
-      const base=defaultData(); data={...base,...incoming,profile:{...data.profile},stats:{...base.stats,...incoming.stats},battle:{...base.battle,...incoming.battle,history:Array.isArray(incoming.battle?.history)?incoming.battle.history:[]},exploration:{...base.exploration,...(incoming.exploration||{}),collected:Array.isArray(incoming.exploration?.collected)?incoming.exploration.collected:[],visitedAreas:Array.isArray(incoming.exploration?.visitedAreas)?incoming.exploration.visitedAreas:[],lastFinds:Array.isArray(incoming.exploration?.lastFinds)?incoming.exploration.lastFinds:[],attempts:Array.isArray(incoming.exploration?.attempts)?incoming.exploration.attempts:[]},academic:{...base.academic,...(incoming.academic||{}),years:(incoming.academic&&incoming.academic.years&&typeof incoming.academic.years==='object')?incoming.academic.years:{}},characters:mergeBundledCharacters(incoming.characters)};
+      const base=defaultData(); data={...base,...incoming,profile:{...base.profile,...incoming.profile},stats:{...base.stats,...incoming.stats},battle:{...base.battle,...incoming.battle,history:Array.isArray(incoming.battle?.history)?incoming.battle.history:[]},exploration:{...base.exploration,...(incoming.exploration||{}),collected:Array.isArray(incoming.exploration?.collected)?incoming.exploration.collected:[],visitedAreas:Array.isArray(incoming.exploration?.visitedAreas)?incoming.exploration.visitedAreas:[],lastFinds:Array.isArray(incoming.exploration?.lastFinds)?incoming.exploration.lastFinds:[],attempts:Array.isArray(incoming.exploration?.attempts)?incoming.exploration.attempts:[]},academic:{...base.academic,...(incoming.academic||{}),years:(incoming.academic&&incoming.academic.years&&typeof incoming.academic.years==='object')?incoming.academic.years:{}},characters:mergeBundledCharacters(incoming.characters)};
       saveData('백업 데이터를 복원했습니다.'); $('backupMessage').textContent='백업 데이터를 성공적으로 복원했습니다.';
     }catch(err){$('backupMessage').textContent='가져오기에 실패했습니다. 알케어스 포털에서 내려받은 JSON 파일인지 확인해주세요.';}
     e.target.value='';
