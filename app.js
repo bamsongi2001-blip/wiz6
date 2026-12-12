@@ -3,8 +3,7 @@
   const STORAGE_KEY = 'alkears_portal_v1';
   const ELEMENTS = ['불', '물', '바람', '땅', '나무'];
   const ELECTIVES = ['재련술', '연금술', '전술교련학', '마법역사학'];
-  // 배포 관리자 설정: 사이트의 공식 학생 정보를 지정하려면 아래 값만 바꾼 뒤 배포하세요.
-  // 방문자는 학생 정보 화면에서 이 값을 수정할 수 없습니다.
+  // 방문자마다 브라우저에 저장하는 개인 학생 프로필의 초기값입니다.
   const DEFAULT_STUDENT_PROFILE = { name: '', age: '', gender: '남성', year: '1', semester: '1', major: '', specialization: '', elective1: '', elective2: '' };
   const STAT_NAMES = ['마나', '체력', '재련', '연금', '전술', '리더십', '마법역사학', '성품'];
   const BUNDLED_CHARACTERS = [{"id":"bundled-student-preha","name":"데르할 프레하","category":"student","gender":"여성","element":"불","propertyLabel":"불 · 용암","mbti":"ISTJ","enneagram":"6w5","image":"assets/characters/students/student-12-preha.webp","description":"","role":"2학년 학생","bundled":true},{"id":"bundled-student-muchi","name":"데르할 무치","category":"student","gender":"남성","element":"불","propertyLabel":"불","mbti":"ESFP","enneagram":"3w2","image":"assets/characters/students/student-05-muchi.webp","description":"","role":"1학년 학생","bundled":true},{"id":"bundled-student-cohen","name":"귀네슈어 코헨","category":"student","gender":"남성","element":"물","propertyLabel":"물 · 얼음 / 바람 복수전공","mbti":"ENTJ","enneagram":"3w4","image":"assets/characters/students/student-08-cohen.webp","description":"","role":"3학년 학생","bundled":true},{"id":"bundled-student-heiner","name":"귀네슈어 헤이너","category":"student","gender":"여성","element":"물","propertyLabel":"물","mbti":"INFP","enneagram":"6w7","image":"assets/characters/students/student-13-heiner.webp","description":"","role":"1학년 학생","bundled":true},{"id":"bundled-student-seishu","name":"스피노 세이슈","category":"student","gender":"여성","element":"바람","propertyLabel":"바람","mbti":"ISTJ","enneagram":"1w9","image":"assets/characters/students/student-07-seishu.webp","description":"","role":"2학년 학생","bundled":true},{"id":"bundled-student-tatsuya","name":"스피노 타츠야","category":"student","gender":"남성","element":"바람","propertyLabel":"바람","mbti":"INTJ","enneagram":"5w6","image":"assets/characters/students/student-11-tatsuya.webp","description":"","role":"1학년 학생","bundled":true},{"id":"bundled-student-batsu","name":"에르하트 바츠","category":"student","gender":"남성","element":"땅","propertyLabel":"땅 · 금속","mbti":"ISTJ","enneagram":"1w9","image":"assets/characters/students/student-06-batsu.webp","description":"","role":"2학년 학생","bundled":true},{"id":"bundled-student-romari","name":"에르하트 로마리","category":"student","gender":"남성","element":"땅","propertyLabel":"땅","mbti":"ESTJ","enneagram":"3w2","image":"assets/characters/students/student-04-romari.webp","description":"","role":"1학년 학생","bundled":true},{"id":"bundled-student-lane","name":"하르먼 라네","category":"student","gender":"여성","element":"나무","propertyLabel":"나무 · 독","mbti":"INTJ","enneagram":"5w6","image":"assets/characters/students/student-03-lane.webp","description":"","role":"3학년 학생","bundled":true},{"id":"bundled-student-desis","name":"하르먼 데시스","category":"student","gender":"여성","element":"나무","propertyLabel":"나무","mbti":"INTP","enneagram":"5w4","image":"assets/characters/students/student-02-desis.webp","description":"","role":"1학년 학생","bundled":true},{"id":"bundled-student-kieran","name":"키어런 황","category":"student","gender":"여성","element":"물","propertyLabel":"물","mbti":"ENFJ","enneagram":"2w3","image":"assets/characters/students/student-10-kieran.webp","description":"","role":"3학년 학생","bundled":true},{"id":"bundled-student-kivior","name":"프라텔 키비오르","category":"student","gender":"여성","element":"땅","propertyLabel":"땅","mbti":"ISTJ","enneagram":"6w5","image":"assets/characters/students/student-09-kivior.webp","description":"","role":"1학년 학생","bundled":true},{"id":"bundled-student-takahashi","name":"후이 다카하시","category":"student","gender":"여성","element":"불","propertyLabel":"불","mbti":"ESFP","enneagram":"7w8","image":"assets/characters/students/student-01-takahashi.webp","description":"","role":"1학년 학생","bundled":true},{"id":"bundled-faculty-hines","name":"카엘 하인스","category":"faculty","gender":"여성","element":"불","propertyLabel":"불","mbti":"ENTJ","enneagram":"3w4","image":"assets/characters/faculty/faculty-08-hines.webp","description":"","role":"불 속성 교수","bundled":true},{"id":"bundled-faculty-mitsuki","name":"파르델 미츠키","category":"faculty","gender":"남성","element":"물","propertyLabel":"물","mbti":"INFJ","enneagram":"8w9","image":"assets/characters/faculty/faculty-03-mitsuki.webp","description":"","role":"물 속성 교수","bundled":true},{"id":"bundled-faculty-hatsuki","name":"스피노 하츠키","category":"faculty","gender":"남성","element":"바람","propertyLabel":"바람","mbti":"ENFJ","enneagram":"8w9","image":"assets/characters/faculty/faculty-09-hatsuki.webp","description":"","role":"바람 속성 교수","bundled":true},{"id":"bundled-faculty-riona","name":"미카엘 리오나","category":"faculty","gender":"여성","element":"땅","propertyLabel":"땅","mbti":"ESTJ","enneagram":"3w2","image":"assets/characters/faculty/faculty-01-riona.webp","description":"","role":"땅 속성 교수","bundled":true},{"id":"bundled-faculty-paredes","name":"카미키 파레데스","category":"faculty","gender":"남성","element":"나무","propertyLabel":"나무","mbti":"ENFP","enneagram":"7w6","image":"assets/characters/faculty/faculty-06-paredes.webp","description":"","role":"나무 속성 교수","bundled":true},{"id":"bundled-faculty-muhwang","name":"무황","category":"faculty","gender":"남성","element":"기타","propertyLabel":"미기재","mbti":"ISTP","enneagram":"8w9","image":"assets/characters/faculty/faculty-02-muhwang.webp","description":"","role":"재련술 교수","bundled":true},{"id":"bundled-faculty-craig","name":"레온 크레이그","category":"faculty","gender":"남성","element":"기타","propertyLabel":"미기재","mbti":"INTP","enneagram":"5w4","image":"assets/characters/faculty/faculty-05-craig.webp","description":"","role":"연금술 교수","bundled":true},{"id":"bundled-faculty-hayden","name":"가일 하이덴","category":"faculty","gender":"남성","element":"기타","propertyLabel":"미기재","mbti":"ESTJ","enneagram":"1w2","image":"assets/characters/faculty/faculty-07-hayden.webp","description":"","role":"전술교련학 교수","bundled":true},{"id":"bundled-faculty-huon","name":"후온","category":"faculty","gender":"여성","element":"기타","propertyLabel":"미기재","mbti":"INTJ","enneagram":"5w6","image":"assets/characters/faculty/faculty-10-huon.webp","description":"","role":"마법역사학 교수","bundled":true}];
@@ -463,7 +462,7 @@
     $('profileYearLabel').textContent = `${year}학년`;
     $('profileSemesterLabel').textContent = `${semester}학기`;
     $('profileDisplayName').textContent = registered ? p.name : '학생 정보 미등록';
-    $('profileDisplaySubline').textContent = registered ? `${p.age ? `${p.age}세 · ` : ''}${gender} 학생 · 알케어스 재학` : '관리자가 공식 학생 정보를 등록하면 이곳에 표시됩니다.';
+    $('profileDisplaySubline').textContent = registered ? `${p.age ? `${p.age}세 · ` : ''}${gender} 학생 · 알케어스 재학` : '아래 양식에서 학생 정보를 입력해 나만의 학적부를 등록하세요.';
     $('profileMajorPill').textContent = p.major ? `${p.major} 속성` : '전공 미정';
     $('profileElectivesPill').textContent = electives.length ? electives.join(' · ') : '선택과목 미정';
     $('profileFactName').textContent = registered ? p.name : '미등록';
@@ -494,7 +493,48 @@
       const fill = document.createElement('i'); fill.style.width = `${value}%`;
       track.append(fill); head.append(label, score); item.append(head, track); statHost.append(item);
     });
+
+    // Keep the edit form synchronized with this visitor's saved profile.
+    $('studentNameInput').value = p.name || '';
+    $('studentAgeInput').value = p.age || '';
+    $('studentGenderInput').value = gender;
+    $('studentYearInput').value = year;
+    $('studentSemesterInput').value = semester;
+    $('studentMajorInput').value = p.major || '';
+    $('studentSpecializationInput').value = p.specialization || '';
+    $('studentElective1Input').value = p.elective1 || '';
+    $('studentElective2Input').value = p.elective2 || '';
   }
+
+  $('profileEditForm').addEventListener('submit', event => {
+    event.preventDefault();
+    const name = $('studentNameInput').value.trim();
+    const ageText = $('studentAgeInput').value.trim();
+    const age = ageText ? Number(ageText) : '';
+    const elective1 = $('studentElective1Input').value;
+    const elective2 = $('studentElective2Input').value;
+    if (!name) { showToast('학생 이름을 입력해주세요.'); $('studentNameInput').focus(); return; }
+    if (ageText && (!Number.isInteger(age) || age < 19 || age > 99)) {
+      showToast('나이는 만 19~99세로 입력해주세요.'); $('studentAgeInput').focus(); return;
+    }
+    if (elective1 && elective1 === elective2) {
+      showToast('선택과목은 서로 다르게 선택해주세요.'); $('studentElective2Input').focus(); return;
+    }
+    data.profile = {
+      ...DEFAULT_STUDENT_PROFILE,
+      ...(data.profile || {}),
+      name,
+      age: ageText ? String(age) : '',
+      gender: $('studentGenderInput').value,
+      year: $('studentYearInput').value,
+      semester: $('studentSemesterInput').value,
+      major: $('studentMajorInput').value,
+      specialization: $('studentSpecializationInput').value.trim(),
+      elective1,
+      elective2
+    };
+    saveData('내 학생 정보를 저장했습니다.');
+  });
 
   function startQuiz() {
     currentQuestion = 0; answers = Array(questions.length).fill(null);
